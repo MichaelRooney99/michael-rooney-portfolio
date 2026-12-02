@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Difference Between an AI Agent and the Model It Runs On — Michael Rooney</title>
+  <meta name="description" content="A local AI setup is four separate pieces with one job each: the model is a file of trained weights, Ollama is the engine that runs it, Hermes is the agent loop that acts on what the model decides, and Open WebUI is the window you type into. Only the model does any thinking — and it remembers nothing between calls." />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Michael Rooney" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="The Difference Between an AI Agent and the Model It Runs On — Michael Rooney" />
+  <meta property="og:description" content="Model, engine, agent, interface: four pieces with one job each. Only the model thinks, the agent just acts on what it says, and the model remembers nothing between calls." />
+  <meta property="og:url" content="https://michaelrooney.dev/journal/12-02-2026.html" />
+  <meta property="og:site_name" content="Michael Rooney" />
+  <meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta property="og:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Difference Between an AI Agent and the Model It Runs On — Michael Rooney" />
+  <meta name="twitter:description" content="Model, engine, agent, interface: four pieces with one job each. Only the model thinks, the agent just acts on what it says, and the model remembers nothing between calls." />
+  <meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta name="twitter:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <link rel="canonical" href="https://michaelrooney.dev/journal/12-02-2026.html" />
+  <link rel="icon" type="image/svg+xml" href="../img/favicon/favicon.svg" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "The Difference Between an AI Agent and the Model It Runs On",
+    "description": "A local AI setup is four separate pieces with one job each: the model is a file of trained weights, Ollama is the engine that runs it, Hermes is the agent loop that acts on what the model decides, and Open WebUI is the window you type into. Only the model does any thinking — and it remembers nothing between calls.",
+    "datePublished": "2026-12-02",
+    "url": "https://michaelrooney.dev/journal/12-02-2026.html",
+    "author": { "@type": "Person", "name": "Michael Rooney", "url": "https://michaelrooney.dev" }
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <nav class="nav" role="navigation" aria-label="Primary">
+      <a href="../index.html" class="logo" aria-label="Home">MR</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+      </button>
+      <ul id="primary-nav">
+        <li><a href="../portfolio-showcase.html" data-section="work">Work</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../journal.html" class="active">Journal</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <a href="../journal.html" class="back-link reveal">← Back to Journal</a>
+
+    <article>
+      <header class="entry-header reveal">
+        <div class="entry-meta">
+          <time datetime="12-02-2026">December 2, 2026</time>
+          <span class="tag tag-homelab">Homelab</span>
+          <span class="tag tag-learning">Learning</span>
+        </div>
+        <h1>The Difference Between an AI Agent and the Model It Runs On</h1>
+      </header>
+
+      <div class="prose">
+
+        <p>
+          An AI agent and an AI model are different things, and only one
+          of them thinks. The model makes every decision. The agent is
+          ordinary software that carries those decisions out. After
+          <a href="12-01-2026.html" class="prose-link">building a local AI agent in the homelab</a>,
+          I had four pieces running and a blurry sense of where one ended
+          and the next began. Pulling them apart made the whole setup
+          easier to reason about.
+        </p>
+
+        <h2>Four pieces, one job each</h2>
+
+        <ul>
+          <li><strong>The model (Qwen)</strong> — the trained knowledge and judgment. The only piece that thinks.</li>
+          <li><strong>The engine (Ollama)</strong> — runs the model on the GPU and offers it to the network.</li>
+          <li><strong>The agent (Hermes)</strong> — a loop that acts on what the model decides: runs commands, edits files, keeps notes.</li>
+          <li><strong>The interface (Open WebUI)</strong> — the chat window in the browser where I type.</li>
+        </ul>
+
+        <p>
+          A useful picture: the model is an expert on the phone who can't
+          see your screen or touch anything. It can only read what it's
+          told and talk back. The agent is the person in the room with the
+          keys. It describes the situation to the expert, does exactly
+          what the expert says, and reports back what happened. The
+          interface is the phone.
+        </p>
+
+        <h2>The model is a file that can't do anything on its own</h2>
+
+        <p>
+          The model I'm running, Qwen3-4B, is a 2.5GB file of numbers
+          called weights. Those numbers are the result of training, and
+          they encode everything the model knows. On its own, the file is
+          inert, the same way a game file can't play itself. Something has
+          to load it and do the math.
+        </p>
+
+        <p>
+          The model also remembers nothing between requests. Each time
+          it's asked something, it sees only what's in front of it in that
+          one request. Any sense of an ongoing conversation comes from
+          something else resending the history every time.
+        </p>
+
+        <h2>The engine is what makes the file think</h2>
+
+        <p>
+          Ollama is an inference server: the software that actually runs
+          a model. It downloads and stores models, loads them into GPU
+          memory, and does the computation that turns a prompt into a
+          reply, one word at a time. It also holds the working memory for
+          the current conversation, which is why a follow-up question
+          answers faster than the first one.
+        </p>
+
+        <p>
+          It translates in both directions, too. Every model family
+          expects its own text format, and when a model "calls a tool" it
+          really just writes specially marked text. Ollama converts
+          requests into the model's format and converts the model's
+          marked-up replies back into clean, structured data. Then it
+          offers all of that on one network port in a standard format, so
+          any program that speaks it can use the model.
+        </p>
+
+        <h2>The agent is a loop with hands</h2>
+
+        <p>
+          Hermes is regular Python code. It has no model of its own and
+          makes no decisions. It follows a fixed loop: send the model a
+          package of instructions, tool descriptions, notes, and the
+          request; if the model's reply asks for a tool, run it and send
+          the result back; repeat until the model replies with plain text
+          instead.
+        </p>
+
+        <p>
+          Hermes doesn't decide which tools are relevant to a request
+          either. Every enabled tool's description goes into every
+          package, which is why I turned off the tools I wasn't using. It
+          lists its skills and past sessions as options, and the model
+          decides whether to open them. Hermes supplies the menu. The
+          model does the choosing.
+        </p>
+
+        <p>
+          It doesn't choose the model either. Hermes uses whichever model
+          its configuration names, and when it asks for that model by
+          name, Ollama loads it if it isn't already in GPU memory.
+          Switching models is a setting I change, not something the agent
+          works out per task.
+        </p>
+
+        <h2>The interface is just a window</h2>
+
+        <p>
+          <a href="https://docs.openwebui.com/" target="_blank" rel="noopener noreferrer" class="prose-link">Open WebUI</a>
+          is a browser-based chat front end. It doesn't run models or
+          tools itself. In my setup it's connected to two places, and the
+          model dropdown decides which one a message goes to:
+        </p>
+
+        <ul>
+          <li><strong>hermes-agent</strong> sends the message to the agent, which can run commands and change files.</li>
+          <li><strong>The Qwen models</strong> go straight to Ollama for plain chat, with no tools and no agent in between.</li>
+        </ul>
+
+        <p>
+          Same window, two very different results. Picking a model in the
+          dropdown is really picking whether the agent is involved at all.
+        </p>
+
+        <h2>One request, start to finish</h2>
+
+        <p>
+          Here's what happened when I asked the agent to create a file
+          containing today's date:
+        </p>
+
+        <ol>
+          <li>Hermes built its package around my message and sent it through Ollama to the model.</li>
+          <li>The model replied with a tool request: run <code>date</code>.</li>
+          <li>Hermes ran <code>date</code> and sent the whole package back, now including the output.</li>
+          <li>The model replied with a second tool request: write a file with that output.</li>
+          <li>Hermes wrote the file and sent everything back again.</li>
+          <li>The model replied with plain text, which told Hermes the task was done, and the answer appeared on screen.</li>
+        </ol>
+
+        <p>
+          That's three separate calls to the model for one request, and
+          each one resent the entire history. This is why agents need such
+          large context windows: the package grows with every step, and
+          the model has to fit all of it at once. It's also the 64,000-token
+          minimum that forced the model change in
+          <a href="12-01-2026.html" class="prose-link">the previous entry</a>.
+        </p>
+
+        <p class="callout">
+          A naming trap: Nous Research makes both the Hermes agent and a
+          family of models also called Hermes. My setup runs the Hermes
+          <em>agent</em> with a Qwen <em>model</em>. Either one could be
+          replaced without touching the other.
+        </p>
+
+        <h2>Why keeping the layers separate pays off</h2>
+
+        <p>
+          Each layer can be replaced without changing the others. A
+          different engine, a different model, or a cloud provider instead
+          of my laptop's GPU is one configuration change, because every
+          piece talks to the next through a standard interface. It's the
+          same idea as
+          <a href="08-13-2026c.html" class="prose-link">reading a codebase by its layers</a>:
+          once you know what each layer is responsible for and what it's
+          allowed to call, the system stops looking like one mysterious
+          thing. Here, all of the agent's apparent intelligence belongs to
+          the model. The agent is the control loop and the hands. The
+          <a href="https://hermes-agent.nousresearch.com/docs" target="_blank" rel="noopener noreferrer" class="prose-link">Hermes documentation</a>
+          covers how its loop and tools work in more detail.
+        </p>
+
+      </div>
+
+      <nav class="entry-nav" aria-label="Entry navigation">
+        <span></span>
+        <a href="12-01-2026.html" class="prose-link">← Previous: 12-01-2026 Entry</a>
+        <span></span>
+      </nav>
+    </article>
+  </main>
+
+  <footer role="contentinfo">
+    <span>© 2026 Michael Rooney</span>
+    <span>
+      <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+        <img src="../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+      </a>
+    </span>
+    <span>Front-End Developer</span>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>
