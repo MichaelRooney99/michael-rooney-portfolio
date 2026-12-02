@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A Smaller Model Was the Fix for My Local AI Agent — Michael Rooney</title>
+  <meta name="description" content="Running a self-hosted AI agent on an 8GB laptop GPU came down to one number: the agent refuses any model with less than 64,000 tokens of context. The 8B model I started with topped out at 40,960, and the fix was a smaller 4B model with a far larger context window — plus firewall rules that had to live on the endpoints, because same-subnet traffic never reaches the router." />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Michael Rooney" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="A Smaller Model Was the Fix for My Local AI Agent — Michael Rooney" />
+  <meta property="og:description" content="My self-hosted agent refused any model under 64K context. On an 8GB GPU, the fix was a smaller model with a bigger context window, not a bigger model." />
+  <meta property="og:url" content="https://michaelrooney.dev/journal/12-01-2026.html" />
+  <meta property="og:site_name" content="Michael Rooney" />
+  <meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta property="og:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="A Smaller Model Was the Fix for My Local AI Agent — Michael Rooney" />
+  <meta name="twitter:description" content="My self-hosted agent refused any model under 64K context. On an 8GB GPU, the fix was a smaller model with a bigger context window, not a bigger model." />
+  <meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta name="twitter:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <link rel="canonical" href="https://michaelrooney.dev/journal/12-01-2026.html" />
+  <link rel="icon" type="image/svg+xml" href="../img/favicon/favicon.svg" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "A Smaller Model Was the Fix for My Local AI Agent",
+    "description": "Running a self-hosted AI agent on an 8GB laptop GPU came down to one number: the agent refuses any model with less than 64,000 tokens of context. The 8B model I started with topped out at 40,960, and the fix was a smaller 4B model with a far larger context window — plus firewall rules that had to live on the endpoints, because same-subnet traffic never reaches the router.",
+    "datePublished": "2026-12-01",
+    "url": "https://michaelrooney.dev/journal/12-01-2026.html",
+    "author": { "@type": "Person", "name": "Michael Rooney", "url": "https://michaelrooney.dev" }
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <nav class="nav" role="navigation" aria-label="Primary">
+      <a href="../index.html" class="logo" aria-label="Home">MR</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+      </button>
+      <ul id="primary-nav">
+        <li><a href="../portfolio-showcase.html" data-section="work">Work</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../journal.html" class="active">Journal</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <a href="../journal.html" class="back-link reveal">← Back to Journal</a>
+
+    <article>
+      <header class="entry-header reveal">
+        <div class="entry-meta">
+          <time datetime="12-01-2026">December 1, 2026</time>
+          <span class="tag tag-homelab">Homelab</span>
+          <span class="tag tag-learning">Learning</span>
+        </div>
+        <h1>A Smaller Model Was the Fix for My Local AI Agent</h1>
+      </header>
+
+      <div class="prose">
+
+        <p>
+          The model I picked for my self-hosted AI agent was rejected on
+          the first message. The agent requires at least 64,000 tokens of
+          context, and the model I had chosen tops out at 40,960. The fix
+          was not a bigger model. On a laptop GPU with 8GB of memory, it
+          was a smaller model with a much larger context window. That
+          trade, and the firewall rules around it, are what this build
+          actually taught me.
+        </p>
+
+        <h2>An agent and a model are two different things</h2>
+
+        <p>
+          An AI agent is a program that wraps a language model with tools:
+          it can run commands, read and write files, remember things
+          between sessions, and run jobs on a schedule. The model does
+          the thinking. The agent decides what to do with it. I'm using
+          <a href="https://hermes-agent.nousresearch.com/docs" target="_blank" rel="noopener noreferrer" class="prose-link">Hermes Agent</a>
+          from Nous Research for the agent and Ollama to run the model.
+        </p>
+
+        <p>
+          Separating them decided where each one lives. The model needs a
+          GPU, and the only real GPU I own is in my laptop, an RTX 5070
+          with 8GB of VRAM. The agent needs almost nothing, but it should
+          be always on, so it runs in a small container on Shasta, one of
+          the Proxmox nodes. The agent sends its requests across the
+          network to the laptop. When the laptop is asleep, the agent is
+          still running but can't think, which is fine for how I plan to
+          use it. Deterministic checks like "is a node down" or "is the UPS on
+          battery" already belong to the monitoring and alerting I set up in
+          <a href="05-02-2026.html" class="prose-link">Proactive Alerts</a>.
+          The agent is for work that needs judgment, and I'm at the
+          laptop when I'm asking for that.
+        </p>
+
+        <h2>Why an agent needs so much context</h2>
+
+        <p>
+          A model's context window is how much text it can consider at
+          once: the conversation, the instructions, and everything else
+          sent along with each request. A chatbot sends a little. An agent
+          sends a lot. Every request carries the agent's system
+          instructions, a description of every tool it's allowed to use,
+          and the results of every command it has run so far. Hermes
+          refuses to start a task with a model that can hold less than
+          64,000 tokens, and the error was explicit about it:
+        </p>
+
+<pre><code>Model qwen3:8b has a context window of 40,960 tokens, which is
+below the minimum 64,000 required by Hermes Agent.</code></pre>
+
+        <p>
+          I had already told Ollama to use 65,536 tokens of context.
+          Ollama quietly capped it at 40,960 anyway, because that's the
+          most this model supports. The setting was correct. The model
+          was the limit. Telling the agent the model could handle 64K
+          wouldn't have helped either: the model can't use memory it
+          doesn't have, and anything past its real limit would have been
+          cut off without an error.
+        </p>
+
+        <h2>Where 8GB of GPU memory actually goes</h2>
+
+        <p>
+          The model's weights are only part of what has to fit in GPU
+          memory. Ollama also keeps a working cache for the current
+          context, and that cache grows with the context size. The 8B
+          model's weights are about 5GB, but at 40K tokens of context the
+          total came to 11GB. Almost half of it spilled into regular
+          system memory, where it runs much slower. Two Ollama settings,
+          flash attention and an 8-bit context cache, brought that down
+          to 8.9GB with about 70% on the GPU. Even so, 64K of context on
+          an 8B model was never going to fit.
+        </p>
+
+        <p class="callout">
+          For running models locally, the GPU spec that matters most is
+          its memory, not its marketing numbers. The 5070 is rated at 798
+          "AI TOPS," but its 8GB of VRAM decides which models fit at all,
+          and its memory bandwidth decides how fast they answer.
+        </p>
+
+        <h2>The smaller model with the bigger memory</h2>
+
+        <p>
+          <a href="https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507" target="_blank" rel="noopener noreferrer" class="prose-link">Qwen3-4B-Instruct-2507</a>
+          is a newer release from the same model family with half the
+          parameters and a native context window of 262,144 tokens. Its
+          weights are about 2.5GB, which leaves room for a 64K context
+          cache. Ollama reported 65,536 tokens of context with about 72%
+          of the model on the GPU, and Hermes accepted it.
+        </p>
+
+        <p>
+          The real test was whether it could use tools, not just chat. I
+          asked it to create a file containing today's date. It ran
+          <code>date</code>, wrote the output to a file, and reported
+          back in under five seconds. The first message of a session takes
+          longer, about 24 seconds, because the model has to read the
+          agent's full set of instructions once. After that, Ollama keeps
+          that part cached and only processes what's new.
+        </p>
+
+        <p>
+          A 4B model has real limits. It's weaker at long chains of tool
+          calls than larger models, and that's the next thing to test. If
+          it isn't good enough, the honest answer is a hosted model for
+          the agent, with the laptop's GPU kept for chat and coding help.
+          That's an accepted trade, not a failure.
+        </p>
+
+        <h2>Why both firewall rules live on the endpoints</h2>
+
+        <p>
+          The laptop, the agent's container, and the Docker host that
+          runs the web interface are all on the same subnet. Traffic
+          between devices on the same subnet goes through the switch and
+          never reaches OPNsense, the same principle behind
+          <a href="04-10-2026.html" class="prose-link">segmenting the homelab with VLANs</a>.
+          A router rule would never see this traffic, so each
+          restriction had to live on the machine it protects. The laptop
+          got a Windows Firewall rule that only lets the homelab subnet
+          reach Ollama. The agent's container got an nftables rule that
+          only lets two machines reach its API: the laptop and the
+          Docker host running Open WebUI.
+        </p>
+
+        <p>
+          Hermes itself pushed me toward that second rule. On startup it
+          logged a warning that its API was reachable from the network
+          while running commands with full access to its container. That
+          warning was right. A bearer key protects the API, but anyone on
+          the subnet could still try it. The test that proved the fix was
+          a request that should fail: a query from Shasta, which isn't on
+          the allowlist, now times out, while the Docker host still gets
+          an answer. Being reachable and being allowed are different
+          things, which was also the point of
+          <a href="08-08-2026.html" class="prose-link">Publishing Isn't the Same as Protecting</a>.
+        </p>
+
+        <h2>Keeping the agent away from the keys</h2>
+
+        <p>
+          The easiest place to put the agent would have been the Ansible
+          control node from
+          <a href="05-07-2026.html" class="prose-link">Automation Infrastructure</a>.
+          It already has SSH access to every host, which is exactly the
+          problem: an agent there would inherit passwordless admin access
+          to the whole lab. Instead it runs as a regular user with no
+          admin rights, inside an unprivileged container, with no SSH
+          access to anything yet. Access to other machines will come one
+          host at a time, read-only first.
+        </p>
+
+        <h2>One name instead of an address</h2>
+
+        <p>
+          Every service points at one DNS name for the model, not the
+          laptop's IP address. It's a host override in the same Unbound
+          resolver that handles
+          <a href="08-29-2026.html" class="prose-link">ad-blocking at the router</a>.
+          If the model ever moves to a dedicated GPU machine, I change one
+          DNS entry and nothing else. I deliberately didn't route it
+          through my reverse proxy like the other services: the proxy's
+          default 60-second timeout would cut off a long answer partway
+          through, and on the local network it adds nothing.
+        </p>
+
+        <h2>What I'm taking from it</h2>
+
+        <p>
+          On a small GPU, the number to check first isn't how big a model
+          is. It's whether the model's context window meets what the
+          software using it requires, and whether both fit in GPU memory
+          together. A smaller model that meets the requirement beats a
+          larger one that doesn't. The
+          <a href="https://docs.ollama.com/integrations/hermes" target="_blank" rel="noopener noreferrer" class="prose-link">Ollama guide to running Hermes</a>
+          covers the basic setup if you want to try the same stack.
+        </p>
+
+      </div>
+
+      <nav class="entry-nav" aria-label="Entry navigation">
+        <span></span>
+        <a href="10-27-2026.html" class="prose-link">← Previous: 10-27-2026 Entry</a>
+        <span></span>
+      </nav>
+    </article>
+  </main>
+
+  <footer role="contentinfo">
+    <span>© 2026 Michael Rooney</span>
+    <span>
+      <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+        <img src="../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+      </a>
+    </span>
+    <span>Front-End Developer</span>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>
