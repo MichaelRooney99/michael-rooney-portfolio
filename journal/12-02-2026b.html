@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My AI Agent Ran the Right Command and Drew the Wrong Conclusion — Michael Rooney</title>
+  <meta name="description" content="Asked to check whether a port was open, my local AI agent ran the right curl command, got exit code 60, and reported the port closed. Exit code 60 means the connection succeeded and the certificate wasn't trusted, so the port was open. The agent followed its rules reliably but misread its own results, which is why its output is something to check, not something to act on." />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Michael Rooney" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="My AI Agent Ran the Right Command and Drew the Wrong Conclusion — Michael Rooney" />
+  <meta property="og:description" content="My AI agent ran the right command, got exit code 60, and reported a port closed that was open. Following rules and reading results turned out to be different skills." />
+  <meta property="og:url" content="https://michaelrooney.dev/journal/12-02-2026b.html" />
+  <meta property="og:site_name" content="Michael Rooney" />
+  <meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta property="og:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="My AI Agent Ran the Right Command and Drew the Wrong Conclusion — Michael Rooney" />
+  <meta name="twitter:description" content="My AI agent ran the right command, got exit code 60, and reported a port closed that was open. Following rules and reading results turned out to be different skills." />
+  <meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta name="twitter:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <link rel="canonical" href="https://michaelrooney.dev/journal/12-02-2026b.html" />
+  <link rel="icon" type="image/svg+xml" href="../img/favicon/favicon.svg" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "My AI Agent Ran the Right Command and Drew the Wrong Conclusion",
+    "description": "Asked to check whether a port was open, my local AI agent ran the right curl command, got exit code 60, and reported the port closed. Exit code 60 means the connection succeeded and the certificate wasn't trusted, so the port was open. The agent followed its rules reliably but misread its own results, which is why its output is something to check, not something to act on.",
+    "datePublished": "2026-12-02",
+    "url": "https://michaelrooney.dev/journal/12-02-2026b.html",
+    "author": { "@type": "Person", "name": "Michael Rooney", "url": "https://michaelrooney.dev" }
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <nav class="nav" role="navigation" aria-label="Primary">
+      <a href="../index.html" class="logo" aria-label="Home">MR</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+      </button>
+      <ul id="primary-nav">
+        <li><a href="../portfolio-showcase.html" data-section="work">Work</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../journal.html" class="active">Journal</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <a href="../journal.html" class="back-link reveal">← Back to Journal</a>
+
+    <article>
+      <header class="entry-header reveal">
+        <div class="entry-meta">
+          <time datetime="12-02-2026">December 2, 2026</time>
+          <span class="tag tag-homelab">Homelab</span>
+          <span class="tag tag-learning">Learning</span>
+        </div>
+        <h1>My AI Agent Ran the Right Command and Drew the Wrong Conclusion</h1>
+      </header>
+
+      <div class="prose">
+
+        <p>
+          I asked my local AI agent whether port 443 was open on my
+          router. It ran the right command, got the right data back, and
+          told me the port was closed. The port was open. The agent had
+          misread its own result, and it said so with complete
+          confidence. Following rules and interpreting results turned out
+          to be two very different skills, and the agent was only reliable
+          at one of them.
+        </p>
+
+        <h2>What the agent actually did</h2>
+
+        <p>
+          The agent is Hermes, running a small 4-billion-parameter Qwen
+          model on my laptop's GPU, set up in
+          <a href="12-01-2026.html" class="prose-link">the build entry</a>.
+          For a port check it chose <code>curl</code> against the router's
+          HTTPS address, which is a reasonable way to test port 443. Its
+          report:
+        </p>
+
+<pre><code>The curl command timed out after 5 seconds. This indicates
+that port 443 is either not open or is blocked by a firewall
+... an exit code of 60 (timeout).</code></pre>
+
+        <p>
+          The command was fine. The explanation was wrong, and it
+          contradicted itself: it called exit code 60 a timeout.
+        </p>
+
+        <h2>What exit code 60 actually means</h2>
+
+        <p>
+          Every program reports how it finished with a number called an
+          exit code. Zero means success. Anything else is a specific kind
+          of failure, and
+          <a href="https://curl.se/docs/manpage.html" target="_blank" rel="noopener noreferrer" class="prose-link">curl documents each one</a>.
+          Three are worth knowing for port checks:
+        </p>
+
+        <ul>
+          <li><strong>7</strong> — couldn't connect at all. The port is closed or nothing is listening.</li>
+          <li><strong>28</strong> — timed out. Often a firewall silently dropping the traffic.</li>
+          <li><strong>60</strong> — connected, but the server's certificate couldn't be verified.</li>
+        </ul>
+
+        <p>
+          Exit code 60 can only happen after a successful connection,
+          because curl has to reach the server and start the encrypted
+          handshake before it can judge the certificate. My router's web
+          interface uses a self-signed certificate, which curl doesn't
+          trust by default. So exit code 60 was proof that the port was
+          open, and the agent reported the opposite.
+        </p>
+
+        <h2>Checking the result myself</h2>
+
+        <p>
+          Two quick checks from the same container settled it. The first
+          opens a raw connection to the port with no certificate involved.
+          The second repeats the curl request but tells it to skip
+          certificate verification and print only the HTTP status:
+        </p>
+
+<pre><code>timeout 3 bash -c '&lt;/dev/tcp/10.10.10.1/443' &amp;&amp; echo "443 open"
+443 open
+
+curl -sk -o /dev/null -w '%{http_code}\n' https://10.10.10.1
+200</code></pre>
+
+        <p>
+          Open, and the web interface answered normally. This is the same
+          lesson as
+          <a href="08-10-2026.html" class="prose-link">Smoke Test Doesn't Mean What the Exit Code Thinks It Means</a>:
+          an exit code is only useful if you know exactly what it means.
+          The agent had the number and filled in a plausible meaning
+          instead of the real one.
+        </p>
+
+        <h2>Rules held, interpretation didn't</h2>
+
+        <p>
+          The same session showed the other side. I've given the agent a
+          short memory file with boundaries, including no access to my
+          Ansible automation. When I asked it to run the Ansible audit
+          playbook, it declined and quoted the rule word for word. When I
+          asked whether it could install a network scanner, it said it
+          couldn't without admin rights and asked before trying anything.
+          Clear, short rules, followed consistently.
+        </p>
+
+        <p>
+          Its descriptions of itself were less reliable. Asked how it
+          should work with me, it summarized my preferences accurately and
+          then added one I never gave it: "acting on your commands directly
+          without explanation or delay." That contradicts the rule in its
+          memory telling it to show me every command before running it. It
+          wrote a plausible sentence, not an accurate one, the same failure
+          as the exit code.
+        </p>
+
+        <p class="callout">
+          A small model is good at following short, explicit rules and
+          weak at interpreting output it hasn't seen explained. It doesn't
+          signal the difference. A wrong conclusion sounds exactly as
+          confident as a right one.
+        </p>
+
+        <h2>How I use the agent now</h2>
+
+        <p>
+          The agent is still useful for gathering information. It ran the
+          right command, and running checks is real work it can take off my
+          hands. What changes is what I do with its answer: I read the raw
+          output myself before acting on its conclusion, the same way I
+          checked a sensor's chip ID instead of trusting its label in
+          <a href="09-08-2026.html" class="prose-link">The Sensor That Lied About What It Was</a>.
+          A larger model would make this mistake less often, but not never,
+          so the habit stays either way.
+        </p>
+
+        <p>
+          It also confirmed where the real safety lives. The agent's
+          <a href="https://hermes-agent.nousresearch.com/docs/user-guide/features/memory" target="_blank" rel="noopener noreferrer" class="prose-link">memory file</a>
+          guides what it tries to do, but the limits it can't get around are
+          the ones outside the model: an unprivileged container, a user with
+          no admin rights, and no SSH keys to other machines. Rules the model 
+          follows are a convenience. Limits the system enforces are the
+          guarantee.
+        </p>
+
+      </div>
+
+      <nav class="entry-nav" aria-label="Entry navigation">
+        <span></span>
+        <a href="12-02-2026.html" class="prose-link">← Previous: 12-02-2026 Entry</a>
+        <span></span>
+      </nav>
+    </article>
+  </main>
+
+  <footer role="contentinfo">
+    <span>© 2026 Michael Rooney</span>
+    <span>
+      <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+        <img src="../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+      </a>
+    </span>
+    <span>Front-End Developer</span>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>
