@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Locking Down My AI Agent Without Cutting It Off — Michael Rooney</title>
+  <meta name="description" content="My self-hosted AI agent got a native interface that shows every command it runs, an outbound firewall at the router that allows only DNS and GitHub, documentation access that doesn't reopen the internet, and a new model chosen with test questions I already knew the answers to. Verifying the lockdown also exposed a firewall that hadn't logged anything since March." />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Michael Rooney" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Locking Down My AI Agent Without Cutting It Off — Michael Rooney" />
+  <meta property="og:description" content="An outbound firewall that allows only DNS and GitHub, docs access that doesn't reopen the internet, and a model chosen with known-answer tests." />
+  <meta property="og:url" content="https://michaelrooney.dev/journal/12-04-2026.html" />
+  <meta property="og:site_name" content="Michael Rooney" />
+  <meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta property="og:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Locking Down My AI Agent Without Cutting It Off — Michael Rooney" />
+  <meta name="twitter:description" content="An outbound firewall that allows only DNS and GitHub, docs access that doesn't reopen the internet, and a model chosen with known-answer tests." />
+  <meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta name="twitter:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <link rel="canonical" href="https://michaelrooney.dev/journal/12-04-2026.html" />
+  <link rel="icon" type="image/svg+xml" href="../img/favicon/favicon.svg" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Locking Down My AI Agent Without Cutting It Off",
+    "description": "My self-hosted AI agent got a native interface that shows every command it runs, an outbound firewall at the router that allows only DNS and GitHub, documentation access that doesn't reopen the internet, and a new model chosen with test questions I already knew the answers to. Verifying the lockdown also exposed a firewall that hadn't logged anything since March.",
+    "datePublished": "2026-12-04",
+    "url": "https://michaelrooney.dev/journal/12-04-2026.html",
+    "author": { "@type": "Person", "name": "Michael Rooney", "url": "https://michaelrooney.dev" }
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <nav class="nav" role="navigation" aria-label="Primary">
+      <a href="../index.html" class="logo" aria-label="Home">MR</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+      </button>
+      <ul id="primary-nav">
+        <li><a href="../portfolio-showcase.html" data-section="work">Work</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../journal.html" class="active">Journal</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <a href="../journal.html" class="back-link reveal">← Back to Journal</a>
+
+    <article>
+      <header class="entry-header reveal">
+        <div class="entry-meta">
+          <time datetime="12-04-2026">December 4, 2026</time>
+          <span class="tag tag-homelab">Homelab</span>
+          <span class="tag tag-learning">Learning</span>
+          <span class="tag tag-ai">AI</span>
+        </div>
+        <h1>Locking Down My AI Agent Without Cutting It Off</h1>
+      </header>
+
+      <div class="prose">
+
+        <p>
+          My self-hosted AI agent now has a firewall rule at the router
+          that lets it reach DNS and GitHub and nothing else. It still
+          reads documentation, and it now runs on a model that gets the
+          answers right. Getting there meant replacing its chat window,
+          finding out my laptop wasn't talking to the lab the way I
+          assumed, and testing models with questions I already knew the
+          answers to. Verifying the firewall rule also uncovered a much
+          older problem with the firewall itself, which became its own
+          entry:
+          <a href="12-04-2026b.html" class="prose-link">My Firewall Stopped Logging in March and Nothing Told Me</a>.
+        </p>
+
+        <h2>A chat window that hid what the agent was doing</h2>
+
+        <p>
+          I had been using Open WebUI, a general-purpose chat interface,
+          as the front end for the agent. It works, but it only shows the
+          final answer. The commands the agent runs happen out of sight,
+          which is exactly how
+          <a href="12-02-2026b.html" class="prose-link">the agent's misread exit code</a>
+          could have slipped past me. It also sends its own background
+          requests, like generating chat titles, and each one becomes a
+          full agent run.
+        </p>
+
+        <p>
+          Hermes ships its own
+          <a href="https://hermes-agent.nousresearch.com/docs/user-guide/features/web-dashboard" target="_blank" rel="noopener noreferrer" class="prose-link">web dashboard</a>,
+          whose chat tab shows every command as it runs and can ask me
+          before running anything that needs approval. It refuses to listen
+          on the network until a login is configured, and I limited it to my
+          laptop at two layers: a firewall rule on the agent's container and
+          an access list on the reverse proxy in front of it.
+        </p>
+
+        <h2>My laptop wasn't talking to the lab the way I thought</h2>
+
+        <p>
+          The dashboard worked from inside the container and failed from my
+          laptop, which was on the same network. Windows' own connection
+          test showed why: the traffic was leaving through Tailscale, my
+          VPN, not through Wi-Fi. With Tailscale's subnet routes turned on,
+          Windows preferred the VPN path to the lab even at home. The
+          traffic went out to the VPN and back in through the node that
+          advertises those routes, arriving from that node's address instead
+          of my laptop's. The firewall rule was correct. My assumption about
+          where the traffic came from was not. Turning off the subnet routes
+          while at home fixed it, and every other connection from the laptop
+          to the lab stopped taking the detour too.
+        </p>
+
+        <h2>What the lockdown actually protects against</h2>
+
+        <p>
+          The agent can read its own configuration file, which holds an API
+          key and the dashboard password, and it will eventually read my
+          notes. With open internet access, two things become easy: sending
+          those secrets somewhere, and reading text from a web page that
+          tries to give it instructions. The fix had to live on the router,
+          not inside the agent's container, because the root user inside the
+          container could change its own firewall. Nothing inside the
+          container can change OPNsense.
+        </p>
+
+        <ul>
+          <li><strong>DNS</strong> to the router — allowed.</li>
+          <li><strong>GitHub</strong> on ports 22 and 443 — allowed.</li>
+          <li><strong>Software updates</strong> on ports 80 and 443 — a rule that stays disabled until I'm updating.</li>
+          <li><strong>Everything else</strong> — rejected and logged.</li>
+        </ul>
+
+        <p>
+          The agent's connection to the language model on my laptop isn't
+          affected. Both are on the same subnet, so that traffic goes
+          through the switch and never reaches the router, the same
+          principle as
+          <a href="04-10-2026.html" class="prose-link">segmenting the homelab with VLANs</a>.
+          I chose reject over silently dropping, so a blocked request fails
+          in a fraction of a second instead of hanging until it times out.
+        </p>
+
+        <h2>GitHub doesn't have one address</h2>
+
+        <p>
+          My first GitHub rule used the hostname <code>github.com</code>,
+          which the router resolves to an IP address and checks against.
+          It failed on the first try: the router had resolved one address,
+          and the agent's container had resolved a different one a moment
+          later. GitHub rotates between many addresses, so a single lookup
+          can't represent it. GitHub publishes its address ranges at
+          <a href="https://api.github.com/meta" target="_blank" rel="noopener noreferrer" class="prose-link">api.github.com/meta</a>,
+          and the rule now uses those ranges. Three connections in a row
+          succeeded.
+        </p>
+
+        <h2>Keeping documentation within reach</h2>
+
+        <p>
+          Cutting off the internet also cut off documentation, which is
+          half of what makes an agent useful for coding and homelab work.
+          Two things solve most of it without reopening anything. A lot of
+          documentation lives on GitHub, so the agent can download just a
+          project's docs folder through the existing rule. And Hermes's own
+          documentation turned out to be installed alongside it already. For
+          documentation hosted elsewhere, the plan is a search engine and a
+          web proxy that only allows approved documentation sites, both
+          inside the lab.
+        </p>
+
+        <h2>Choosing a model with questions I already knew the answers to</h2>
+
+        <p>
+          Documentation only helps if the model reads it correctly. I tested
+          three models with two questions whose answers I already knew: is
+          port 443 open on my router, and how do you change Ollama's
+          default context length. The previous model got both wrong. For
+          the second, it searched for a full sentence, found nothing, and
+          answered with a command-line flag that doesn't exist, marked
+          "correct" with a green check. The real answer was one line away
+          in the file it had already found.
+        </p>
+
+        <p>
+          A newer model of the same size, Qwen3.5 4B, got both right,
+          quoting the exact line from the documentation. It also fits
+          entirely in my laptop's 8GB of GPU memory and replies about twice
+          as fast. A larger 9B model was also accurate but slower, and it
+          kept returning empty replies after its first command. I also added
+          a rule to the agent's memory: quote the exact line you're relying
+          on, and if a search finds nothing, say so and stop.
+        </p>
+
+        <p class="callout">
+          A wrong answer from a small model looks exactly like a right one.
+          Testing with questions you already know the answers to is the only
+          way to tell them apart before it matters.
+        </p>
+
+        <h2>What I'm taking from it</h2>
+
+        <p>
+          The useful limits on an agent are the ones it can't change: a
+          firewall on a different machine, a user without admin rights,
+          and a container boundary. Rules in its memory help it behave,
+          but they're a convenience, not a guarantee. Within those limits it
+          can still be useful, as long as access is opened deliberately: one
+          service, one address range, one documentation site at a time.
+        </p>
+
+      </div>
+
+      <nav class="entry-nav" aria-label="Entry navigation">
+        <span></span>
+        <a href="12-02-2026b.html" class="prose-link">← Previous: 12-02-2026b Entry</a>
+        <a href="12-04-2026b.html" class="prose-link">Next: 12-04-2026b Entry →</a>
+        <span></span>
+      </nav>
+    </article>
+  </main>
+
+  <footer role="contentinfo">
+    <span>© 2026 Michael Rooney</span>
+    <span>
+      <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+        <img src="../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+      </a>
+    </span>
+    <span>Front-End Developer</span>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

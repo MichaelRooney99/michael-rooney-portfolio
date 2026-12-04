@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Firewall Stopped Logging in March and Nothing Told Me — Michael Rooney</title>
+  <meta name="description" content="While verifying a new firewall rule, I found my OPNsense router hadn't written a single log entry since March 22. Local logging was switched off during a disk-full emergency and never switched back on, so every rule set to log had been logging nothing for eight and a half months. The fix was to log less, on purpose, and make a full disk impossible to miss." />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Michael Rooney" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="My Firewall Stopped Logging in March and Nothing Told Me — Michael Rooney" />
+  <meta property="og:description" content="Local logging was switched off during a disk-full emergency in March and never switched back on. Eight and a half months of silence, found by testing one rule." />
+  <meta property="og:url" content="https://michaelrooney.dev/journal/12-04-2026b.html" />
+  <meta property="og:site_name" content="Michael Rooney" />
+  <meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta property="og:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="My Firewall Stopped Logging in March and Nothing Told Me — Michael Rooney" />
+  <meta name="twitter:description" content="Local logging was switched off during a disk-full emergency in March and never switched back on. Eight and a half months of silence, found by testing one rule." />
+  <meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta name="twitter:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <link rel="canonical" href="https://michaelrooney.dev/journal/12-04-2026b.html" />
+  <link rel="icon" type="image/svg+xml" href="../img/favicon/favicon.svg" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "My Firewall Stopped Logging in March and Nothing Told Me",
+    "description": "While verifying a new firewall rule, I found my OPNsense router hadn't written a single log entry since March 22. Local logging was switched off during a disk-full emergency and never switched back on, so every rule set to log had been logging nothing for eight and a half months. The fix was to log less, on purpose, and make a full disk impossible to miss.",
+    "datePublished": "2026-12-04",
+    "url": "https://michaelrooney.dev/journal/12-04-2026b.html",
+    "author": { "@type": "Person", "name": "Michael Rooney", "url": "https://michaelrooney.dev" }
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <nav class="nav" role="navigation" aria-label="Primary">
+      <a href="../index.html" class="logo" aria-label="Home">MR</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+      </button>
+      <ul id="primary-nav">
+        <li><a href="../portfolio-showcase.html" data-section="work">Work</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../journal.html" class="active">Journal</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <a href="../journal.html" class="back-link reveal">← Back to Journal</a>
+
+    <article>
+      <header class="entry-header reveal">
+        <div class="entry-meta">
+          <time datetime="12-04-2026">December 4, 2026</time>
+          <span class="tag tag-homelab">Homelab</span>
+          <span class="tag tag-learning">Learning</span>
+          <span class="tag tag-ai">AI</span>
+        </div>
+        <h1>My Firewall Stopped Logging in March and Nothing Told Me</h1>
+      </header>
+
+      <div class="prose">
+
+        <p>
+          My OPNsense router hadn't written a single firewall log entry
+          since March 22. Local logging had been switched off during a
+          disk-full emergency that month and never switched back on, so
+          every rule set to log had been logging nothing for eight and a
+          half months. There was no error, no warning, and no alert. I found
+          it only because I was testing a new rule and expected to see it in
+          the log.
+        </p>
+
+        <h2>The rule worked, but the log said nothing</h2>
+
+        <p>
+          The new rule rejects outbound internet traffic from my
+          <a href="12-04-2026.html" class="prose-link">self-hosted AI agent</a>,
+          with logging turned on. I checked that it worked in two
+          independent ways. From the agent's container, a request to an
+          outside website failed with "connection refused," which is the
+          router answering on the rule's behalf. On the router, OPNsense's
+          Inspect view, which adds live counters to each rule, showed
+          packets matching it. The rule was working.
+        </p>
+
+        <p>
+          The firewall log, filtered to the agent's address, was empty.
+          That made the log the thing to doubt, not the rule. An empty log
+          only means nothing was found if something was actually writing to
+          it.
+        </p>
+
+        <h2>Ruling out the clock first</h2>
+
+        <p>
+          The first unfiltered view of the log was full of entries dated
+          March 22. A wrong system clock would explain that, so I checked
+          the date on the OPNsense dashboard first. It was correct. The
+          plain log view, set to show the last day, contained exactly one
+          entry, from 00:59 on March 22. So the log wasn't mislabeled. It
+          had simply stopped.
+        </p>
+
+        <h2>What happened in March</h2>
+
+        <p>
+          My changelog for March 21 had the rest of the story. OPNsense's
+          web interface had been going blank, the same symptom I'd first
+          blamed on a Proxmox firewall change in
+          <a href="03-16-2026.html" class="prose-link">Fixing What I Broke</a>.
+          This time the real cause was 51GB of logs filling the disk past
+          capacity. I cleared the logs and set retention limits. At some
+          point during that fix, local logging was also turned off, which
+          stopped the disk from filling. It was never turned back on. The
+          setting was a single checkbox: System → Settings → Logging →
+          "Enable local logging," unticked.
+        </p>
+
+        <h2>Where 51GB of logs came from</h2>
+
+        <p>
+          The last entry before logging stopped hinted at the cause. It was
+          an IPv6 multicast packet from the internet side, discovery
+          chatter from devices on my ISP's network, dropped by OPNsense's
+          built-in rule that blocks reserved address ranges. That rule logs
+          by default, and so do the default block and pass rules. Several
+          entries a second, every second, adds up fast. Almost all of it was
+          traffic I never needed a record of.
+        </p>
+
+        <h2>The fix was to log less, on purpose</h2>
+
+        <p>
+          Turning logging back on alone would only have restarted the
+          countdown to another full disk. So the fix had three parts:
+        </p>
+
+        <ul>
+          <li><strong>Local logging re-enabled</strong>, with a size cap: 31 files of at most 100MB each, instead of a file count with no size limit.</li>
+          <li><strong>Logging turned off for the default rules</strong> — default block, default pass, reserved ranges, and private networks.</li>
+          <li><strong>Only rules I mark for logging write entries</strong>, like the agent's reject rule.</li>
+        </ul>
+
+        <p class="callout">
+          Logging settings change what gets recorded, not what gets
+          allowed. Every one of those default rules still blocks and passes
+          exactly what it did before. They just stopped writing a line for
+          every packet.
+        </p>
+
+        <p>
+          The first new log entry since March 22 appeared a few minutes
+          later: the AI agent's request to an outside website, rejected
+          and labeled with the rule's name. The
+          <a href="https://docs.opnsense.org/manual/logging.html" target="_blank" rel="noopener noreferrer" class="prose-link">OPNsense logging documentation</a>
+          covers where each log lives and how rotation works.
+        </p>
+
+        <h2>Making it loud next time</h2>
+
+        <p>
+          The disk filling up in March was a loud failure: the web interface
+          broke. The fix created a quiet one that lasted far longer. Two
+          changes make a repeat harder to miss. My monitoring now alerts when
+          OPNsense's disk passes a usage threshold, so a growing log is
+          caught long before it's an emergency. And the router's
+          configuration export goes into version control after the change,
+          so the settings are on record, not just in the router.
+        </p>
+
+        <p>
+          The broader lesson is about emergency fixes. Turning something off
+          to stop a fire is reasonable in the moment. It also needs a note
+          to turn it back on, because nothing will remind you. This is the
+          same pattern as the
+          <a href="08-29-2026.html" class="prose-link">ad-blocking setup on the same router</a>:
+          a setting is only as real as the traffic, or here the log, that
+          actually proves it's working.
+        </p>
+
+      </div>
+
+      <nav class="entry-nav" aria-label="Entry navigation">
+        <span></span>
+        <a href="12-04-2026.html" class="prose-link">← Previous: 12-04-2026 Entry</a>
+        <span></span>
+      </nav>
+    </article>
+  </main>
+
+  <footer role="contentinfo">
+    <span>© 2026 Michael Rooney</span>
+    <span>
+      <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+        <img src="../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+      </a>
+    </span>
+    <span>Front-End Developer</span>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>
