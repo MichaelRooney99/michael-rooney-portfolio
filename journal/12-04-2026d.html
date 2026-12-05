@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Alerts I Thought I Had — Michael Rooney</title>
+  <meta name="description" content="A cross-check of my homelab documentation flagged a UPS alert querying a metric that doesn't exist. Checking Grafana directly turned up something worse: no alert rules at all, and the three I had documented in May couldn't have fired even if they existed. Rebuilt so that silence means healthy, not broken, and proven with a test alert delivered to Discord." />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Michael Rooney" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="The Alerts I Thought I Had — Michael Rooney" />
+  <meta property="og:description" content="My UPS alerts didn't exist, and the documented versions couldn't have fired anyway. Rebuilt so that silence means healthy, and proven with a real test." />
+  <meta property="og:url" content="https://michaelrooney.dev/journal/12-04-2026d.html" />
+  <meta property="og:site_name" content="Michael Rooney" />
+  <meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta property="og:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Alerts I Thought I Had — Michael Rooney" />
+  <meta name="twitter:description" content="My UPS alerts didn't exist, and the documented versions couldn't have fired anyway. Rebuilt so that silence means healthy, and proven with a real test." />
+  <meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta name="twitter:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <link rel="canonical" href="https://michaelrooney.dev/journal/12-04-2026d.html" />
+  <link rel="icon" type="image/svg+xml" href="../img/favicon/favicon.svg" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "The Alerts I Thought I Had",
+    "description": "A cross-check of my homelab documentation flagged a UPS alert querying a metric that doesn't exist. Checking Grafana directly turned up something worse: no alert rules at all, and the three I had documented in May couldn't have fired even if they existed. Rebuilt so that silence means healthy, not broken, and proven with a test alert delivered to Discord.",
+    "datePublished": "2026-12-04",
+    "url": "https://michaelrooney.dev/journal/12-04-2026d.html",
+    "author": { "@type": "Person", "name": "Michael Rooney", "url": "https://michaelrooney.dev" }
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <nav class="nav" role="navigation" aria-label="Primary">
+      <a href="../index.html" class="logo" aria-label="Home">MR</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+      </button>
+      <ul id="primary-nav">
+        <li><a href="../portfolio-showcase.html" data-section="work">Work</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../journal.html" class="active">Journal</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <a href="../journal.html" class="back-link reveal">← Back to Journal</a>
+
+    <article>
+      <header class="entry-header reveal">
+        <div class="entry-meta">
+          <time datetime="12-04-2026">December 4, 2026</time>
+          <span class="tag tag-homelab">Homelab</span>
+          <span class="tag tag-learning">Learning</span>
+        </div>
+        <h1>The Alerts I Thought I Had</h1>
+      </header>
+
+      <div class="prose">
+
+        <p>
+          My homelab had no working alerts. If the power had gone out, the
+          UPS would have kept everything running and then shut it down, and
+          Grafana would never have told me it was happening. The alert rules I
+          described in May weren't in Grafana, and the versions I had
+          documented couldn't have fired even if they had been. I found out
+          because an AI model cross-checking my documentation noticed that
+          two notes disagreed about a metric's name.
+        </p>
+
+        <h2>Two notes that didn't agree</h2>
+
+        <p>
+          Earlier the same day I had a large AI model read my whole runbook
+          library and build a knowledge base for my local agent, described in
+          <a href="12-04-2026c.html" class="prose-link">Giving My AI Agent Its Own Notebook</a>.
+          One of the things I asked it for was a list of places where my
+          notes contradict each other. One item stood out: my Grafana notes
+          said the "shutdown imminent" alert queried
+          <code>nut_battery_runtime</code>, while my UPS dashboard, in the
+          same file, used <code>nut_battery_runtime_seconds</code>. The model
+          labeled it an inference, not a confirmed fault. That was the right
+          call, and it made it something to check.
+        </p>
+
+        <h2>Checking at the source</h2>
+
+        <p>
+          The fastest way to settle what a metric is called is to ask
+          Prometheus directly through its
+          <a href="https://prometheus.io/docs/prometheus/latest/querying/api/" target="_blank" rel="noopener noreferrer" class="prose-link">HTTP API</a>,
+          without going through a dashboard:
+        </p>
+
+<pre><code>query=nut_battery_runtime          → "result":[]
+query=nut_battery_runtime_seconds  → "result":[{...10.10.10.55:3493...}]</code></pre>
+
+        <p>
+          The name the alert used returned nothing. An alert built on a
+          metric that doesn't exist can never fire, and it never shows an
+          error either. It just stays quiet.
+        </p>
+
+        <h2>The rules weren't there at all</h2>
+
+        <p>
+          I opened Grafana's alert rules page to fix the query. It was empty:
+          no rules in Grafana, none in Prometheus. The folder I had made for
+          them still existed, so the data hadn't been wiped. Whether the
+          rules were never saved or lost along the way, I can't tell now.
+          What I can tell is that my roadmap had "Grafana alerting" checked
+          off, and I had checked it based on my notes, not on Grafana.
+        </p>
+
+        <h2>Even if they had existed, they wouldn't have fired</h2>
+
+        <p>
+          I described three rules in
+          <a href="05-02-2026.html" class="prose-link">Proactive Alerts</a>
+          back in May. Reading them again with today's data, each one was
+          broken in a different way:
+        </p>
+
+        <ul>
+          <li><strong>Node down:</strong> <code>up == 0</code>, firing when the result is above 0. That query only returns nodes whose value is 0, and 0 is never above 0.</li>
+          <li><strong>On battery:</strong> <code>nut_ups_status == 2</code>. The exporter reports each UPS status as its own series, valued 0 or 1. Nothing is ever 2.</li>
+          <li><strong>Shutdown imminent:</strong> <code>nut_battery_runtime</code>, the metric that doesn't exist.</li>
+        </ul>
+
+        <p>
+          The May entry also had this callout: a query that returns "No
+          Data" is "exactly what you want to see," because it means nothing
+          has failed. That was the real mistake. A query that returns nothing
+          looks the same whether everything is fine or the query is broken.
+          All three of my rules returned nothing, all the time, and that
+          looked like health.
+        </p>
+
+        <h2>Rebuilding so silence means something</h2>
+
+        <p>
+          The rebuilt rules always return a value while they work, and treat
+          a missing value as a problem:
+        </p>
+
+        <ul>
+          <li><strong>Node offline:</strong> <code>up{job="node_exporter"}</code> below 1. Every healthy node returns 1, so a dead node shows up as 0.</li>
+          <li><strong>UPS on battery:</strong> <code>nut_ups_status{status="OB"}</code> above 0, after listing every status flag the exporter actually reports.</li>
+          <li><strong>UPS runtime low:</strong> <code>nut_battery_runtime_seconds</code> below 600. The UPS's own shutdown starts at 300 seconds, so an alert at 300 would arrive just as the machines start powering off.</li>
+          <li><strong>Low battery</strong> and <strong>replace battery:</strong> the UPS's own warning flags, as their own rules.</li>
+        </ul>
+
+        <p>
+          Every rule is set to alert when it gets no data. If a metric is ever
+          renamed again, or the exporter goes quiet, I hear about it instead
+          of hearing nothing. One more detail: Grafana's visual query builder
+          treated the full query I typed as the name of a metric, which would
+          have recreated the original problem. Writing the queries in code
+          mode avoided it.
+        </p>
+
+        <h2>Proving it, not assuming it</h2>
+
+        <p>
+          A rule that exists still isn't proof that an alert will reach me.
+          I temporarily set the runtime rule to fire at under 9,999 seconds,
+          which is always true. Within a couple of minutes it fired, and
+          <a href="07-02-2026.html" class="prose-link">roastbot</a>, my
+          Discord relay, posted it with its usual commentary. Then I set the
+          threshold back to 600. That is the first time I've actually seen
+          one of these alerts arrive.
+        </p>
+
+        <p class="callout">
+          A safeguard I haven't seen work is a safeguard I'm assuming works.
+          Prove it once with a real test, and prove it again after anything
+          it depends on changes.
+        </p>
+
+        <h2>The same lesson twice in one day</h2>
+
+        <p>
+          Hours earlier I'd found that
+          <a href="12-04-2026b.html" class="prose-link">my firewall had stopped logging in March</a>.
+          It's the same pattern from a different direction: a safeguard
+          that existed in my notes and not in the system, failing so quietly
+          that nothing ever looked wrong. Both were found by checking the
+          source directly instead of trusting the documentation. Going
+          forward, nothing gets checked off on the roadmap until I've seen
+          it work: a log entry I can read, or an alert I actually received.
+        </p>
+
+      </div>
+
+      <nav class="entry-nav" aria-label="Entry navigation">
+        <span></span>
+        <a href="12-04-2026c.html" class="prose-link">← Previous: 12-04-2026c Entry</a>
+        <span></span>
+      </nav>
+    </article>
+  </main>
+
+  <footer role="contentinfo">
+    <span>© 2026 Michael Rooney</span>
+    <span>
+      <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+        <img src="../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+      </a>
+    </span>
+    <span>Front-End Developer</span>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

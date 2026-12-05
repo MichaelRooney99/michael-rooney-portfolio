@@ -122,6 +122,15 @@
           </ul>
 
           <p class="callout">
+            <strong>Update, December 4, 2026:</strong> these rules weren't
+            actually in Grafana when I checked in December, and as written
+            here none of them could have fired. The "No Data" reasoning below
+            is what hid it. The rebuilt rules, and how they were proven
+            working, are in
+            <a href="12-04-2026d.html" class="prose-link">The Alerts I Thought I Had</a>.
+          </p>
+
+          <p class="callout">
             One major realization: Prometheus queries that return "No Data" 
             for an alert like <code>up == 0</code> are exactly what you 
             want to see. It means the condition for failure hasn't been met.
