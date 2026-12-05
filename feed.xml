@@ -5,8 +5,15 @@
     <link>https://michaelrooney.dev/journal.html</link>
     <description>Homelabbing, certifications, front-end development, and the process of transitioning into tech — documented as it happens.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 04 Dec 2026 21:57:35 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 00:02:03 GMT</lastBuildDate>
     <atom:link href="https://michaelrooney.dev/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Giving My AI Agent Its Own Notebook</title>
+      <link>https://michaelrooney.dev/journal/12-04-2026c.html</link>
+      <guid isPermaLink="true">https://michaelrooney.dev/journal/12-04-2026c.html</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[Read-only access to my Obsidian vault, a separate notebook for the agent, and a review step that caught a note that was mostly invented.]]></description>
+    </item>
     <item>
       <title>My Firewall Stopped Logging in March and Nothing Told Me</title>
       <link>https://michaelrooney.dev/journal/12-04-2026b.html</link>

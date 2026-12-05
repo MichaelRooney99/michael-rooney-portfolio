@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Giving My AI Agent Its Own Notebook — Michael Rooney</title>
+  <meta name="description" content="My self-hosted AI agent can now read my Obsidian vault through a read-only GitHub deploy key, and keeps notes of its own in a separate git repository that I pull into the vault and review before anything is saved for good. Its first note was mostly invented; the second, written from a source it was told to use, was accurate. The review step caught the difference." />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Michael Rooney" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Giving My AI Agent Its Own Notebook — Michael Rooney" />
+  <meta property="og:description" content="Read-only access to my Obsidian vault, a separate notebook for the agent, and a review step that caught a note that was mostly invented." />
+  <meta property="og:url" content="https://michaelrooney.dev/journal/12-04-2026c.html" />
+  <meta property="og:site_name" content="Michael Rooney" />
+  <meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta property="og:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Giving My AI Agent Its Own Notebook — Michael Rooney" />
+  <meta name="twitter:description" content="Read-only access to my Obsidian vault, a separate notebook for the agent, and a review step that caught a note that was mostly invented." />
+  <meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta name="twitter:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <link rel="canonical" href="https://michaelrooney.dev/journal/12-04-2026c.html" />
+  <link rel="icon" type="image/svg+xml" href="../img/favicon/favicon.svg" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Giving My AI Agent Its Own Notebook",
+    "description": "My self-hosted AI agent can now read my Obsidian vault through a read-only GitHub deploy key, and keeps notes of its own in a separate git repository that I pull into the vault and review before anything is saved for good. Its first note was mostly invented; the second, written from a source it was told to use, was accurate. The review step caught the difference.",
+    "datePublished": "2026-12-04",
+    "url": "https://michaelrooney.dev/journal/12-04-2026c.html",
+    "author": { "@type": "Person", "name": "Michael Rooney", "url": "https://michaelrooney.dev" }
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <nav class="nav" role="navigation" aria-label="Primary">
+      <a href="../index.html" class="logo" aria-label="Home">MR</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+      </button>
+      <ul id="primary-nav">
+        <li><a href="../portfolio-showcase.html" data-section="work">Work</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../journal.html" class="active">Journal</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <a href="../journal.html" class="back-link reveal">← Back to Journal</a>
+
+    <article>
+      <header class="entry-header reveal">
+        <div class="entry-meta">
+          <time datetime="12-04-2026">December 4, 2026</time>
+          <span class="tag tag-homelab">Homelab</span>
+          <span class="tag tag-learning">Learning</span>
+          <span class="tag tag-ai">AI</span>
+        </div>
+        <h1>Giving My AI Agent Its Own Notebook</h1>
+      </header>
+
+      <div class="prose">
+
+        <p>
+          My self-hosted AI agent can now read my Obsidian vault, the
+          notes behind most of this homelab, but it can't change a word
+          of it. It also has a notebook of its own: a separate set of
+          notes it writes, which I pull into my vault and review before
+          anything is saved for good. The first note it wrote was mostly
+          invented. The second was accurate. The only difference was how
+          I asked, and the review step is what showed me which was which.
+          This builds on
+          <a href="12-04-2026.html" class="prose-link">locking down the agent's internet access</a>
+          earlier the same day.
+        </p>
+
+        <h2>Why not just share the vault?</h2>
+
+        <p>
+          The simplest option was to give the agent my vault folder. The
+          problem is that two writers editing the same notes eventually
+          collide, and a small AI model is the less careful of the two.
+          So each side writes only to its own space:
+        </p>
+
+        <ul>
+          <li><strong>My vault</strong> — I write it. The agent gets a read-only copy.</li>
+          <li><strong>The agent's notebook</strong> — the agent writes it. I get a copy inside my vault.</li>
+          <li><strong>Anything saved permanently</strong> — only I push it, after reading what changed.</li>
+        </ul>
+
+        <p>
+          Both are git repositories, so every change arrives as a
+          reviewable diff, and nothing the agent writes reaches GitHub
+          without passing through me.
+        </p>
+
+        <h2>Read-only, enforced by GitHub</h2>
+
+        <p>
+          The agent clones my vault with a GitHub deploy key: an SSH key
+          attached to one repository rather than to my account. According
+          to
+          <a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys" target="_blank" rel="noopener noreferrer" class="prose-link">GitHub's documentation on deploy keys</a>,
+          they're read-only by default and only grant access to a single
+          repository.
+          I didn't take that on faith. I made a test commit and tried to
+          push it:
+        </p>
+
+<pre><code>ERROR: The key you are authenticating with has been marked as read only.</code></pre>
+
+        <p>
+          That's a limit the agent can't argue its way around, because it's
+          enforced on GitHub's servers, not in the agent's instructions. A
+          scheduled job resets the agent's copy to match GitHub every 30
+          minutes, so even edits it makes locally disappear on the next
+          sync. Before any of this, I scanned the vault for passwords, tokens
+          and keys. Everything that matched was a placeholder.
+        </p>
+
+        <h2>The agent's notebook and the review gate</h2>
+
+        <p>
+          The agent writes its notes in its own git repository, in the same
+          Markdown format Obsidian uses, and commits them. It has no
+          credentials to push anywhere. On my laptop, that repository is
+          cloned into a folder inside my vault, which my vault's own git
+          ignores, so the agent's notes show up in Obsidian's search and
+          links without mixing into my history. To bring them in, I fetch
+          and read the diff before merging:
+        </p>
+
+<pre><code>git fetch
+git log --oneline HEAD..origin/main
+git diff HEAD..origin/main
+git merge --ff-only origin/main</code></pre>
+
+        <p>
+          <code>--ff-only</code> refuses to merge if the two copies have
+          diverged, which can only happen if I edited the agent's notes
+          myself. The rule follows from it: if a note needs changing, I ask
+          the agent to change it. Once reviewed, I push the notebook to a
+          private GitHub repository as a backup.
+        </p>
+
+        <h2>The first note was mostly fiction</h2>
+
+        <p>
+          The first test was "write a note explaining how the vault sync
+          works." The note got three facts right: it runs every 30 minutes,
+          it's read-only, and local edits are wiped. Everything else was
+          invented: hourly backups through GitHub Actions, an Obsidian sync
+          plugin, automatic retries, and a claim that the vault stores API
+          credentials "securely," which it doesn't, as the scan showed. It
+          also ran its git commands in the wrong folder and created an empty
+          repository I had to remove. The note never made it past review.
+        </p>
+
+        <p>
+          The same model wrote an accurate note when I changed the request.
+          Instead of asking it to explain, I gave it a source to use: run
+          <code>crontab -l</code>, write the note using only that and what it
+          already knows about the vault, quote the scheduled job, then run
+          these exact git commands. The result described the sync correctly
+          and committed cleanly. Even then, its "quoted" job dropped one flag
+          from the real line, a small slip that only the diff revealed.
+        </p>
+
+        <p class="callout">
+          Ask a small model to explain something and it fills gaps with
+          plausible fiction. Give it the source and tell it to use only that,
+          and it summarizes accurately. Either way, read what it wrote before
+          you keep it.
+        </p>
+
+        <h2>The safety net that caught a mistake I didn't see</h2>
+
+        <p>
+          At one point I asked the agent to "read" one of its memory entries.
+          Its memory tool can add, edit or remove entries but can't read
+          them, so the model reached for remove, targeting the instruction
+          that tells it where its notebook lives. It didn't go through,
+          because I had set the agent to ask for approval before changing its
+          memory. That setting was the same kind of limit as the deploy key:
+          something outside the model that held when the model got it wrong,
+          the same lesson as
+          <a href="12-02-2026b.html" class="prose-link">the agent that ran the right command and drew the wrong conclusion</a>.
+        </p>
+
+        <h2>What I'm taking from it</h2>
+
+        <p>
+          Giving an AI agent access to my notes turned out to be mostly about
+          deciding who can write what, and putting a review step everywhere
+          its work becomes permanent. The pieces that made it safe aren't
+          clever: a read-only key, separate repositories, a merge that refuses
+          surprises, and a diff I actually read. The same day's work on the
+          router,
+          <a href="12-04-2026b.html" class="prose-link">where firewall logging had been silently off since March</a>,
+          made the same point from the other direction: a safeguard only
+          counts if something proves it's working.
+        </p>
+
+      </div>
+
+      <nav class="entry-nav" aria-label="Entry navigation">
+        <span></span>
+        <a href="12-04-2026b.html" class="prose-link">← Previous: 12-04-2026b Entry</a>
+        <span></span>
+      </nav>
+    </article>
+  </main>
+
+  <footer role="contentinfo">
+    <span>© 2026 Michael Rooney</span>
+    <span>
+      <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+        <img src="../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+      </a>
+    </span>
+    <span>Front-End Developer</span>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>
