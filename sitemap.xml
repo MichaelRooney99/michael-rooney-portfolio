@@ -21,6 +21,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://michaelrooney.dev/work/capstone/case-study.html</loc>
+    <lastmod>2026-09-08</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://michaelrooney.dev/work/leftfootlabs/leftfootlabs-index.html</loc>
     <lastmod>2026-09-14</lastmod>
     <priority>0.8</priority>
@@ -601,7 +606,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://michaelrooney.dev/work/capstone/journal07-12-2026.html</loc>
+    <loc>https://michaelrooney.dev/work/capstone/journal/07-12-2026.html</loc>
     <lastmod>2026-08-17</lastmod>
     <priority>0.6</priority>
   </url>
@@ -656,7 +661,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://michaelrooney.dev/work/capstone/jounral/06-09-2026.html</loc>
+    <loc>https://michaelrooney.dev/work/capstone/journal/06-09-2026.html</loc>
     <lastmod>2026-08-17</lastmod>
     <priority>0.6</priority>
   </url>
