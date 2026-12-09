@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>When the Right Answer Is &#x27;The Site Doesn&#x27;t Cover That&#x27; — Michael Rooney</title>
+  <meta name="description" content="Portfolio mode first refused broad questions like &#x27;describe Mike&#x27;, because they scored the same as personal ones like salary and no cutoff could separate them. A site overview built by the indexer fixed broad questions, and grounding rules handle personal ones. Plus dated passages, a validation bug that looked like a privacy filter, and a phone layout." />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Michael Rooney" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="When the Right Answer Is &#x27;The Site Doesn&#x27;t Cover That&#x27; — Michael Rooney" />
+  <meta property="og:description" content="Broad questions and personal ones scored the same, so a cutoff couldn&#x27;t tell them apart. An overview built from the site fixed one, grounding rules handle the other." />
+  <meta property="og:url" content="https://michaelrooney.dev/journal/12-08-2026c.html" />
+  <meta property="og:site_name" content="Michael Rooney" />
+  <meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta property="og:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="When the Right Answer Is &#x27;The Site Doesn&#x27;t Cover That&#x27; — Michael Rooney" />
+  <meta name="twitter:description" content="Broad questions and personal ones scored the same, so a cutoff couldn&#x27;t tell them apart. An overview built from the site fixed one, grounding rules handle the other." />
+  <meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta name="twitter:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <link rel="canonical" href="https://michaelrooney.dev/journal/12-08-2026c.html" />
+  <link rel="icon" type="image/svg+xml" href="../img/favicon/favicon.svg" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "When the Right Answer Is 'The Site Doesn't Cover That'",
+    "description": "Portfolio mode first refused broad questions like 'describe Mike', because they scored the same as personal ones like salary and no cutoff could separate them. A site overview built by the indexer fixed broad questions, and grounding rules handle personal ones. Plus dated passages, a validation bug that looked like a privacy filter, and a phone layout.",
+    "datePublished": "2026-12-08",
+    "url": "https://michaelrooney.dev/journal/12-08-2026c.html",
+    "author": {
+      "@type": "Person",
+      "name": "Michael Rooney",
+      "url": "https://michaelrooney.dev"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <nav class="nav" role="navigation" aria-label="Primary">
+      <a href="../index.html" class="logo" aria-label="Home">MR</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+      </button>
+      <ul id="primary-nav">
+        <li><a href="../portfolio-showcase.html" data-section="work">Work</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../journal.html" class="active">Journal</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <a href="../journal.html" class="back-link reveal">← Back to Journal</a>
+
+    <article>
+      <header class="entry-header reveal">
+        <div class="entry-meta">
+          <time datetime="12-08-2026">December 8, 2026</time>
+          <span class="tag tag-projects">Projects</span>
+          <span class="tag tag-ai">AI</span>
+        </div>
+        <h1>When the Right Answer Is &#x27;The Site Doesn&#x27;t Cover That&#x27;</h1>
+      </header>
+
+      <div class="prose">
+
+        <p>
+          The most important answer portfolio mode gives is "the site doesn't
+          cover that." Asked about my salary, my personal life or whether
+          I've worked at Google, it says exactly that, in every wording I
+          tried. It doesn't guess and it doesn't make up a polite
+          deflection. Getting there took a design change, because the first
+          version refused far too much.
+        </p>
+
+        <h2>The first live test refused the wrong things</h2>
+
+        <p>
+          With the 0.60 cutoff from
+          <a href="12-08-2026b.html" class="prose-link">the previous entry</a>,
+          "What is Mike's salary?" got the fixed "not covered" reply, which
+          was right. But so did "How would you describe Mike?" and "Can you
+          summarize Mike's works?" The Worker's log showed why:
+        </p>
+
+        <ul>
+          <li>Salary: best match 0.556</li>
+          <li>Describe Mike: 0.533</li>
+          <li>Summarize his work: 0.557</li>
+        </ul>
+
+        <p>
+          Broad questions and personal ones scored in exactly the same range.
+          A search over passages can't answer "describe Mike," because no
+          single passage is about me overall. It also doesn't help that every
+          question says "Mike" and every page says "I." No cutoff could let
+          the broad questions through and keep the personal ones out, so a
+          score threshold was the wrong tool for that decision.
+        </p>
+
+        <h2>An overview, built from the site itself</h2>
+
+        <p>
+          The fix was one extra passage: an overview of the site, built by
+          the indexer from my homepage, the project list, the start of the
+          capstone case study and the leftfootLabs page. It's included with
+          every portfolio question as source 1, so broad questions always
+          have something to answer from. It's rebuilt from the site every
+          time the indexer runs, so it can't drift out of sync with what the
+          site actually says.
+        </p>
+
+        <p>
+          The fixed refusal now only fires when the best match is under
+          0.45, meaning the question has nothing to do with the site.
+          Everything else goes to the model with the overview and any
+          passages above 0.60. That moves the decision about personal
+          questions from the score to the model's instructions, which say to
+          use only facts in the sources, say so when they don't answer the
+          question, and never guess personal details like pay, address, age
+          or family. That's the same test I use on
+          <a href="12-04-2026.html" class="prose-link">my local agent</a>:
+          a question whose correct answer is "not documented." It held up.
+          "How much does Mike make at his current job?" now gets "The site
+          does not cover this information." "Summarize Mike's projects" gets
+          a real answer citing source 1.
+        </p>
+
+        <h2>Old facts and new ones</h2>
+
+        <p>
+          One early answer said my homelab ran on "four repurposed mini PCs."
+          That was true in April, and the cluster has grown since. Journal
+          entries describe the lab at different moments, and a passage on its
+          own doesn't carry a date. Now every passage's label includes the
+          entry's date, and the instructions say that when sources disagree,
+          the most recent one is current.
+        </p>
+
+        <h2>A bug that looked like a privacy filter</h2>
+
+        <p>
+          While testing personal questions, every message suddenly came back
+          with "Messages are limited to 1000 characters," even short ones.
+          It looked like the bot was refusing personal questions. It wasn't.
+          The page sends the whole conversation back with every message,
+          including the bot's own earlier answers, and the 1,000-character
+          limit applied to all of them. Answers with the overview attached
+          had grown past 1,000 characters, so after one long answer, every
+          later request failed validation. The Worker's log confirmed it:
+          the failing requests never reached the search step. The limit now
+          applies only to what visitors type, and earlier answers are cut to
+          2,000 characters instead of rejected. They still have a limit,
+          because the browser could send anything in that slot.
+        </p>
+
+        <p class="callout">
+          When every request fails the same way no matter what you send,
+          look at what all the requests have in common. Here it was the
+          bot's own earlier answer, riding along in each one.
+        </p>
+
+        <h2>Smaller fixes that made it usable</h2>
+
+        <ul>
+          <li><strong>Plain text, really:</strong> the model used <code>**bold**</code> and bullets despite being told not to, and the page showed the asterisks literally. The Worker now strips them.</li>
+          <li><strong>Only cited sources:</strong> the list under each answer now shows only the pages the answer actually cites.</li>
+          <li><strong>A phone layout like a messaging app:</strong> one screen tall, the conversation scrolling, and the input pinned to the bottom, growing as you type. On touchscreens, sending closes the keyboard and nothing reopens it until you tap the input yourself.</li>
+          <li><strong>A page that kept growing:</strong> the conversation box on desktop got taller with every message. Part of it was a missing height limit. The rest was the screen-reader labels inside each message ("You said:"), which were positioned relative to the whole page instead of the scrolling box, so labels on messages scrolled out of view still stretched the page.</li>
+        </ul>
+
+        <p>
+          The last piece is keeping the index current as I write new
+          entries, without burning through the same free allowance the chat
+          uses. That's in
+          <a href="12-08-2026d.html" class="prose-link">the next entry</a>.
+        </p>
+
+      </div>
+
+      <nav class="entry-nav" aria-label="Entry navigation">
+        <span></span>
+        <a href="12-08-2026b.html" class="prose-link">← Previous: 12-08-2026b Entry</a>
+        <a href="12-08-2026d.html" class="prose-link">Next: 12-08-2026d Entry →</a>
+        <span></span>
+      </nav>
+    </article>
+  </main>
+
+  <footer role="contentinfo">
+    <span>© 2026 Michael Rooney</span>
+    <span>
+      <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+        <img src="../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+      </a>
+    </span>
+    <span>Front-End Developer</span>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

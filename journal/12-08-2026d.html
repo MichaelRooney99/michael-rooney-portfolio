@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Keeping the Chatbot Current Without Spending the Free Tier — Michael Rooney</title>
+  <meta name="description" content="Publishing a journal entry now re-indexes the chatbot automatically: a portfolio workflow waits for GitHub Pages to publish the commit, then triggers an incremental re-index that only re-embeds changed passages. A safety check refuses to touch the index when a crawl comes back short." />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Michael Rooney" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Keeping the Chatbot Current Without Spending the Free Tier — Michael Rooney" />
+  <meta property="og:description" content="A push waits for GitHub Pages, then triggers a re-index that only embeds what changed: about ten passages per new entry instead of 1,127." />
+  <meta property="og:url" content="https://michaelrooney.dev/journal/12-08-2026d.html" />
+  <meta property="og:site_name" content="Michael Rooney" />
+  <meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta property="og:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Keeping the Chatbot Current Without Spending the Free Tier — Michael Rooney" />
+  <meta name="twitter:description" content="A push waits for GitHub Pages, then triggers a re-index that only embeds what changed: about ten passages per new entry instead of 1,127." />
+  <meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta name="twitter:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <link rel="canonical" href="https://michaelrooney.dev/journal/12-08-2026d.html" />
+  <link rel="icon" type="image/svg+xml" href="../img/favicon/favicon.svg" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Keeping the Chatbot Current Without Spending the Free Tier",
+    "description": "Publishing a journal entry now re-indexes the chatbot automatically: a portfolio workflow waits for GitHub Pages to publish the commit, then triggers an incremental re-index that only re-embeds changed passages. A safety check refuses to touch the index when a crawl comes back short.",
+    "datePublished": "2026-12-08",
+    "url": "https://michaelrooney.dev/journal/12-08-2026d.html",
+    "author": {
+      "@type": "Person",
+      "name": "Michael Rooney",
+      "url": "https://michaelrooney.dev"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <nav class="nav" role="navigation" aria-label="Primary">
+      <a href="../index.html" class="logo" aria-label="Home">MR</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+      </button>
+      <ul id="primary-nav">
+        <li><a href="../portfolio-showcase.html" data-section="work">Work</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../journal.html" class="active">Journal</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <a href="../journal.html" class="back-link reveal">← Back to Journal</a>
+
+    <article>
+      <header class="entry-header reveal">
+        <div class="entry-meta">
+          <time datetime="12-08-2026">December 8, 2026</time>
+          <span class="tag tag-projects">Projects</span>
+          <span class="tag tag-ai">AI</span>
+          <span class="tag tag-learning">Learning</span>
+        </div>
+        <h1>Keeping the Chatbot Current Without Spending the Free Tier</h1>
+      </header>
+
+      <div class="prose">
+
+        <p>
+          When I publish a journal entry now, the chatbot knows about it a
+          few minutes later, without me doing anything. A push to the
+          portfolio waits for GitHub Pages to finish publishing that exact
+          commit, then tells the chatbot's repo to re-index. The re-index only
+          re-embeds passages whose text changed: about ten for a new entry,
+          not all 1,127.
+        </p>
+
+        <h2>Three ways to trigger it, and why the push won</h2>
+
+        <p>
+          I considered three options: build re-indexing into the Python
+          script that generates my sitemap, run it on a weekly timer, or run
+          it whenever I push to the portfolio.
+        </p>
+
+        <ul>
+          <li><strong>The sitemap script</strong> runs on my laptop <em>before</em> I push. The indexer reads the live site, so it would index the old version of a page, or get a 404 for a brand-new entry that isn't deployed yet. It would also put Cloudflare credentials into the portfolio's tooling for a job that isn't the portfolio's.</li>
+          <li><strong>A weekly timer</strong> is simple, but a new entry could take a week to reach the bot.</li>
+          <li><strong>A push</strong> is the right signal, as long as the trigger waits for the deploy, not the push itself.</li>
+        </ul>
+
+        <p>
+          So the trigger is a small workflow in the portfolio repo. After a
+          push, it checks GitHub's
+          <a href="https://docs.github.com/en/rest/pages/pages#get-latest-pages-build" target="_blank" rel="noopener noreferrer" class="prose-link">latest Pages build</a>
+          every 15 seconds until that exact commit shows as built, then sends a
+          <a href="https://docs.github.com/en/rest/repos/repos#create-a-repository-dispatch-event" target="_blank" rel="noopener noreferrer" class="prose-link">repository_dispatch</a>
+          event to the chatbot repo. If the Pages build fails, it stops, and
+          nothing gets indexed from a broken deploy. The chatbot repo also
+          re-indexes twice a week as a safety net, and has a manual "Run
+          workflow" button.
+        </p>
+
+        <p>
+          One detail: right after a deploy, GitHub's CDN can still serve the
+          old copy of a page for a few minutes. Every crawl adds a one-off
+          query string to each request, so it always gets the current page.
+          The URLs it stores stay clean.
+        </p>
+
+        <h2>Why it had to be incremental</h2>
+
+        <p>
+          A full re-index embeds all 1,127 passages. I estimated that at
+          about 1,400 Neurons, or 14% of the free daily Workers AI
+          allowance. The real number, from Cloudflare's usage dashboard, was
+          roughly double: about 2,500 to 3,000 Neurons per full run, a
+          quarter of the day. I found out the direct way. Building this, I
+          ran four full embeds in one evening, and the dashboard showed
+          10,310 Neurons spent on embeddings against 682 on actual chat,
+          with a warning that I'd gone past the 10,000-Neuron daily limit.
+          The chat uses that same allowance, and on the free plan, going
+          past it is the point where requests are supposed to start failing.
+          Re-indexing everything on every push would put visitors one busy
+          writing day away from a chatbot that only says it's out of
+          allowance.
+        </p>
+
+        <p>
+          The upload now keeps a fingerprint of every passage it uploaded
+          last time. A passage gets re-embedded only if its fingerprint
+          changed, or if the index doesn't actually have it, which also
+          repairs an index that was emptied by hand. Passages the crawl no
+          longer produces get deleted. The fingerprint file lives in GitHub
+          Actions' cache between runs, and it's saved only after an upload
+          fully succeeds, so a failed or cancelled run never records changes
+          that didn't reach the index. A burst of pushes collapses into one
+          run, because a newer run cancels an older one, and that's safe for
+          the same reason.
+        </p>
+
+        <h2>The check that runs before anything changes</h2>
+
+        <p>
+          A run triggered automatically is exactly when the crawl is most
+          likely to come back nearly empty: site down, deploy half-finished,
+          parser broken by a markup change. So before touching the index, the
+          upload counts what's there. If the crawl found fewer than 60% as
+          many passages, it stops without changing anything. In testing, a
+          200-passage crawl against 1,127 in the index was refused and the
+          index was left alone.
+        </p>
+
+        <p class="callout">
+          An automated job that deletes things needs a check for "this looks
+          wrong," because nobody is watching when it runs. And a cost
+          estimate isn't a number until the bill, or the usage dashboard,
+          agrees with it.
+        </p>
+
+        <h2>Seen working, end to end</h2>
+
+        <p>
+          The first run, started by hand, had no fingerprints yet and
+          embedded all 1,127 passages. That one was expected, and it was also
+          one of the four that went past the day's allowance. Then I pushed
+          a small change to the portfolio. The portfolio workflow waited for
+          Pages, logged "Published," and sent the event. The chatbot's
+          indexer started on its own and re-embedded only what had
+          changed.
+          <a href="12-04-2026d.html" class="prose-link">The Alerts I Thought I Had</a>
+          is why I don't count something as done until I've watched it work.
+        </p>
+
+        <h2>Two narrow tokens</h2>
+
+        <p>
+          The chatbot repo holds a Cloudflare token that can only use Workers
+          AI and Vectorize, on one account. The portfolio repo holds a GitHub
+          token that can only reach the chatbot repo, with only the
+          permission needed to send that event. Each one can do exactly one
+          job, and both expire in a year. If one ever leaked, all it could
+          do is that one job.
+        </p>
+
+        <p>
+          Next, the re-index results should post to Discord through
+          <a href="07-02-2026.html" class="prose-link">roastbot</a>,
+          the way my capstone's
+          <a href="../work/capstone/journal/08-12-2026b.html" class="prose-link">deploy pipeline</a>
+          already does. A pipeline that runs on its own should report when it
+          runs, so I'm not left checking the Actions tab.
+        </p>
+
+      </div>
+
+      <nav class="entry-nav" aria-label="Entry navigation">
+        <span></span>
+        <a href="12-08-2026c.html" class="prose-link">← Previous: 12-08-2026c Entry</a>
+        <span></span>
+      </nav>
+    </article>
+  </main>
+
+  <footer role="contentinfo">
+    <span>© 2026 Michael Rooney</span>
+    <span>
+      <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+        <img src="../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+      </a>
+    </span>
+    <span>Front-End Developer</span>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

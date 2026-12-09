@@ -5,8 +5,36 @@
     <link>https://michaelrooney.dev/journal.html</link>
     <description>Homelabbing, certifications, front-end development, and the process of transitioning into tech — documented as it happens.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 09 Dec 2026 02:49:35 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 04:07:27 GMT</lastBuildDate>
     <atom:link href="https://michaelrooney.dev/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Keeping the Chatbot Current Without Spending the Free Tier</title>
+      <link>https://michaelrooney.dev/journal/12-08-2026d.html</link>
+      <guid isPermaLink="true">https://michaelrooney.dev/journal/12-08-2026d.html</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[A push waits for GitHub Pages, then triggers a re-index that only embeds what changed: about ten passages per new entry instead of 1,127.]]></description>
+    </item>
+    <item>
+      <title>When the Right Answer Is 'The Site Doesn't Cover That'</title>
+      <link>https://michaelrooney.dev/journal/12-08-2026c.html</link>
+      <guid isPermaLink="true">https://michaelrooney.dev/journal/12-08-2026c.html</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[Broad questions and personal ones scored the same, so a cutoff couldn't tell them apart. An overview built from the site fixed one, grounding rules handle the other.]]></description>
+    </item>
+    <item>
+      <title>Teaching a Chatbot to Answer From My Portfolio</title>
+      <link>https://michaelrooney.dev/journal/12-08-2026b.html</link>
+      <guid isPermaLink="true">https://michaelrooney.dev/journal/12-08-2026b.html</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[Building retrieval over my own site, and the dry run that found two broken sitemap URLs, a missing case study, and an email address Cloudflare had hidden from the crawler.]]></description>
+    </item>
+    <item>
+      <title>Putting an AI Chatbot on the Public Internet</title>
+      <link>https://michaelrooney.dev/journal/12-08-2026.html</link>
+      <guid isPermaLink="true">https://michaelrooney.dev/journal/12-08-2026.html</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[A React page, a Cloudflare Worker, and five checks between the public internet and a free-tier AI model, plus a retired model and replies that came back empty.]]></description>
+    </item>
     <item>
       <title>The Alerts I Thought I Had</title>
       <link>https://michaelrooney.dev/journal/12-04-2026d.html</link>

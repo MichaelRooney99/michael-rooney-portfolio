@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Teaching a Chatbot to Answer From My Portfolio — Michael Rooney</title>
+  <meta name="description" content="Portfolio mode answers questions using only michaelrooney.dev, through retrieval-augmented generation: chunking, embeddings and a Cloudflare Vectorize index. A dry run before uploading caught two sitemap URLs that 404&#x27;d, a case study missing from the sitemap, and an obfuscated email, and real search scores set the thresholds." />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Michael Rooney" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Teaching a Chatbot to Answer From My Portfolio — Michael Rooney" />
+  <meta property="og:description" content="Building retrieval over my own site, and the dry run that found two broken sitemap URLs, a missing case study, and an email address Cloudflare had hidden from the crawler." />
+  <meta property="og:url" content="https://michaelrooney.dev/journal/12-08-2026b.html" />
+  <meta property="og:site_name" content="Michael Rooney" />
+  <meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta property="og:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Teaching a Chatbot to Answer From My Portfolio — Michael Rooney" />
+  <meta name="twitter:description" content="Building retrieval over my own site, and the dry run that found two broken sitemap URLs, a missing case study, and an email address Cloudflare had hidden from the crawler." />
+  <meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta name="twitter:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <link rel="canonical" href="https://michaelrooney.dev/journal/12-08-2026b.html" />
+  <link rel="icon" type="image/svg+xml" href="../img/favicon/favicon.svg" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Teaching a Chatbot to Answer From My Portfolio",
+    "description": "Portfolio mode answers questions using only michaelrooney.dev, through retrieval-augmented generation: chunking, embeddings and a Cloudflare Vectorize index. A dry run before uploading caught two sitemap URLs that 404'd, a case study missing from the sitemap, and an obfuscated email, and real search scores set the thresholds.",
+    "datePublished": "2026-12-08",
+    "url": "https://michaelrooney.dev/journal/12-08-2026b.html",
+    "author": {
+      "@type": "Person",
+      "name": "Michael Rooney",
+      "url": "https://michaelrooney.dev"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <nav class="nav" role="navigation" aria-label="Primary">
+      <a href="../index.html" class="logo" aria-label="Home">MR</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+      </button>
+      <ul id="primary-nav">
+        <li><a href="../portfolio-showcase.html" data-section="work">Work</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../journal.html" class="active">Journal</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <a href="../journal.html" class="back-link reveal">← Back to Journal</a>
+
+    <article>
+      <header class="entry-header reveal">
+        <div class="entry-meta">
+          <time datetime="12-08-2026">December 8, 2026</time>
+          <span class="tag tag-projects">Projects</span>
+          <span class="tag tag-ai">AI</span>
+          <span class="tag tag-learning">Learning</span>
+        </div>
+        <h1>Teaching a Chatbot to Answer From My Portfolio</h1>
+      </header>
+
+      <div class="prose">
+
+        <p>
+          The chatbot has a second mode, "About Mike's work," that answers
+          questions using only michaelrooney.dev and links to the pages each
+          answer came from. The model knows nothing about me on its own.
+          Every question triggers a search over an index of this site, and
+          only the closest passages are handed to the model, with the
+          instruction to answer from them and say so when they don't cover
+          the question. The technique is called
+          <a href="https://en.wikipedia.org/wiki/Retrieval-augmented_generation" target="_blank" rel="noopener noreferrer" class="prose-link">retrieval-augmented generation</a>,
+          or RAG.
+        </p>
+
+        <h2>How the search works, in plain terms</h2>
+
+        <ul>
+          <li><strong>Chunks:</strong> each page is split into short passages along its headings, about 180 tokens each, so a search finds the relevant section rather than a whole journal entry.</li>
+          <li><strong>Embeddings:</strong> each passage becomes a list of 768 numbers that captures its meaning. Passages about similar things get similar numbers even when they use different words.</li>
+          <li><strong>A vector index:</strong> Cloudflare's <a href="https://developers.cloudflare.com/vectorize/" target="_blank" rel="noopener noreferrer" class="prose-link">Vectorize</a> stores those numbers. Given a question's numbers, it returns the closest passages, each with a similarity score.</li>
+        </ul>
+
+        <p>
+          I built the indexing myself instead of using Cloudflare's managed
+          AI Search, which can crawl a site with almost no code. Its free
+          plan pauses when its monthly quota runs out, and doing it by hand
+          meant I'd understand every step well enough to explain it. I also
+          skipped letting the model search GitHub live during a chat. Small
+          models are unreliable at deciding when and how to call tools, which
+          is the same reason my
+          <a href="12-01-2026.html" class="prose-link">local agent</a>
+          is limited to reading and reporting. A prebuilt index is faster and
+          gives the same results every time.
+        </p>
+
+        <h2>Dry run first</h2>
+
+        <p>
+          The indexer has a dry-run mode that crawls every page in the
+          sitemap, splits it into passages, and writes them to a readable
+          file without uploading anything. Reviewing that file before
+          anything went into the index caught most of what follows.
+        </p>
+
+        <p>
+          The first version also pulled in my public GitHub READMEs. The dry
+          run showed why that was a bad idea. Two repos still had Vite's
+          template README, so the bot would have quoted template boilerplate
+          as if I'd written it. Two had no description at all, and one was
+          an informal note I wrote while learning. The portfolio is the
+          version of my work I've actually curated, so that's the only
+          source now. I also left out <code>journal.html</code>: it only
+          repeats each entry's title and summary, and its 87 near-duplicate
+          passages crowded out the entries themselves.
+        </p>
+
+        <h2>What the crawl found wrong with my own site</h2>
+
+        <p>
+          The indexer reads my sitemap, so it had the same view of the site
+          a search engine does, and it found three real problems.
+        </p>
+
+        <ul>
+          <li><strong>Two sitemap URLs 404'd</strong>, one with "jounral" in the path and one missing a slash. My sitemap generator builds each URL from the entry's <code>og:url</code> tag, not from the file's path, and those two tags had typos. The pages themselves were fine, so nothing looked wrong. That's also a likely source of the 404s Search Console has been reporting.</li>
+          <li><strong>The capstone case study wasn't in the sitemap at all.</strong> The generator only lists dated entries plus a short list of fixed pages, and the case study was on neither. I'd hand-edited <code>sitemap.xml</code> to add it, but the generator rewrites that file from scratch, so the next run would have quietly undone the fix. The real fixes went into the two <code>og:url</code> tags and the generator's page list.</li>
+          <li><strong>My contact passage read "Email [email protected]".</strong> Cloudflare's <a href="https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation/" target="_blank" rel="noopener noreferrer" class="prose-link">email obfuscation</a> replaces addresses in pages it serves, to stop scrapers, and my indexer is a scraper. The real address is encoded in the page, so the indexer decodes it.</li>
+        </ul>
+
+        <p>
+          The first two connect back to
+          <a href="08-09-2026b.html" class="prose-link">optimizing for answer engines</a>:
+          an AI that reads your site only knows what your sitemap and
+          metadata tell it. Mine was telling it about two pages that didn't
+          exist and leaving out the most important one.
+        </p>
+
+        <h2>Thresholds from real scores, not guesses</h2>
+
+        <p>
+          The design doc had a guessed cutoff of 0.6. Before trusting it, I
+          ran the same search the Worker would, with no model involved, on
+          two questions the site does answer and one it doesn't:
+        </p>
+
+        <ul>
+          <li>"What is the homelab status page?" Best match 0.769, the case study. All six results above 0.72.</li>
+          <li>"Which certifications is Mike working toward?" Best match 0.638, the Network+ entries. All six above 0.62.</li>
+          <li>"What is Mike's salary?" Best match 0.565, my contact section. Nothing relevant, because the site doesn't say.</li>
+        </ul>
+
+        <p>
+          The weakest real answer still beat the trap's best match, so 0.60
+          held up, plus a second rule: a passage also has to score within
+          0.10 of the best match, so one clearly better page isn't diluted by
+          stragglers. A gap of 0.06 across three questions is thin evidence,
+          though, and live testing in
+          <a href="12-08-2026c.html" class="prose-link">the next entry</a>
+          showed the cutoff was answering the wrong question.
+        </p>
+
+        <p class="callout">
+          A threshold is a claim about data. Measure it against questions
+          with known answers, including one whose correct answer is "not
+          covered," before relying on it.
+        </p>
+
+      </div>
+
+      <nav class="entry-nav" aria-label="Entry navigation">
+        <span></span>
+        <a href="12-08-2026.html" class="prose-link">← Previous: 12-08-2026 Entry</a>
+        <a href="12-08-2026c.html" class="prose-link">Next: 12-08-2026c Entry →</a>
+        <span></span>
+      </nav>
+    </article>
+  </main>
+
+  <footer role="contentinfo">
+    <span>© 2026 Michael Rooney</span>
+    <span>
+      <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+        <img src="../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+      </a>
+    </span>
+    <span>Front-End Developer</span>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

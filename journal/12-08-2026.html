@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Putting an AI Chatbot on the Public Internet — Michael Rooney</title>
+  <meta name="description" content="My portfolio has an AI chat now: a React page on GitHub Pages and a Cloudflare Worker on the same domain that calls Workers AI. No API key in the browser, and every request passes five checks before the model sees it. Plus a retired model and replies that came back empty." />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Michael Rooney" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Putting an AI Chatbot on the Public Internet — Michael Rooney" />
+  <meta property="og:description" content="A React page, a Cloudflare Worker, and five checks between the public internet and a free-tier AI model, plus a retired model and replies that came back empty." />
+  <meta property="og:url" content="https://michaelrooney.dev/journal/12-08-2026.html" />
+  <meta property="og:site_name" content="Michael Rooney" />
+  <meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta property="og:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Putting an AI Chatbot on the Public Internet — Michael Rooney" />
+  <meta name="twitter:description" content="A React page, a Cloudflare Worker, and five checks between the public internet and a free-tier AI model, plus a retired model and replies that came back empty." />
+  <meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta name="twitter:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <link rel="canonical" href="https://michaelrooney.dev/journal/12-08-2026.html" />
+  <link rel="icon" type="image/svg+xml" href="../img/favicon/favicon.svg" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Putting an AI Chatbot on the Public Internet",
+    "description": "My portfolio has an AI chat now: a React page on GitHub Pages and a Cloudflare Worker on the same domain that calls Workers AI. No API key in the browser, and every request passes five checks before the model sees it. Plus a retired model and replies that came back empty.",
+    "datePublished": "2026-12-08",
+    "url": "https://michaelrooney.dev/journal/12-08-2026.html",
+    "author": {
+      "@type": "Person",
+      "name": "Michael Rooney",
+      "url": "https://michaelrooney.dev"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <nav class="nav" role="navigation" aria-label="Primary">
+      <a href="../index.html" class="logo" aria-label="Home">MR</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+      </button>
+      <ul id="primary-nav">
+        <li><a href="../portfolio-showcase.html" data-section="work">Work</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../journal.html" class="active">Journal</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <a href="../journal.html" class="back-link reveal">← Back to Journal</a>
+
+    <article>
+      <header class="entry-header reveal">
+        <div class="entry-meta">
+          <time datetime="12-08-2026">December 8, 2026</time>
+          <span class="tag tag-projects">Projects</span>
+          <span class="tag tag-ai">AI</span>
+        </div>
+        <h1>Putting an AI Chatbot on the Public Internet</h1>
+      </header>
+
+      <div class="prose">
+
+        <p>
+          My portfolio now has an AI chat at
+          <a href="https://chat.michaelrooney.dev" target="_blank" rel="noopener noreferrer" class="prose-link">chat.michaelrooney.dev</a>.
+          The page is a small React app on GitHub Pages, and every question
+          goes to a Cloudflare Worker on the same domain, which calls a model
+          on Workers AI. No API key exists anywhere in the browser, nothing
+          is stored, and every request passes five checks before the model
+          sees it. That last part was most of the work: an AI endpoint on the
+          public internet gets found, and the free tier behind it gets used
+          up by whoever finds it.
+        </p>
+
+        <h2>Two ideas I didn't build</h2>
+
+        <p>
+          The day started with a different question: could I talk to
+          <a href="12-04-2026.html" class="prose-link">Hermes, my homelab agent</a>,
+          from a Supabase chat app I had lying around? It was possible without
+          opening any inbound ports, but it meant giving something inside the
+          lab a path out to the internet, a week after I'd locked Hermes down
+          to DNS and GitHub only. I'd rather widen that slowly, as Hermes
+          earns it, than for a demo.
+        </p>
+
+        <p>
+          The next idea was pointing the Supabase app at a public AI instead.
+          Then I read that free Supabase projects pause after a week without
+          activity. A portfolio demo can't go to sleep between visitors, so
+          that ruled it out too.
+        </p>
+
+        <h2>Why a Worker sits in front of the model</h2>
+
+        <p>
+          Anything shipped to a browser is public. An API key in a React
+          bundle can be read by anyone who opens DevTools, and used by anyone
+          who copies it. So the page never talks to the model directly. It
+          talks to a
+          <a href="https://developers.cloudflare.com/workers-ai/" target="_blank" rel="noopener noreferrer" class="prose-link">Cloudflare Worker</a>
+          that reaches Workers AI through a binding, so there's no key to
+          leak at all. It's the same reasoning as the
+          <a href="../work/capstone/journal/06-10-2026.html" class="prose-link">proxy layer in my capstone</a>:
+          the smallest possible server whose whole job is keeping the
+          credential away from the browser.
+        </p>
+
+        <p>
+          Workers AI's free plan also gives a hard cost ceiling. It includes
+          10,000 "Neurons" of compute a day, and when they run out, requests
+          fail instead of billing. The worst case is the demo saying it's
+          resting until 6 PM Central, not a surprise invoice.
+        </p>
+
+        <h2>One origin, so no CORS</h2>
+
+        <p>
+          The chat app has its own repo, which GitHub would normally serve
+          from a <code>github.io</code> address. A page there calling an API
+          on <code>michaelrooney.dev</code> would be a cross-origin request.
+          Instead the repo has its own subdomain, and the Worker answers only
+          <code>chat.michaelrooney.dev/api/*</code> through a
+          <a href="https://developers.cloudflare.com/workers/configuration/routing/routes/" target="_blank" rel="noopener noreferrer" class="prose-link">Worker route</a>.
+          Everything else on the subdomain comes from GitHub Pages. Page and
+          API share one origin, so the Worker sends no CORS headers at all.
+        </p>
+
+        <p>
+          Routes only run on traffic Cloudflare proxies, so the DNS record
+          had to switch from "DNS only" to "Proxied" once GitHub had issued
+          its certificate. My first test after the switch still showed
+          <code>server: GitHub.com</code>. Cloudflare's resolver already
+          returned Cloudflare's addresses; my own lookup, through Tailscale
+          and the lab's resolver, still had the old answer cached. Pointing
+          curl straight at Cloudflare's edge with <code>--resolve</code>
+          showed the proxy had been working the whole time.
+        </p>
+
+        <h2>Five checks, cheapest first</h2>
+
+        <p>
+          Every chat request runs through these in order, so the cheap ones
+          reject junk before anything expensive happens:
+        </p>
+
+        <ol>
+          <li><strong>Size:</strong> bodies over 20 KB are rejected before they're even parsed.</li>
+          <li><strong>Rate limit:</strong> 10 requests a minute per IP, keyed on the address Cloudflare's edge reports, not a header the client could fake.</li>
+          <li><strong>Shape:</strong> only <code>user</code> and <code>assistant</code> messages. A visitor can't send a <code>system</code> message to replace the bot's instructions.</li>
+          <li><strong><a href="https://developers.cloudflare.com/turnstile/" target="_blank" rel="noopener noreferrer" class="prose-link">Turnstile</a>:</strong> Cloudflare's bot check, verified on the server for every request. Tokens are single-use and must come from this hostname, so the page fetches a fresh one after every message.</li>
+          <li><strong>The model call</strong>, with a cap on how much it can generate.</li>
+        </ol>
+
+        <p>
+          Then I tested each check from the outside with curl. A request
+          with no token got a 403, a fake token got a 403, and a loop of
+          thirteen requests started returning 429 near the end. Not allowing
+          CORS stops other websites from using the API from their visitors'
+          browsers, but curl ignores CORS entirely. Turnstile is what actually
+          stops a script.
+        </p>
+
+        <p class="callout">
+          Blocking cross-origin requests isn't security on its own. It only
+          stops browsers on other sites. The check that stops a script is
+          the one that needs a real visitor.
+        </p>
+
+        <h2>The model that had been retired</h2>
+
+        <p>
+          The first real question failed with "The AI service is unavailable
+          right now," which is the generic message the Worker gives visitors
+          on purpose. The real reason was in the Worker's own log, and
+          <code>wrangler tail</code> showed it immediately: error 5028, the
+          Llama model I'd picked had been deprecated on November 20. Every
+          small Llama 3 model on Workers AI went at the same time. I switched
+          to Google's Gemma 4, which needed one more change: newer models
+          answer in a different JSON shape than older ones. The Worker now
+          accepts both, so swapping models later is a one-line config change.
+        </p>
+
+        <h2>Answers that came back empty</h2>
+
+        <p>
+          Gemma 4 thinks before it answers, and its thinking counts against
+          the same token limit as the answer. With a 400-token cap,
+          "In one sentence, what is DNS?" worked, but "Explain DNS like I'm
+          new to networking" came back empty: the model spent the whole
+          budget thinking and never wrote a reply. Raising the cap to 1,500
+          and asking it to skip the thinking step fixed it. The Worker now
+          logs why a reply came back empty, so if it happens again, the
+          reason is in the log instead of a guess.
+        </p>
+
+        <p>
+          The next problem was the interesting one: making the bot answer
+          questions about my own work, and only from my own work. That's in
+          <a href="12-08-2026b.html" class="prose-link">the next entry</a>.
+        </p>
+
+      </div>
+
+      <nav class="entry-nav" aria-label="Entry navigation">
+        <span></span>
+        <a href="12-04-2026d.html" class="prose-link">← Previous: 12-04-2026d Entry</a>
+        <a href="12-08-2026b.html" class="prose-link">Next: 12-08-2026b Entry →</a>
+        <span></span>
+      </nav>
+    </article>
+  </main>
+
+  <footer role="contentinfo">
+    <span>© 2026 Michael Rooney</span>
+    <span>
+      <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+        <img src="../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+      </a>
+    </span>
+    <span>Front-End Developer</span>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>
