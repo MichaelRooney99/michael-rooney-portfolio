@@ -65,6 +65,10 @@ STATIC_PAGES = [
     {"path": "portfolio-showcase.html", "priority": "0.8"},
     {"path": "work/capstone/capstone-index.html", "priority": "0.8"},
     {"path": "work/leftfootlabs/leftfootlabs-index.html", "priority": "0.8"},
+    # Not a dated entry (no <time> in entry-meta), so the entry scan never
+    # picks it up; listed here or it silently drops out of the sitemap,
+    # and out of the chat.michaelrooney.dev portfolio-mode index with it.
+    {"path": "work/capstone/case-study.html", "priority": "0.9"},
 ]
 
 OG_TITLE_RE = re.compile(r'<meta property="og:title" content="([^"]*)"')
