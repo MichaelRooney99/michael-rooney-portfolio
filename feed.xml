@@ -5,7 +5,7 @@
     <link>https://michaelrooney.dev/journal.html</link>
     <description>Homelabbing, certifications, front-end development, and the process of transitioning into tech — documented as it happens.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 09 Dec 2026 21:55:17 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 22:43:00 GMT</lastBuildDate>
     <atom:link href="https://michaelrooney.dev/feed.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Making the Chatbot's Pipelines Report In, and Breaking One to Prove It</title>
@@ -456,6 +456,13 @@
       <description><![CDATA[Closing out the proxy side of the test-files-first review — three test files walked in full, and the fixture-parity design closing a gap that once caused a real bug.]]></description>
     </item>
     <item>
+      <title>Session 36 — Finishing the Proxy Review: Rollups, Thresholds, and What a "Signature" Actually Is</title>
+      <link>https://michaelrooney.dev/work/capstone/journal/08-18-2026.html</link>
+      <guid isPermaLink="true">https://michaelrooney.dev/work/capstone/journal/08-18-2026.html</guid>
+      <pubDate>Tue, 18 Aug 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[Closing out the proxy side of the test-files-first review — three test files walked in full, and the fixture-parity design closing a gap that once caused a real bug.]]></description>
+    </item>
+    <item>
       <title>Let the Tests Tell You What the Code Promises</title>
       <link>https://michaelrooney.dev/journal/08-17-2026.html</link>
       <guid isPermaLink="true">https://michaelrooney.dev/journal/08-17-2026.html</guid>
@@ -832,13 +839,6 @@
       <guid isPermaLink="true">https://michaelrooney.dev/work/capstone/journal/07-24-2026.html</guid>
       <pubDate>Fri, 24 Jul 2026 00:00:00 GMT</pubDate>
       <description><![CDATA[Building incident history end to end, and the trail of real bugs it took to get there — tooling, timezones, filenames, and a missing nginx route.]]></description>
-    </item>
-    <item>
-      <title>Chasing a Blue Line That Wasn't There</title>
-      <link>https://michaelrooney.dev/journal/07-21-2026.html</link>
-      <guid isPermaLink="true">https://michaelrooney.dev/journal/07-21-2026.html</guid>
-      <pubDate>Tue, 21 Jul 2026 00:00:00 GMT</pubDate>
-      <description><![CDATA[A pass through the site's mobile experience — full-card project links that surfaced a real hidden-link bug, a nav hamburger rolled out across all 33 pages, a missing data-label attribute, and a debugging detour into a blue underline that turned out to be a stale phone cache.]]></description>
     </item>
     <item>
       <title>Google IT Support, Done — Network+, Still Waiting</title>
