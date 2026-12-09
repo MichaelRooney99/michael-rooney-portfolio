@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Making the Chatbot&#x27;s Pipelines Report In, and Breaking One to Prove It — Michael Rooney</title>
+  <meta name="description" content="My chatbot&#x27;s three GitHub Actions pipelines now post every result to a Discord channel. I skipped my internal roastbot relay so the chatbot&#x27;s alerts don&#x27;t depend on my homelab being up, then deliberately broke a deploy to prove failures get reported without becoming a second failure." />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Michael Rooney" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Making the Chatbot&#x27;s Pipelines Report In, and Breaking One to Prove It — Michael Rooney" />
+  <meta property="og:description" content="All three chatbot pipelines now post to Discord. I deliberately broke a deploy to prove the failure gets reported without the report failing too." />
+  <meta property="og:url" content="https://michaelrooney.dev/journal/12-09-2026c.html" />
+  <meta property="og:site_name" content="Michael Rooney" />
+  <meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta property="og:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Making the Chatbot&#x27;s Pipelines Report In, and Breaking One to Prove It — Michael Rooney" />
+  <meta name="twitter:description" content="All three chatbot pipelines now post to Discord. I deliberately broke a deploy to prove the failure gets reported without the report failing too." />
+  <meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta name="twitter:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <link rel="canonical" href="https://michaelrooney.dev/journal/12-09-2026c.html" />
+  <link rel="icon" type="image/svg+xml" href="../img/favicon/favicon.svg" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Making the Chatbot's Pipelines Report In, and Breaking One to Prove It",
+    "description": "My chatbot's three GitHub Actions pipelines now post every result to a Discord channel. I skipped my internal roastbot relay so the chatbot's alerts don't depend on my homelab being up, then deliberately broke a deploy to prove failures get reported without becoming a second failure.",
+    "datePublished": "2026-12-09",
+    "url": "https://michaelrooney.dev/journal/12-09-2026c.html",
+    "author": {
+      "@type": "Person",
+      "name": "Michael Rooney",
+      "url": "https://michaelrooney.dev"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <nav class="nav" role="navigation" aria-label="Primary">
+      <a href="../index.html" class="logo" aria-label="Home">MR</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+      </button>
+      <ul id="primary-nav">
+        <li><a href="../portfolio-showcase.html" data-section="work">Work</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../journal.html" class="active">Journal</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <a href="../journal.html" class="back-link reveal">← Back to Journal</a>
+
+    <article>
+      <header class="entry-header reveal">
+        <div class="entry-meta">
+          <time datetime="12-09-2026">December 9, 2026</time>
+          <span class="tag tag-projects">Projects</span>
+          <span class="tag tag-learning">Learning</span>
+        </div>
+        <h1>Making the Chatbot&#x27;s Pipelines Report In, and Breaking One to Prove It</h1>
+      </header>
+
+      <div class="prose">
+
+        <p>
+          The chatbot behind my portfolio now runs three automated pipelines:
+          the front end deploys to GitHub Pages, the Cloudflare Worker deploys
+          on any change to its code, and the search index rebuilds whenever
+          the portfolio changes. Yesterday's
+          <a href="12-08-2026d.html" class="prose-link">re-index entry</a>
+          ended on a loose end: a pipeline that runs on its own should report
+          when it runs. Today all three post to a Discord channel, success or
+          failure, and I proved the failure path by breaking a deploy on
+          purpose.
+        </p>
+
+        <h2>Why not the bot I already have</h2>
+
+        <p>
+          My homelab already has
+          <a href="07-02-2026.html" class="prose-link">roastbot</a>,
+          a small relay that adds a snarky line to alerts before forwarding
+          them to Discord. My capstone's deploy pipeline reports through it.
+          The obvious move was to reuse it, and it doesn't work. Roastbot is
+          internal-only, with no public route into the lab. The capstone can
+          reach it because its deploys run on a machine inside the lab. The
+          chatbot's pipelines run on GitHub's servers, outside it. There were
+          three ways around that:
+        </p>
+
+        <ul>
+          <li><strong>Expose roastbot publicly.</strong> That opens a new hole in a lab I'm deliberately keeping locked down, for a joke bot.</li>
+          <li><strong>Forward through the capstone's existing deploy receiver,</strong> which is already public behind an access token. No new exposure, but it adds work to a service that exists to deploy something else, and couples two unrelated projects.</li>
+          <li><strong>Post straight to a Discord webhook</strong> from GitHub Actions, with its own channel and a few roast lines kept in the chatbot's repo.</li>
+        </ul>
+
+        <p>
+          I went with the third. The deciding reason is the same one that
+          gave roastbot its own container instead of living inside my
+          monitoring stack: a failure in one thing shouldn't silence another.
+          The chatbot doesn't live in my lab, so its alerts shouldn't depend
+          on my lab being up. If my main node is down, I still want to hear
+          that a re-index failed. The cost is that the roast lines live in two
+          places.
+        </p>
+
+        <h2>One script, three callers</h2>
+
+        <p>
+          A single shell script in the repo builds and posts the message, so
+          the format and the jokes live in one place. It picks a random line
+          for the outcome, adds an <code>[OK]</code> or <code>[FAIL]</code>
+          marker, the short commit hash, a detail line and a link to the run.
+          It sets the sender's name from the workflow's own name, so messages
+          arrive as "Chatbot · Deploy Worker" or "Chatbot · Re-index
+          portfolio." It uses <code>jq</code> to build the JSON, so quotes or
+          newlines in a message can't break the request, and it tells
+          Discord to ignore any mentions, so a stray <code>@everyone</code>
+          can't ping anyone. The markers are plain text rather than emoji for
+          a reason learned the hard way building roastbot's deploy route:
+          emoji kept arriving garbled through a terminal's encoding, and plain
+          text never does.
+        </p>
+
+        <h2>The small decisions that make it trustworthy</h2>
+
+        <ul>
+          <li><strong>A notification never fails the build.</strong> The notify step is marked <code>continue-on-error</code>. If Discord is down, a good deploy should stay green. It's the same idea as the <code>failed_when: false</code> I put on the capstone's notification calls in <a href="../work/capstone/journal/08-12-2026b.html" class="prose-link">its rollback session</a>.</li>
+          <li><strong><code>!cancelled()</code>, not <code>always()</code>.</strong> Both <a href="https://docs.github.com/en/actions/reference/workflows-and-actions/expressions#status-check-functions" target="_blank" rel="noopener noreferrer" class="prose-link">status checks</a> let a step run after a failure. The difference is that <code>!cancelled()</code> stays quiet when a run is cancelled, and two of these workflows cancel older runs on purpose when a newer push arrives. <code>always()</code> would report every one of those as a failure.</li>
+          <li><strong>Values go in through environment variables.</strong> Writing <code>${{ }}</code> inside a script pastes the value into the script's text before it runs, so odd characters can become code. GitHub's <a href="https://docs.github.com/en/actions/reference/security/secure-use" target="_blank" rel="noopener noreferrer" class="prose-link">secure use reference</a> recommends environment variables, which are always just data.</li>
+          <li><strong>Quiet when nothing happened.</strong> The index also rebuilds twice a week as a safety net. When one of those scheduled runs changes nothing, it doesn't post. Failures always post.</li>
+          <li><strong>Least privilege.</strong> The Pages workflow's notify job gets read-only repository access instead of inheriting the deploy job's permission to publish.</li>
+        </ul>
+
+        <h2>Breaking it on purpose</h2>
+
+        <p>
+          The first push set off all three workflows and produced three
+          <code>[OK]</code> messages. That only proves the happy path. So I
+          pointed the Worker's post-deploy health check at a URL that doesn't
+          exist and pushed again. The check retried five times, got five
+          404s, and turned the run red. The notify step still ran, stayed
+          green, and posted <code>[FAIL] Worker deploy failed</code> with a
+          link to the run. That's the behavior I wanted: the failure is
+          reported without the reporting becoming a second failure. Then I put
+          the URL back. It's the same both-directions habit as
+          <a href="08-12-2026.html" class="prose-link">testing a webhook</a>
+          from both ends.
+        </p>
+
+        <h2>Smaller things from the same day</h2>
+
+        <ul>
+          <li><strong>Action versions.</strong> GitHub <a href="https://github.blog/changelog/2026-09-23-node-20-is-no-longer-available-in-github-actions" target="_blank" rel="noopener noreferrer" class="prose-link">removed Node 20 from Actions</a> in September, so every workflow had been running older action versions on a runtime they weren't built for, with a warning on every run. I bumped all of them to current majors. The check that it worked: the warning annotation on the run summary is gone.</li>
+          <li><strong>No hard cap on AI spending, and I don't need one yet.</strong> Cloudflare's free plan includes 10,000 Neurons of AI work a day. My usage went past it once without being cut off right away, because usage reporting lags. On the free plan, going over can't cost anything, and requests start failing once the block catches up. Spending limits exist, but not on the free plan, so they're a decision for if I ever upgrade.</li>
+          <li><strong>A cleaner index report.</strong> The re-index report listed the largest passage as about 2,000 tokens. That was the site overview, which is fetched directly rather than searched. It now gets its own line, and the real largest passage is 406 tokens, safely under the embedding model's 512-token limit.</li>
+          <li><strong>A project card and a better default.</strong> The chatbot now has a card on my <a href="../portfolio-showcase.html" class="prose-link">Work page</a>, and it opens in "About Mike's work" mode, since people arriving from a portfolio mostly want to ask about the portfolio.</li>
+        </ul>
+
+      </div>
+
+      <nav class="entry-nav" aria-label="Entry navigation">
+        <span></span>
+        <a href="12-09-2026b.html" class="prose-link">← Previous: 12-09-2026b Entry</a>
+        <span></span>
+      </nav>
+    </article>
+  </main>
+
+  <footer role="contentinfo">
+    <span>© 2026 Michael Rooney</span>
+    <span>
+      <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+        <img src="../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+      </a>
+    </span>
+    <span>Front-End Developer</span>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

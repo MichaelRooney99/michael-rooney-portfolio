@@ -3,24 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Michael Rooney — Operational Engineer &amp; Front-End Developer</title>
+    <title>Michael Rooney — IT Systems &amp; Network Infrastructure</title>
     <meta
       name="description"
-      content="Front-end developer bringing 20+ years of operations leadership to accessible, resilient interfaces — backed by a self-hosted five-node homelab."
+      content="Hands-on IT systems and networking: a six-machine homelab with OPNsense, VLANs, Ansible, and Prometheus, Grafana and Zabbix monitoring, backed by 20+ years of operations leadership."
     />
 
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Michael Rooney" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Michael Rooney — Operational Engineer &amp; Front-End Developer" />
-    <meta property="og:description" content="Front-end developer bringing 20+ years of operations leadership to accessible, resilient interfaces — backed by a self-hosted five-node homelab." />
+    <meta property="og:title" content="Michael Rooney — IT Systems &amp; Network Infrastructure" />
+    <meta property="og:description" content="Hands-on IT systems and networking: a six-machine homelab with OPNsense, VLANs, Ansible, and layered monitoring, backed by 20+ years of operations leadership." />
     <meta property="og:url" content="https://michaelrooney.dev" />
     <meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
     <meta property="og:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
     <meta property="og:site_name" content="Michael Rooney" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Michael Rooney — Operational Engineer &amp; Front-End Developer" />
-    <meta name="twitter:description" content="Front-end developer bringing 20+ years of operations leadership to accessible, resilient interfaces — backed by a self-hosted five-node homelab." />
+    <meta name="twitter:title" content="Michael Rooney — IT Systems &amp; Network Infrastructure" />
+    <meta name="twitter:description" content="Hands-on IT systems and networking: a six-machine homelab with OPNsense, VLANs, Ansible, and layered monitoring, backed by 20+ years of operations leadership." />
     <meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
     <meta name="twitter:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
 
@@ -34,19 +34,31 @@
       "@type": "Person",
       "name": "Michael Rooney",
       "url": "https://michaelrooney.dev",
-      "jobTitle": "Front-End Developer",
+      "description": "IT systems and networking, with front-end development as a supporting skill set. Runs a six-machine homelab and brings 20+ years of operations leadership.",
+      "knowsAbout": [
+        "System administration",
+        "Network infrastructure",
+        "Proxmox VE",
+        "OPNsense",
+        "VLAN segmentation",
+        "Ansible",
+        "Prometheus",
+        "Grafana",
+        "Zabbix",
+        "Linux",
+        "React",
+        "TypeScript"
+      ],
       "sameAs": [
         "https://github.com/MichaelRooney99",
         "https://www.linkedin.com/in/michael-rooney99/"
       ]
     }
     </script>
-
-    <script src="https://unpkg.com/lucide@latest"></script>
   </head>
 
   <body>
-    <a href="#main" class="skip-link">Skip to main content</a> 
+    <a href="#main" class="skip-link">Skip to main content</a>
 
     <header>
       <nav class="nav" role="navigation" aria-label="Primary">
@@ -69,16 +81,21 @@
 
       <!-- HERO -->
       <section class="hero hero-load" aria-labelledby="hero-heading">
-        <span class="hero-eyebrow">20+ Years of Systems &amp; Leadership</span>
+        <span class="hero-eyebrow">Systems · Networking · Front-End Development</span>
         <h1 id="hero-heading">
-          Operational Engineer &amp; Front-End Developer
+          IT Systems &amp; Network Infrastructure
         </h1>
         <p>
-          Most developers learn systems thinking on the job. I spent 20 years running
-          operations before I wrote my first line of production code — now I build
-          interfaces backed by infrastructure I designed, deployed, and keep running myself.
+          I spent 20 years running high-volume operations, keeping systems
+          and teams working under pressure. Now I run my own infrastructure:
+          a six-machine homelab with OPNsense routing, VLAN isolation,
+          Ansible-managed Proxmox hosts, and monitoring that tells me when
+          something breaks. Front-end development is the supporting skill
+          set, and it's why that infrastructure has a public status page.
         </p>
         <div class="hero-buttons">
+          <a href="#work" class="project-link project-link-primary magnetic">View Projects</a>
+          <a href="files/Michael-Rooney-Resume.pdf" class="project-link magnetic" type="application/pdf">Résumé (PDF)</a>
           <a href="journal.html" class="project-link magnetic">Read the Journal</a>
         </div>
       </section>
@@ -93,61 +110,61 @@
         <div class="stagger">
 
           <a
-                        
               href="work/capstone/case-study.html"
               class="project"
-              rel="noopener noreferrer"
               aria-label="View Homelab Status Page case study"
             >
-            <span class="project-num">07</span>
+            <span class="project-num">01</span>
             <div class="project-content">
               <span class="project-meta">Madison College — Internship Capstone</span>
               <h3>Homelab Status Page</h3>
               <p>
-                A session-by-session build journal for a public-facing infrastructure
-                status page — built with Vite, React, TypeScript, and TanStack Query,
-                deployed at status.michaelrooney.dev via Cloudflare Zero Trust tunnel.
+                A public-facing infrastructure status page built with Vite,
+                React, TypeScript, and TanStack Query, live at
+                status.michaelrooney.dev through a Cloudflare Zero Trust tunnel,
+                with a deploy pipeline that rolls itself back on failure.
               </p>
             </div>
             <span class="project-link">View Project</span>
           </a>
 
           <a
-              href="https://michaelrooney99.github.io/quickbites-kiosk/"
+              href="work/homelab/case-study.html"
               class="project"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="View Quick Bites Kiosk project"
-            >
-            <span class="project-num">01</span>
-            <div class="project-content">
-              <span class="project-meta">Web Application</span>
-              <h3>Quick Bites Kiosk</h3>
-              <p>
-                A responsive self-service kiosk experience designed
-                for speed, clarity, and usability.
-              </p>
-            </div>
-            <span class="project-link">View Project</span>
-          </a>
-
-          <a
-              href="https://michaelrooney99.github.io/task-manager/"
-              class="project"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="View Task Management App project"
+              aria-label="View The Homelab case study"
             >
             <span class="project-num">02</span>
             <div class="project-content">
-              <span class="project-meta">React / TypeScript</span>
-              <h3>Task Management App</h3>
+              <span class="project-meta">Ongoing — Infrastructure</span>
+              <h3>The Homelab</h3>
               <p>
-                A task manager with drag-and-drop workflows,
-                persistent state, and scalable architecture.
+                Six machines across three firewalled network segments:
+                OPNsense routing, VLAN isolation, Ansible-managed Proxmox
+                hosts, nightly backups, and Prometheus, Grafana and Zabbix
+                monitoring, plus the failures that shaped it.
               </p>
             </div>
             <span class="project-link">View Project</span>
+          </a>
+
+          <a
+              href="https://chat.michaelrooney.dev/"
+              class="project"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open the Portfolio AI Chatbot (opens in a new tab)"
+            >
+            <span class="project-num">03</span>
+            <div class="project-content">
+              <span class="project-meta">Side Project — Cloudflare Workers AI</span>
+              <h3>Portfolio AI Chatbot</h3>
+              <p>
+                Ask questions about my work and get answers grounded only in
+                this site — built with React, TypeScript, and a Cloudflare Worker
+                doing retrieval over a Vectorize index that re-embeds on every deploy.
+              </p>
+            </div>
+            <span class="project-link">Try It</span>
           </a>
 
         </div>
@@ -156,11 +173,75 @@
           <div class="journal-banner-text">
             <p class="journal-banner-title">View all projects</p>
             <p class="journal-banner-sub">
-              Angular components, React components, and more — all projects in one place.
+              leftfootLabs, coursework, React and Angular components, and
+              more — every project in one place.
             </p>
           </div>
           <span class="journal-banner-cta">See Full Portfolio ↗</span>
         </a>
+      </section>
+
+      <div class="divider reveal"></div>
+
+      <!-- TOOLKIT -->
+      <section id="toolkit" aria-labelledby="toolkit-heading">
+        <span class="section-label">What I Work With</span>
+        <h2 id="toolkit-heading" class="reveal">Toolkit</h2>
+
+        <div class="toolkit-grid stagger">
+          <div class="toolkit-group">
+            <h3>Infrastructure</h3>
+            <ul class="toolkit-list">
+              <li>Proxmox VE</li>
+              <li>Proxmox Backup Server</li>
+              <li>Linux (Debian)</li>
+              <li>Docker &amp; Compose</li>
+              <li>Ansible</li>
+              <li>NUT (UPS)</li>
+            </ul>
+          </div>
+
+          <div class="toolkit-group">
+            <h3>Networking &amp; Security</h3>
+            <ul class="toolkit-list">
+              <li>OPNsense</li>
+              <li>VLANs (802.1Q)</li>
+              <li>Firewall rules</li>
+              <li>DNS &amp; DHCP</li>
+              <li>Tailscale</li>
+              <li>Cloudflare Zero Trust</li>
+            </ul>
+          </div>
+
+          <div class="toolkit-group">
+            <h3>Monitoring</h3>
+            <ul class="toolkit-list">
+              <li>Prometheus</li>
+              <li>Grafana</li>
+              <li>Zabbix</li>
+              <li>Uptime Kuma</li>
+            </ul>
+          </div>
+
+          <div class="toolkit-group">
+            <h3>Development</h3>
+            <ul class="toolkit-list">
+              <li>React</li>
+              <li>TypeScript</li>
+              <li>Node &amp; Express</li>
+              <li>GitHub Actions</li>
+              <li>Accessible HTML &amp; CSS</li>
+            </ul>
+          </div>
+
+          <div class="toolkit-group">
+            <h3>Certifications</h3>
+            <ul class="toolkit-list">
+              <li>Google IT Support Professional Certificate</li>
+              <li><a href="journal/n10-009-01.html">CompTIA Network+ — studying</a></li>
+            </ul>
+          </div>
+        </div>
       </section>
 
       <div class="divider reveal"></div>
@@ -186,9 +267,10 @@
 
       <div class="divider reveal"></div>
 
-      <!-- About Section -->
-      <section id="about" class="container">
-        <h2>About Me</h2>
+      <!-- ABOUT -->
+      <section id="about" class="container" aria-labelledby="about-heading">
+        <span class="section-label">About</span>
+        <h2 id="about-heading">About Me</h2>
 
         <div class="about-content">
           <p>
@@ -200,7 +282,14 @@
           </p>
 
           <p>
-            While my professional focus is on <strong>Front-End Development</strong>, my technical curiosity extends to the hardware level. I manage a five-node Proxmox cluster where I architect environments utilizing virtualization, automated power management, and secure networking. This allows me to engineer interfaces that are not only responsive and accessible but deeply informed by the infrastructure they inhabit.
+            My focus is systems administration and networking. I run a six-machine
+            homelab: a three-node <strong>Proxmox VE</strong> cluster, a standalone host
+            dedicated to <strong>OPNsense</strong> routing, an isolated host for
+            everything that faces the internet, and a bare-metal backup server.
+            It's configured with <strong>Ansible</strong> and watched by Prometheus,
+            Grafana, and Zabbix. My Associate degree in Front End Software Development
+            from Madison College (December 2026) is the supporting skill set, and it's what turned that
+            infrastructure into a public status page instead of a dashboard only I can see.
           </p>
         </div>
 
@@ -233,21 +322,25 @@
 
       <div class="divider reveal"></div>
 
-      <!-- CONTACT SECTION -->
-      <section id="contact" class="container reveal">
+      <!-- CONTACT -->
+      <section id="contact" class="container reveal" aria-labelledby="contact-heading">
         <span class="section-label">Get in Touch</span>
-        <h2>Let's Connect</h2>
+        <h2 id="contact-heading">Let's Connect</h2>
 
         <div class="contact-links">
           <a href="mailto:msroone@gmail.com" class="magnetic">
             Email
             <span>msroone@gmail.com</span>
           </a>
-          <a href="https://github.com/MichaelRooney99" target="_blank" class="magnetic">
+          <a href="files/Michael-Rooney-Resume.pdf" class="magnetic" type="application/pdf">
+            Résumé
+            <span>PDF</span>
+          </a>
+          <a href="https://github.com/MichaelRooney99" target="_blank" rel="noopener noreferrer" class="magnetic" aria-label="GitHub @MichaelRooney99 (opens in a new tab)">
             GitHub
             <span>@MichaelRooney99</span>
           </a>
-          <a href="https://www.linkedin.com/in/michael-rooney99/" target="_blank" class="magnetic">
+          <a href="https://www.linkedin.com/in/michael-rooney99/" target="_blank" rel="noopener noreferrer" class="magnetic" aria-label="LinkedIn Professional Profile (opens in a new tab)">
             LinkedIn
             <span>Professional Profile</span>
           </a>
@@ -266,7 +359,7 @@
       </span>
       <span>Front-End Developer</span>
     </footer>
-    
+
     <script src="js/main.js" defer></script>
   </body>
 </html>

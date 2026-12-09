@@ -56,19 +56,20 @@ SKIP_FILENAMES = {
 
 TARGET_DIRS = ["journal", "work/capstone/journal", "work/leftfootlabs/journal"]
 
-# Static/index pages that don't belong in the RSS feed (they're not dated
-# entries) but do belong in the sitemap. Path is relative to repo root;
-# priority is sitemap-only, roughly reflecting how central each page is.
+
+TARGET_DIRS += sorted(
+    p.as_posix() for p in Path("journal").glob("[0-9][0-9][0-9][0-9]") if p.is_dir()
+)
+
+
 STATIC_PAGES = [
     {"path": "index.html", "priority": "1.0"},
     {"path": "journal.html", "priority": "0.8"},
     {"path": "portfolio-showcase.html", "priority": "0.8"},
     {"path": "work/capstone/capstone-index.html", "priority": "0.8"},
     {"path": "work/leftfootlabs/leftfootlabs-index.html", "priority": "0.8"},
-    # Not a dated entry (no <time> in entry-meta), so the entry scan never
-    # picks it up; listed here or it silently drops out of the sitemap,
-    # and out of the chat.michaelrooney.dev portfolio-mode index with it.
     {"path": "work/capstone/case-study.html", "priority": "0.9"},
+    {"path": "work/homelab/case-study.html", "priority": "0.9"},
 ]
 
 OG_TITLE_RE = re.compile(r'<meta property="og:title" content="([^"]*)"')
@@ -174,12 +175,10 @@ def collect_entries():
                 "description": html.unescape(desc_match.group(1)),
                 "url": url_match.group(1),
                 "pub_date": pub_date,
-                "filename": html_file.stem,  # used as a same-day tiebreaker
+                "filename": html_file.stem,
                 "path": html_file,
             })
 
-    # Newest first: by date, then by filename (so same-day 'b'/'c'/'d' suffixes
-    # sort after the base entry, matching the site's own newest-first ordering).
     entries.sort(key=lambda e: (e["pub_date"], e["filename"]), reverse=True)
     return entries
 

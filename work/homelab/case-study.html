@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Case Study: The Homelab — Michael Rooney</title>
+    <meta name="description" content="A six-machine homelab run like production: OPNsense routing and VLAN isolation, Ansible-managed Proxmox hosts, layered Prometheus, Grafana and Zabbix monitoring, and the real failures that shaped it." />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Michael Rooney" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Case Study: The Homelab — Michael Rooney" />
+    <meta property="og:description" content="A six-machine homelab run like production: OPNsense, VLAN isolation, Ansible, layered monitoring, and the real failures that shaped it." />
+    <meta property="og:url" content="https://michaelrooney.dev/work/homelab/case-study.html" />
+    <meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+    <meta property="og:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+    <meta property="og:site_name" content="Michael Rooney" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Case Study: The Homelab — Michael Rooney" />
+    <meta name="twitter:description" content="A six-machine homelab run like production: OPNsense, VLAN isolation, Ansible, layered monitoring, and the real failures that shaped it." />
+    <meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+    <meta name="twitter:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+
+    <link rel="stylesheet" href="../../css/styles.css" />
+    <link rel="icon" type="image/svg+xml" href="../../img/favicon/favicon.svg" />
+    <link rel="canonical" href="https://michaelrooney.dev/work/homelab/case-study.html" />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Case Study: The Homelab",
+      "description": "A six-machine homelab run like production: OPNsense routing and VLAN isolation, Ansible-managed Proxmox hosts, layered Prometheus, Grafana and Zabbix monitoring, and the real failures that shaped it.",
+      "url": "https://michaelrooney.dev/work/homelab/case-study.html",
+      "author": { "@type": "Person", "name": "Michael Rooney", "url": "https://michaelrooney.dev" }
+    }
+    </script>
+  </head>
+
+  <body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <header>
+      <nav class="nav" role="navigation" aria-label="Primary">
+        <a href="../../index.html" class="logo" aria-label="Home">MR</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+        <ul id="primary-nav">
+          <li><a href="../../portfolio-showcase.html" class="active">Work</a></li>
+          <li><a href="../../index.html#about">About</a></li>
+          <li><a href="../../journal.html">Journal</a></li>
+          <li><a href="../../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main">
+      <a href="../../portfolio-showcase.html" class="back-link reveal">← Back to Work</a>
+
+      <section class="hero hero-load" aria-labelledby="case-study-heading">
+        <span class="hero-eyebrow">Ongoing · Infrastructure Case Study</span>
+        <h1 id="case-study-heading">The Homelab</h1>
+        <p>
+          Six machines, three network segments, and more than fifteen
+          self-hosted services: routed and firewalled by OPNsense,
+          configured with Ansible, backed up nightly, and watched by
+          layered monitoring. It started as a place to
+          learn networking. It's run like production because that's the
+          only way the lessons are real.
+        </p>
+        <div class="hero-buttons">
+          <a href="../../journal.html?tag=homelab" class="project-link magnetic">Read the Homelab Journal</a>
+          <a href="../capstone/case-study.html" class="project-link magnetic">See What Runs On It</a>
+        </div>
+      </section>
+
+      <div class="divider reveal"></div>
+
+      <section aria-label="Homelab at a glance">
+        <div class="stats-grid stagger">
+          <div class="stat">
+            <span class="stat-number">6</span>
+            <span class="stat-label">Machines in the fleet</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">3</span>
+            <span class="stat-label">Firewalled network segments</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">15+</span>
+            <span class="stat-label">Self-hosted services</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">40+</span>
+            <span class="stat-label">Homelab write-ups</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="divider reveal"></div>
+
+      <section aria-labelledby="why-heading">
+        <span class="section-label">Why It Exists</span>
+        <h2 id="why-heading" class="reveal">You can't learn networking without a network to break</h2>
+        <p class="reveal">
+          Reading about VLANs, firewall rules, and DNS teaches vocabulary.
+          Running them teaches what happens when one is wrong. The lab is
+          where I practice the work I want to do professionally: system
+          administration, networking, and monitoring. It holds to the
+          same standard I held retail operations to for twenty years.
+          Every change is documented, every fix is verified against the
+          real system, and nothing counts as done because a screen says
+          it worked.
+        </p>
+      </section>
+
+      <div class="divider reveal"></div>
+
+      <section aria-labelledby="architecture-heading">
+        <span class="section-label">Architecture</span>
+        <h2 id="architecture-heading" class="reveal">Each machine has one job</h2>
+        <p class="reveal">
+          Most nodes are Lenovo ThinkCentre mini PCs running Proxmox VE.
+          Three form a cluster for general workloads. The rest stand
+          alone on purpose, so the router, the backups, and anything
+          exposed to the internet each sit in their own failure domain.
+        </p>
+        <div class="showcase-grid stagger">
+
+          <div class="showcase-card">
+            <span class="tag tag-homelab">Standalone · Network</span>
+            <h3>Node 0: the router</h3>
+            <p>
+              Runs OPNsense as a VM with a four-port NIC passed straight
+              through to it, handling routing, firewall rules, DHCP, and
+              DNS for every segment. The reverse proxy and remote-access
+              services live beside it.
+            </p>
+          </div>
+
+          <div class="showcase-card">
+            <span class="tag tag-projects">Cluster</span>
+            <h3>Ankhh: workloads and power</h3>
+            <p>
+              The primary cluster node, and the UPS master. NUT runs on
+              the host itself because an unprivileged container can't
+              claim the UPS's USB connection. When the battery runs low,
+              it shuts the rest of the fleet down in order.
+            </p>
+          </div>
+
+          <div class="showcase-card">
+            <span class="tag tag-projects">Cluster</span>
+            <h3>Shasta: automation and monitoring</h3>
+            <p>
+              The Ansible control node, the Prometheus and Grafana stack
+              with its exporters, Zabbix, the wireless controller, and an
+              alert relay that posts to Discord.
+            </p>
+          </div>
+
+          <div class="showcase-card">
+            <span class="tag tag-projects">Cluster</span>
+            <h3>Murloc: internal services</h3>
+            <p>
+              A self-hosted password manager, a task tracker, and an
+              interactive topology map of the rack. These are services
+              that only ever need to be reachable from inside the network.
+            </p>
+          </div>
+
+          <div class="showcase-card">
+            <span class="tag tag-learning">Bare metal · Backup</span>
+            <h3>PBS: backups that live elsewhere</h3>
+            <p>
+              A dedicated Proxmox Backup Server. It runs nightly staged
+              backups of every node, with retention of 3 latest, 7 daily,
+              and 4 weekly. A snapshot on the same disk as the original
+              isn't a backup, so this lives on its own hardware.
+            </p>
+          </div>
+
+          <div class="showcase-card">
+            <span class="tag tag-business">Standalone · Isolated VLAN</span>
+            <h3>Dega: the public-facing node</h3>
+            <p>
+              Hosts everything the internet can reach, including the
+              <a href="https://status.michaelrooney.dev" target="_blank" rel="noopener noreferrer" aria-label="status page (opens in a new tab)">status page</a>,
+              through Cloudflare Tunnels on a VLAN that is blocked from
+              the main network by default.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <div class="divider reveal"></div>
+
+      <section aria-labelledby="decisions-heading">
+        <span class="section-label">Decisions That Mattered</span>
+        <h2 id="decisions-heading" class="reveal">Four choices the rest of the lab depends on</h2>
+
+        <h3 class="case-subhead reveal">Isolate what faces the internet, then open only what's needed</h3>
+        <p class="reveal">
+          The public-facing node sits on VLAN 20, and OPNsense blocks
+          that VLAN from the main network by default. Instead of opening
+          the subnet back up, each real need gets its own rule, scoped
+          to one source host, one destination host, and one port. The
+          status page's server can reach the Proxmox API, Prometheus,
+          and Zabbix on the main network, and nothing else. A separate open guest network
+          sits on VLAN 30. I take the same approach to outbound traffic:
+          my self-hosted AI agent can reach DNS and GitHub and is
+          refused everywhere else.
+        </p>
+
+        <h3 class="case-subhead reveal">Configuration lives in Ansible, not in my memory</h3>
+        <p class="reveal">
+          Configuring several machines by hand produced quiet drift: UPS
+          settings that differed between nodes, monitoring flags present
+          on some hosts and missing on others. Now a dedicated control
+          node holds the playbooks, secrets are encrypted with Ansible
+          Vault, and <code>--check --diff</code> audit runs show what
+          would change before anything does. A playbook that applies
+          cleanly still isn't proof, so provisioning playbooks end with
+          checks that confirm the result actually works.
+        </p>
+
+        <h3 class="case-subhead reveal">Monitoring in layers, each with its own job</h3>
+        <p class="reveal">
+          Prometheus and Grafana handle time-series metrics and alerting.
+          Zabbix tracks host state and availability. Uptime Kuma checks
+          that each service answers, and NUT watches the power. They
+          overlap on purpose, so one tool failing quietly doesn't
+          leave the lab unwatched.
+        </p>
+
+        <h3 class="case-subhead reveal">A way back in that doesn't depend on the router</h3>
+        <p class="reveal">
+          A Proxmox update once stopped the OPNsense VM and took the
+          whole subnet down. Remote access went down with it, because
+          the Tailscale node sat behind the router it was supposed to
+          back up. Tailscale now runs directly on the network host and
+          its exit node runs on a different machine, so losing the
+          router no longer means losing the way in.
+        </p>
+      </section>
+
+      <div class="divider reveal"></div>
+
+      <section aria-labelledby="moments-heading">
+        <span class="section-label">Six Moments That Mattered</span>
+        <h2 id="moments-heading" class="reveal">Where the real learning happened</h2>
+        <div class="showcase-grid stagger">
+
+          <a href="../../journal/08-30-2026.html" class="showcase-card">
+            <span class="tag tag-homelab">Layer 2</span>
+            <h3>The VLAN that existed on exactly one port</h3>
+            <p>
+              A guest Wi-Fi network connected but never got an address.
+              The SSID, DHCP, and access point all checked out. A packet
+              capture on the router came back empty, which proved the
+              traffic never left the switch. The VLAN had never been
+              added to the trunk port.
+            </p>
+            <span class="showcase-card-link">Read the entry →</span>
+          </a>
+
+          <a href="../../journal/12-04-2026b.html" class="showcase-card">
+            <span class="tag tag-homelab">Firewall</span>
+            <h3>A firewall that stopped logging for eight months</h3>
+            <p>
+              Local logging was switched off during a disk-full emergency
+              and never switched back on. There was no error and no
+              warning. I found it by testing a new rule and noticing the
+              log said nothing.
+            </p>
+            <span class="showcase-card-link">Read the entry →</span>
+          </a>
+
+          <a href="../../journal/12-04-2026d.html" class="showcase-card">
+            <span class="tag tag-learning">Alerting</span>
+            <h3>The alerts I thought I had</h3>
+            <p>
+              The UPS alert rules weren't in Grafana, and the documented
+              queries couldn't have fired anyway. I rebuilt them so that
+              missing data raises an alarm instead of looking healthy,
+              then proved one end to end with a forced test.
+            </p>
+            <span class="showcase-card-link">Read the entry →</span>
+          </a>
+
+          <a href="../../journal/08-11-2026.html" class="showcase-card">
+            <span class="tag tag-learning">Troubleshooting</span>
+            <h3>The fleet got slower overnight</h3>
+            <p>
+              Every node's metrics showed response times two to three
+              times higher. It took seven checks, each ruling out one
+              layer, to trace it to a single Ansible task that had loaded
+              new hardware-sensor modules.
+            </p>
+            <span class="showcase-card-link">Read the entry →</span>
+          </a>
+
+          <a href="../../journal/08-18-2026.html" class="showcase-card">
+            <span class="tag tag-homelab">Backups</span>
+            <h3>The isolated node that had no backup</h3>
+            <p>
+              The firewall boundary that protected the public-facing node
+              also cut it off from the backup server. I closed the gap
+              with a single host-to-host rule and an API-token
+              connection, then confirmed the backup on the backup
+              server itself.
+            </p>
+            <span class="showcase-card-link">Read the entry →</span>
+          </a>
+
+          <a href="../../journal/04-23-2026b.html" class="showcase-card">
+            <span class="tag tag-homelab">Resilience</span>
+            <h3>Never locked out again</h3>
+            <p>
+              The way back in failed at the same moment as the thing it
+              was meant to back up. Moving it out of the router's failure
+              domain meant a stopped router no longer requires a monitor
+              and keyboard.
+            </p>
+            <span class="showcase-card-link">Read the entry →</span>
+          </a>
+
+        </div>
+      </section>
+
+      <div class="divider reveal"></div>
+
+      <section aria-labelledby="method-heading">
+        <span class="section-label">How I Troubleshoot</span>
+        <h2 id="method-heading" class="reveal">Ask the source, not the screen</h2>
+        <p class="reveal">
+          The pattern behind almost every fix above is the same. Before
+          trusting a dashboard, a log, or my own notes, I query the
+          system directly: raw PromQL against Prometheus,
+          <code>upsc</code> against the UPS, <code>zabbix_get</code>
+          against an agent, <code>curl</code> against an endpoint, a
+          packet capture on an interface. Then I rule out one layer at a
+          time and let the evidence kill theories that don't fit.
+        </p>
+        <blockquote>
+          A safeguard I haven't seen work is a safeguard I'm only
+          assuming works.
+        </blockquote>
+        <div class="hero-buttons">
+          <a href="../../journal.html?tag=homelab" class="project-link magnetic">Read All Homelab Entries</a>
+          <a href="../capstone/case-study.html" class="project-link magnetic">Capstone Case Study</a>
+          <a href="https://status.michaelrooney.dev" class="project-link magnetic" target="_blank" rel="noopener noreferrer" aria-label="View the live status page (opens in a new tab)">Live Status Page ↗</a>
+        </div>
+      </section>
+
+    </main>
+
+    <footer role="contentinfo">
+      <span>© 2026 Michael Rooney</span>
+      <span>
+        <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+        <img src="../../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark"/>
+        </a>
+      </span>
+      <span>Front-End Developer</span>
+    </footer>
+
+    <script src="../../js/main.js" defer></script>
+  </body>
+</html>

@@ -4,19 +4,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Portfolio Showcase — Michael Rooney</title>
-    <meta name="description" content="Selected work and project showcase by front-end developer Michael Rooney." />
+    <meta name="description" content="Selected work by Michael Rooney: homelab infrastructure, a production status page, an AI chatbot, leftfootLabs, and front-end coursework." />
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Michael Rooney" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Portfolio Showcase — Michael Rooney" />
-    <meta property="og:description" content="Selected work and project showcase by front-end developer Michael Rooney." />
+    <meta property="og:description" content="Selected work by Michael Rooney: homelab infrastructure, a production status page, an AI chatbot, leftfootLabs, and front-end coursework." />
     <meta property="og:url" content="https://michaelrooney.dev/portfolio-showcase.html" />
     <meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
     <meta property="og:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
     <meta property="og:site_name" content="Michael Rooney" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Portfolio Showcase — Michael Rooney" />
-    <meta name="twitter:description" content="Selected work and project showcase by front-end developer Michael Rooney." />
+    <meta name="twitter:description" content="Selected work by Michael Rooney: homelab infrastructure, a production status page, an AI chatbot, leftfootLabs, and front-end coursework." />
     <meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
     <meta name="twitter:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
 
@@ -55,8 +55,8 @@
           Work
         </h1>
         <p>
-          A curated collection of front-end applications and components —
-          built for usability, scalability, and real-world use.
+          Infrastructure I run, the live services built on top of it, and
+          the front-end coursework behind them — strongest work first.
         </p>
       </section>
 
@@ -70,19 +70,79 @@
         <div class="stagger">
 
           <a
-              href="https://michaelrooney99.github.io/quickbites-kiosk/"
+              href="work/capstone/case-study.html"
               class="project"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="View Quick Bites Kiosk project"
+              aria-label="View Homelab Status Page case study"
             >
             <span class="project-num">01</span>
             <div class="project-content">
-              <span class="project-meta">Web Application</span>
-              <h3>Quick Bites Kiosk</h3>
+              <span class="hero-eyebrow">Madison College — Internship Capstone</span>
+              <span class="project-meta">React / TypeScript / TanStack Query / Tailwind CSS</span>
+              <h3>Homelab Status Page</h3>
               <p>
-                A responsive self-service kiosk experience designed
-                for speed, clarity, and usability.
+                A session-by-session build journal for a public-facing infrastructure
+                status page — built with Vite, React, TypeScript, and TanStack Query,
+                deployed at status.michaelrooney.dev via Cloudflare Zero Trust tunnel.
+              </p>
+            </div>
+            <span class="project-link">View Project</span>
+          </a>
+
+          <a
+              href="work/homelab/case-study.html"
+              class="project"
+              aria-label="View The Homelab case study"
+            >
+            <span class="project-num">02</span>
+            <div class="project-content">
+              <span class="hero-eyebrow">Ongoing — Infrastructure</span>
+              <span class="project-meta">Proxmox VE · OPNsense · Ansible · Prometheus / Grafana / Zabbix</span>
+              <h3>The Homelab</h3>
+              <p>
+                Six machines across three firewalled network segments, run like
+                production: VLAN isolation, Ansible-managed configuration, nightly
+                backups, layered monitoring, and the failures that shaped it.
+              </p>
+            </div>
+            <span class="project-link">View Project</span>
+          </a>
+
+          <a
+              href="https://chat.michaelrooney.dev/"
+              class="project"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open the Portfolio AI Chatbot (opens in a new tab)"
+            >
+            <span class="project-num">03</span>
+            <div class="project-content">
+              <span class="hero-eyebrow">Side Project</span>
+              <span class="project-meta">React / TypeScript · Cloudflare Workers AI · Vectorize</span>
+              <h3>Portfolio AI Chatbot</h3>
+              <p>
+                Ask questions about my work and get answers grounded only in
+                this site, with links to the pages they came from. Built on a
+                Cloudflare Worker with retrieval over an embedded index of the
+                portfolio, re-indexed automatically on every deploy.
+              </p>
+            </div>
+            <span class="project-link">Try It</span>
+          </a>
+
+          <a
+              href="/work/leftfootlabs/leftfootlabs-index.html"
+              class="project"
+              aria-label="View leftfootLabs project"
+            >
+            <span class="project-num">04</span>
+            <div class="project-content">
+              <span class="hero-eyebrow">Side Project</span>
+              <span class="project-meta">Static HTML/CSS/JS · Cloudflare Workers</span>
+              <h3>leftfootLabs</h3>
+              <p>
+                Small, 3D-printed 5U 10-inch homelab rack kits for homelabbers
+                without printer access — parametric Blender design, deployed
+                at leftfootlabs.com.
               </p>
             </div>
             <span class="project-link">View Project</span>
@@ -93,9 +153,9 @@
               class="project"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="View Task Management App project"
+              aria-label="View Task Management App project (opens in a new tab)"
             >
-            <span class="project-num">02</span>
+            <span class="project-num">05</span>
             <div class="project-content">
               <span class="project-meta">React / TypeScript</span>
               <h3>Task Management App</h3>
@@ -108,13 +168,32 @@
           </a>
 
           <a
+              href="https://michaelrooney99.github.io/quickbites-kiosk/"
+              class="project"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View Quick Bites Kiosk project (opens in a new tab)"
+            >
+            <span class="project-num">06</span>
+            <div class="project-content">
+              <span class="project-meta">Web Application</span>
+              <h3>Quick Bites Kiosk</h3>
+              <p>
+                A responsive self-service kiosk experience designed
+                for speed, clarity, and usability.
+              </p>
+            </div>
+            <span class="project-link">View Project</span>
+          </a>
+
+          <a
               href="https://michaelrooney99.github.io/angular-components-s26/"
               class="project"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="View Angular Components project"
+              aria-label="View Angular Components project (opens in a new tab)"
             >
-            <span class="project-num">03</span>
+            <span class="project-num">07</span>
             <div class="project-content">
               <span class="project-meta">Angular / JavaScript / TypeScript</span>
               <h3>Angular Components</h3>
@@ -131,9 +210,9 @@
               class="project"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="View React Components project"
+              aria-label="View React Components project (opens in a new tab)"
             >
-            <span class="project-num">04</span>
+            <span class="project-num">08</span>
             <div class="project-content">
               <span class="project-meta">React / JavaScript / TypeScript</span>
               <h3>React Components</h3>
@@ -150,9 +229,9 @@
               class="project"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="View Willow Gardens — Bootstrap project"
+              aria-label="View Willow Gardens — Bootstrap project (opens in a new tab)"
             >
-            <span class="project-num">05</span>
+            <span class="project-num">09</span>
             <div class="project-content">
               <span class="project-meta">HTML / Bootstrap 5</span>
               <h3>Willow Gardens — Bootstrap</h3>
@@ -170,80 +249,20 @@
               class="project"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="View Willow Gardens — Tailwind project"
+              aria-label="View Willow Gardens — Tailwind project (opens in a new tab)"
             >
-            <span class="project-num">06</span>
+            <span class="project-num">10</span>
             <div class="project-content">
               <span class="project-meta">HTML / Tailwind CSS</span>
               <h3>Willow Gardens — Tailwind</h3>
               <p>
-                The same community garden concept rebuilt with Tailwind CSS — 
-                a side-by-side study in utility-first vs. component-based styling 
+                The same community garden concept rebuilt with Tailwind CSS —
+                a side-by-side study in utility-first vs. component-based styling
                 approaches.
               </p>
             </div>
             <span class="project-link">View Project</span>
           </a>
-          <a
-              href="work/capstone/case-study.html"
-              class="project"
-              rel="noopener noreferrer"
-              aria-label="View Homelab Status Page case study"
-            >
-            <span class="project-num">07</span>
-            <div class="project-content">
-              <span class="hero-eyebrow">Madison College — Internship Capstone</span>
-              <span class="project-meta">React / TypeScript / TanStack Query / Tailwind CSS</span>
-              <h3>Homelab Status Page</h3>
-              <p>
-                A session-by-session build journal for a public-facing infrastructure 
-          status page — built with Vite, React, TypeScript, and TanStack Query, 
-          deployed at status.michaelrooney.dev via Cloudflare Zero Trust tunnel.
-              </p>
-            </div>
-            <span class="project-link">View Project</span>
-          </a>
-          <a
-              href="/work/leftfootlabs/leftfootlabs-index.html"
-              class="project"
-              rel="noopener noreferrer"
-              aria-label="View leftfootLabs project"
-            >
-            <span class="project-num">08</span>
-            <div class="project-content">
-              <span class="hero-eyebrow">Side Project</span>
-              <span class="project-meta">Static HTML/CSS/JS · Cloudflare Workers</span>
-              <h3>leftfootLabs</h3>
-              <p>
-                Small, 3D-printed 5U 10-inch homelab rack kits for homelabbers
-                without printer access — parametric Blender design, deployed
-                at leftfootlabs.com.
-              </p>
-            </div>
-            <span class="project-link">View Project</span>
-          </a>
-          <a
-              href="https://chat.michaelrooney.dev/"
-              class="project"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Open the Portfolio AI Chatbot (opens in a new tab)"
-            >
-            <span class="project-num">09</span>
-            <div class="project-content">
-              <span class="hero-eyebrow">Side Project</span>
-              <span class="project-meta">React / TypeScript · Cloudflare Workers AI · Vectorize</span>
-              <h3>Portfolio AI Chatbot</h3>
-              <p>
-                Ask questions about my work and get answers grounded only in
-                this site, with links to the pages they came from. Built on a
-                Cloudflare Worker with retrieval over an embedded index of the
-                portfolio, re-indexed automatically on every deploy.
-              </p>
-            </div>
-            <span class="project-link">Try It</span>
-          </a>
-
 
         </div>
       </section>
@@ -260,7 +279,7 @@
       </span>
       <span>Front-End Developer</span>
     </footer>
-    
+
     <script src="js/main.js" defer></script>
   </body>
 </html>

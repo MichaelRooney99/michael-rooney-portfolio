@@ -135,17 +135,36 @@ function renderEntries() {
   }
 }
 
+function setActiveFilter(btn) {
+  filterBtns.forEach((b) => {
+    b.classList.remove("active");
+    b.setAttribute("aria-pressed", "false");
+  });
+  btn.classList.add("active");
+  btn.setAttribute("aria-pressed", "true");
+
+  currentFilter = btn.dataset.filter;
+  revealCount = PAGE_SIZE;
+}
+
 if (filterBtns.length) {
   filterBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      filterBtns.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
+    // Toggle buttons announce their on/off state to screen readers
+    btn.setAttribute("aria-pressed", btn.classList.contains("active") ? "true" : "false");
 
-      currentFilter = btn.dataset.filter;
-      revealCount = PAGE_SIZE;
+    btn.addEventListener("click", () => {
+      setActiveFilter(btn);
       renderEntries();
     });
   });
+
+  // journal.html?tag=homelab opens with that filter already applied,
+  // so other pages can link straight to one topic's entries
+  const requestedTag = new URLSearchParams(window.location.search).get("tag");
+  const requestedBtn = Array.from(filterBtns).find((b) => b.dataset.filter === requestedTag);
+  if (requestedBtn) {
+    setActiveFilter(requestedBtn);
+  }
 }
 
 if (loadMoreBtn) {

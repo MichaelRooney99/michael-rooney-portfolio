@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Why My Chatbot Searches Better When It Thinks It&#x27;s Me — Michael Rooney</title>
+  <meta name="description" content="My portfolio is written in first person, but visitors ask about &quot;Mike&quot; in third person. Testing both forms against the chatbot&#x27;s index showed the swap changed which page ranked first for two of three questions, so the Worker now rewrites my name to first person in the search text only." />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Michael Rooney" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Why My Chatbot Searches Better When It Thinks It&#x27;s Me — Michael Rooney" />
+  <meta property="og:description" content="Swapping &quot;Mike&quot; for &quot;I&quot; in the search text moved the right page to the top for two of three test questions. My predictions weren&#x27;t close." />
+  <meta property="og:url" content="https://michaelrooney.dev/journal/12-09-2026b.html" />
+  <meta property="og:site_name" content="Michael Rooney" />
+  <meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta property="og:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Why My Chatbot Searches Better When It Thinks It&#x27;s Me — Michael Rooney" />
+  <meta name="twitter:description" content="Swapping &quot;Mike&quot; for &quot;I&quot; in the search text moved the right page to the top for two of three test questions. My predictions weren&#x27;t close." />
+  <meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta name="twitter:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <link rel="canonical" href="https://michaelrooney.dev/journal/12-09-2026b.html" />
+  <link rel="icon" type="image/svg+xml" href="../img/favicon/favicon.svg" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Why My Chatbot Searches Better When It Thinks It's Me",
+    "description": "My portfolio is written in first person, but visitors ask about \"Mike\" in third person. Testing both forms against the chatbot's index showed the swap changed which page ranked first for two of three questions, so the Worker now rewrites my name to first person in the search text only.",
+    "datePublished": "2026-12-09",
+    "url": "https://michaelrooney.dev/journal/12-09-2026b.html",
+    "author": {
+      "@type": "Person",
+      "name": "Michael Rooney",
+      "url": "https://michaelrooney.dev"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <nav class="nav" role="navigation" aria-label="Primary">
+      <a href="../index.html" class="logo" aria-label="Home">MR</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+      </button>
+      <ul id="primary-nav">
+        <li><a href="../portfolio-showcase.html" data-section="work">Work</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../journal.html" class="active">Journal</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <a href="../journal.html" class="back-link reveal">← Back to Journal</a>
+
+    <article>
+      <header class="entry-header reveal">
+        <div class="entry-meta">
+          <time datetime="12-09-2026">December 9, 2026</time>
+          <span class="tag tag-projects">Projects</span>
+          <span class="tag tag-ai">AI</span>
+          <span class="tag tag-learning">Learning</span>
+        </div>
+        <h1>Why My Chatbot Searches Better When It Thinks It&#x27;s Me</h1>
+      </header>
+
+      <div class="prose">
+
+        <p>
+          My portfolio is written in first person: "I built," "my homelab."
+          Visitors ask my chatbot in third person: "What has Mike built?" I
+          suspected that mismatch was costing the search some accuracy, so I
+          tested it before changing anything. I wrote down predictions first,
+          and they were wrong. The name mattered much more than I expected:
+          swapping "Mike" for "I" in the search text moved the right page to
+          the top for two of three questions.
+        </p>
+
+        <h2>The setup</h2>
+
+        <p>
+          The chatbot's indexer has a small script that does exactly what the
+          live Worker does to a question, minus the AI model: embed it, search
+          the index, print the top matches with their scores. (What those
+          scores mean is in
+          <a href="12-09-2026.html" class="prose-link">the previous entry</a>.)
+          I ran the same three questions in third and first person, plus two
+          extras:
+        </p>
+
+        <ul>
+          <li><strong>"What has I built with React?"</strong> A plain find-and-replace of "Mike" with "I" produces exactly this broken grammar, so it tests whether the model cares about grammar.</li>
+          <li><strong>"What is the homelab status page?"</strong> A control with no name in it at all.</li>
+        </ul>
+
+        <p>
+          Before running anything, I wrote down how much I expected each pair
+          to differ. I expected the name to barely matter.
+        </p>
+
+        <h2>What came back</h2>
+
+        <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr><th>Question about</th><th>"Mike"</th><th>"I" / "my"</th><th>Top page changed?</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Built with React</td><td>0.661</td><td>0.697</td><td>Yes: a keyboard-shortcut entry became the React Components card</td></tr>
+            <tr><td>Certifications</td><td>0.641</td><td>0.689</td><td>Yes: a "going quiet" post became my certification plans</td></tr>
+            <tr><td>Homelab hardware</td><td>0.690</td><td>0.705</td><td>Yes, between two good pages</td></tr>
+            <tr><td>"What has I built"</td><td colspan="2">0.698, same as the grammatical version</td><td>No</td></tr>
+            <tr><td>Control, no name</td><td colspan="2">0.769 either way</td><td>No</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <p>
+          Gaps of 0.015 to 0.048 look small until you remember that, for this
+          model, nearly everything scores between about 0.45 and 0.80. The
+          more important column is the last one. For the React question, the
+          third-person version ranked a journal entry about a keyboard shortcut
+          first. That's a wrong answer to "what has he built with React." The
+          first-person version found the React Components project card, which
+          is the actual answer.
+        </p>
+
+        <h2>Three things the numbers showed</h2>
+
+        <ul>
+          <li><strong>The effect is in ranking, not cutoffs.</strong> Every top result was already above the chatbot's 0.60 threshold in both versions. What changed is which page came first, and the first page shapes the answer most.</li>
+          <li><strong>Grammar barely registers.</strong> "What has I built" scored 0.698 against 0.697. The model is matching the words that carry meaning, so a simple swap is good enough. No need to rewrite the sentence properly.</li>
+          <li><strong>The gap depends on what else carries the question.</strong> In the homelab question, "homelab" does most of the work, so the name only added 0.015. In the certifications question, "certifications" matches dozens of pages, and the first-person framing is what points at my own plans.</li>
+        </ul>
+
+        <p>
+          One more result explained something I'd noticed. The question with
+          "Mike" in it pulled the site overview to the top at 0.677. The
+          overview is about 2,000 tokens, but the embedding model only reads
+          the first 512, so its vector represents its opening: my name, my
+          title, my background. It's the most name-heavy text on the site, so
+          a name alone attracts it. That's harmless here, because the overview
+          is always included separately and never ranked, but it was a nice
+          case of a number making sense once I knew how it was made.
+        </p>
+
+        <h2>The fix is three lines of intent</h2>
+
+        <p>
+          Before embedding, the Worker now swaps my name for first person in
+          the search text only:
+        </p>
+
+<pre style="overflow-x: auto;"><code>const NAME_TO_FIRST_PERSON: [RegExp, string][] = [
+  [/\b(?:Michael Rooney|Mike|Michael)['’]s\b/gi, "my"],
+  [/\b(?:Michael Rooney|Mike|Michael)\b/gi, "I"],
+];</code></pre>
+
+        <p>
+          The possessive rule runs first, or "Mike's" would become "I's." The
+          character class accepts both the straight apostrophe and the curly
+          one phones insert. There's deliberately no rule for "he" or "his":
+          "what did his instructor say" isn't about me, and a wrong swap is
+          worse than none. The AI model still sees the visitor's original
+          wording and still answers in third person. Only the search changes.
+        </p>
+
+        <p>
+          After deploying, I asked the live chat "What has Mike built with
+          React?" and the Worker's log showed a best score of 0.698, matching
+          the "What has I built" test exactly, which is what the rewritten
+          string is. The React Components card was the top source. A
+          follow-up question scored a little lower, 0.689, because follow-ups
+          search on the last two questions joined together, and repeating a
+          sentence nudges its vector.
+        </p>
+
+        <h2>What's still fuzzy</h2>
+
+        <p>
+          The same answer listed my Quick Bites Kiosk as a React project. It
+          technically is React and Vite, but it's a single file with no
+          components, hooks or routes, and its project card doesn't mention
+          React at all. The model inferred it from the projects sitting next
+          to each other in the overview. Grounding keeps a model to its
+          sources; it doesn't stop it from blurring two facts that share one.
+          That card is probably getting replaced on my homepage anyway.
+        </p>
+
+        <p>
+          Writing predictions down first was the most useful part of this. My
+          predictions weren't close, and now my sense of "close in meaning
+          space" is calibrated against real numbers from my own site.
+          This is the same habit as
+          <a href="08-10-2026.html" class="prose-link">not trusting an exit code to mean what I assume</a>:
+          check the source before believing the intuition.
+        </p>
+
+      </div>
+
+      <nav class="entry-nav" aria-label="Entry navigation">
+        <span></span>
+        <a href="12-09-2026.html" class="prose-link">← Previous: 12-09-2026 Entry</a>
+        <a href="12-09-2026c.html" class="prose-link">Next: 12-09-2026c Entry →</a>
+        <span></span>
+      </nav>
+    </article>
+  </main>
+
+  <footer role="contentinfo">
+    <span>© 2026 Michael Rooney</span>
+    <span>
+      <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+        <img src="../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+      </a>
+    </span>
+    <span>Front-End Developer</span>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>
