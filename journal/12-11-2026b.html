@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>What My Chatbot and Google Search Have in Common, and Where the Thinking Happens — Michael Rooney</title>
+  <meta name="description" content="Google Search follows the same broad steps as my portfolio chatbot: find pages, clean them, judge sections, match by meaning and words, and answer with citations. Comparing them showed that my pipeline has three kinds of part, and only the AI model at the end interprets anything." />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Michael Rooney" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="What My Chatbot and Google Search Have in Common, and Where the Thinking Happens — Michael Rooney" />
+  <meta property="og:description" content="Google reads whole pages, not just sitemaps and meta tags, and follows the same broad steps as my chatbot. Only one part of either pipeline actually interprets anything." />
+  <meta property="og:url" content="https://michaelrooney.dev/journal/12-11-2026b.html" />
+  <meta property="og:site_name" content="Michael Rooney" />
+  <meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta property="og:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="What My Chatbot and Google Search Have in Common, and Where the Thinking Happens — Michael Rooney" />
+  <meta name="twitter:description" content="Google reads whole pages, not just sitemaps and meta tags, and follows the same broad steps as my chatbot. Only one part of either pipeline actually interprets anything." />
+  <meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta name="twitter:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <link rel="canonical" href="https://michaelrooney.dev/journal/12-11-2026b.html" />
+  <link rel="icon" type="image/svg+xml" href="../img/favicon/favicon.svg" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "What My Chatbot and Google Search Have in Common, and Where the Thinking Happens",
+    "description": "Google Search follows the same broad steps as my portfolio chatbot: find pages, clean them, judge sections, match by meaning and words, and answer with citations. Comparing them showed that my pipeline has three kinds of part, and only the AI model at the end interprets anything.",
+    "datePublished": "2026-12-11",
+    "url": "https://michaelrooney.dev/journal/12-11-2026b.html",
+    "author": {
+      "@type": "Person",
+      "name": "Michael Rooney",
+      "url": "https://michaelrooney.dev"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <nav class="nav" role="navigation" aria-label="Primary">
+      <a href="../index.html" class="logo" aria-label="Home">MR</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+      </button>
+      <ul id="primary-nav">
+        <li><a href="../portfolio-showcase.html" data-section="work">Work</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../journal.html" class="active">Journal</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <a href="../journal.html" class="back-link reveal">← Back to Journal</a>
+
+    <article>
+      <header class="entry-header reveal">
+        <div class="entry-meta">
+          <time datetime="12-11-2026">December 11, 2026</time>
+          <span class="tag tag-projects">Projects</span>
+          <span class="tag tag-ai">AI</span>
+          <span class="tag tag-learning">Learning</span>
+        </div>
+        <h1>What My Chatbot and Google Search Have in Common, and Where the Thinking Happens</h1>
+      </header>
+
+      <div class="prose">
+
+        <p>
+          Once I understood my chatbot's pipeline (crawl the site, split it
+          into passages, embed them, search by meaning, hand the best matches
+          to a model), I wondered whether Google does the same thing at a
+          larger scale, maybe working only from sitemaps and meta tags. It's
+          closer to the same pipeline than I expected, with one correction:
+          Google reads whole pages, not just the metadata. Asking that question
+          also clarified something about my own system. Only one part of it
+          actually interprets anything. Everything before that part is either
+          rules I wrote or a measurement that never varies.
+        </p>
+
+        <h2>Sitemaps are a list of addresses, not the content</h2>
+
+        <p>
+          Google's
+          <a href="https://developers.google.com/search/docs/fundamentals/how-search-works" target="_blank" rel="noopener noreferrer" class="prose-link">guide to how Search works</a>
+          splits it into three stages: crawling, indexing and serving. A
+          sitemap helps with the first one. It tells the crawler which URLs
+          exist and when they last changed, and then the crawler still visits
+          each page, renders it, and reads all of it. My indexer does exactly
+          the same thing: it reads my <code>sitemap.xml</code> only to learn
+          which pages to fetch, then fetches every page in full.
+        </p>
+
+        <p>
+          The meta description isn't the content either. Google's
+          <a href="https://developers.google.com/search/docs/appearance/snippet" target="_blank" rel="noopener noreferrer" class="prose-link">snippet documentation</a>
+          says the page content is the main source of the short summary under
+          a search result, and that the meta description is used when it
+          describes the page better than the content does. So the tags in a
+          page's head shape how a result is presented. The body is what gets
+          indexed and ranked.
+        </p>
+
+        <h2>The same steps, at very different scale</h2>
+
+        <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr><th>Step</th><th>My chatbot's indexer</th><th>Google Search</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Find pages</td><td>Reads my sitemap</td><td>Sitemaps plus following links across the web</td></tr>
+            <tr><td>Clean up</td><td>Strips nav, footers, buttons</td><td>Renders the page, including JavaScript, and analyzes its content</td></tr>
+            <tr><td>Duplicates</td><td>Excludes the journal list page, which only repeats entry summaries</td><td>Picks one canonical version, guided by each page's <code>rel="canonical"</code> tag</td></tr>
+            <tr><td>Sections</td><td>Splits pages into passages at headings</td><td>Passage ranking: judges individual sections, while still indexing whole pages</td></tr>
+            <tr><td>Matching</td><td>Meaning only, through embeddings</td><td>Language models alongside a classic keyword index</td></tr>
+            <tr><td>Answering</td><td>Gemma answers from kept passages, citing [n]</td><td>AI-generated answers citing their source pages</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <p>
+          The passage row needs care, because the original announcement
+          caused confusion. Google first described the feature as being able
+          to index individual passages, then clarified that it
+          <a href="https://searchengineland.com/google-confirms-it-doesnt-index-passages-separately-342387" target="_blank" rel="noopener noreferrer" class="prose-link">still indexes whole pages</a>
+          and uses passages as an additional ranking factor. My indexer does
+          store passages separately, but the purpose is the same: a long page
+          about many things can match a question about one of them.
+        </p>
+
+        <h2>The difference that matters: two kinds of search</h2>
+
+        <p>
+          My chatbot only searches by meaning. Google also keeps an inverted
+          index, which works like the index at the back of a book: every word,
+          and every page that contains it. Exact words still matter for names,
+          error codes and part numbers, where meaning-based search can blur
+          two different things together. Combining both is called
+          <strong>hybrid search</strong>, and it's one of the two upgrades I'd
+          most likely make next. The other, a reranker, is in
+          <a href="12-11-2026.html" class="prose-link">the previous entry</a>.
+        </p>
+
+        <h2>Rules, a ruler, and one reader</h2>
+
+        <p>
+          Comparing the two pipelines made me sort my own into its parts. My
+          first picture was "everything before the AI model is automated, and
+          the model summarizes." That's close, but there are three kinds of
+          part, not two, and they fail in different ways.
+        </p>
+
+        <figure style="margin: 2rem 0;">
+          <svg viewBox="0 0 640 250" width="100%" role="img" aria-labelledby="layers-title layers-desc" style="font-family: var(--sans); font-size: 14px;">
+            <title id="layers-title">Three kinds of part in the chatbot pipeline</title>
+            <desc id="layers-desc">Three stacked bands. Rules I wrote, such as crawling, chunking and score cutoffs, give the same result every time and are tested with exact expectations. The embedding model measures text and also gives the same numbers every time, tested with exact scores. Gemma interprets and writes the answer; its wording varies, so it is tested with a set of known questions.</desc>
+            <rect x="0" y="10" width="640" height="66" rx="6" style="fill: var(--subtle);" />
+            <text x="20" y="38" style="fill: var(--text);">Rules I wrote</text>
+            <text x="20" y="60" style="fill: var(--muted);">crawl, clean, chunk, cutoffs, name swap</text>
+            <text x="620" y="38" text-anchor="end" style="fill: var(--text);">same result every time</text>
+            <text x="620" y="60" text-anchor="end" style="fill: var(--muted);">test: exact expectations</text>
+            <rect x="0" y="92" width="640" height="66" rx="6" style="fill: var(--accent-dim);" />
+            <text x="20" y="120" style="fill: var(--text);">The embedding model</text>
+            <text x="20" y="142" style="fill: var(--text);">measures text, never decides</text>
+            <text x="620" y="120" text-anchor="end" style="fill: var(--text);">same numbers every time</text>
+            <text x="620" y="142" text-anchor="end" style="fill: var(--text);">test: exact scores</text>
+            <rect x="0" y="174" width="640" height="66" rx="6" style="fill: var(--accent);" />
+            <text x="20" y="202" style="fill: var(--text);">Gemma</text>
+            <text x="20" y="224" style="fill: var(--text);">selects, combines, follows rules, words it</text>
+            <text x="620" y="202" text-anchor="end" style="fill: var(--text);">wording varies</text>
+            <text x="620" y="224" text-anchor="end" style="fill: var(--text);">test: known questions</text>
+          </svg>
+          <figcaption class="callout">Only the bottom band interprets. That's also the only place a mistake like blending two facts can happen.</figcaption>
+        </figure>
+
+        <ul>
+          <li><strong>Rules I wrote.</strong> Crawling, cleaning, splitting into passages, the score cutoffs, the swap that turns "Mike" into "I" in search text. There's no inference here. The judgment is mine, made ahead of time: I picked the cutoffs from real test scores, and the code just applies them.</li>
+          <li><strong>The embedding model.</strong> In machine-learning vocabulary, running any trained model is called inference, so embedding technically counts. But it's a fixed function: the same text always produces the same 768 numbers. It measures; it never concludes anything. That's what let me <a href="12-09-2026b.html" class="prose-link">test the name swap with exact scores</a>.</li>
+          <li><strong>Gemma.</strong> The only part that interprets, and it does more than summarize. It picks which passages actually answer the question, combines facts across them, follows its rules (cite sources, newest date wins, never guess personal details), and only then writes the answer. Its wording changes between runs, so it gets tested with a set of known questions and checked on behavior, not exact output.</li>
+        </ul>
+
+        <h2>Structure moves work out of the guessing layer</h2>
+
+        <p>
+          This is also why structured data matters. Every journal entry on this
+          site carries a small
+          <a href="https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data" target="_blank" rel="noopener noreferrer" class="prose-link">structured data</a>
+          block stating its headline, date and author outright. Without it, a
+          search engine has to infer those from the HTML. With it, there's
+          nothing to guess. My chatbot benefits the same way from clean
+          headings, dates in <code>&lt;time&gt;</code> tags, and paragraphs
+          that lead with their point: the more structure goes in, the more of
+          the work stays in the predictable layers.
+        </p>
+
+        <p>
+          That turns into a design rule I'll keep using: move as much as
+          possible into deterministic code, and give the model only what truly
+          needs interpreting. The chatbot already does this once. When a
+          question scores below 0.45 against everything on the site, the model
+          is never asked whether to refuse. Code refuses on its own, as I wrote
+          in
+          <a href="12-08-2026c.html" class="prose-link">when the right answer is "the site doesn't cover that"</a>.
+        </p>
+
+        <h2>Further reading</h2>
+
+        <ul>
+          <li><a href="https://developers.google.com/search/docs/fundamentals/how-search-works" target="_blank" rel="noopener noreferrer" class="prose-link">In-depth guide to how Google Search works</a>: crawling, indexing and serving, from Google.</li>
+          <li><a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview" target="_blank" rel="noopener noreferrer" class="prose-link">What a sitemap is for</a>, and <a href="https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls" target="_blank" rel="noopener noreferrer" class="prose-link">how Google picks a canonical URL</a>.</li>
+          <li><a href="https://developers.google.com/search/docs/appearance/snippet" target="_blank" rel="noopener noreferrer" class="prose-link">Control your snippets in search results</a>: where the text under a result comes from.</li>
+          <li><a href="https://searchengineland.com/google-confirms-it-doesnt-index-passages-separately-342387" target="_blank" rel="noopener noreferrer" class="prose-link">Google confirms it doesn't index passages separately</a> (Search Engine Land): passage ranking, clarified.</li>
+        </ul>
+
+      </div>
+
+      <nav class="entry-nav" aria-label="Entry navigation">
+        <span></span>
+        <a href="12-11-2026.html" class="prose-link">← Previous: 12-11-2026 Entry</a>
+        <span></span>
+      </nav>
+    </article>
+  </main>
+
+  <footer role="contentinfo">
+    <span>© 2026 Michael Rooney</span>
+    <span>
+      <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+        <img src="../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+      </a>
+    </span>
+    <span>Front-End Developer</span>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

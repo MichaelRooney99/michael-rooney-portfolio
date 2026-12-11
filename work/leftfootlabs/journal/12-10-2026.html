@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Correct Isn't the Same as Usable — Michael Rooney</title>
+<meta name="description" content="The first real browser pass over the Rack Planner's faceplate flow found a layout that forced scrolling mid-drag. Fixing it led to a two-column builder, a drop preview that shows where an item will land before release, a remove bug that needed one more step than its diagnosis, and drag-to-move built on top of that fix." />
+<meta name="robots" content="index, follow" />
+<meta name="author" content="Michael Rooney" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Correct Isn't the Same as Usable — Michael Rooney" />
+<meta property="og:description" content="A builder that validated everything correctly still made every placement a scroll-while-dragging chore. What changed once it was actually used." />
+<meta property="og:url" content="https://michaelrooney.dev/work/leftfootlabs/journal/12-10-2026.html" />
+<meta property="og:site_name" content="Michael Rooney" />
+<meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+<meta property="og:image:alt" content="Michael Rooney — IT Systems and Network Infrastructure, dark portfolio card" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Correct Isn't the Same as Usable — Michael Rooney" />
+<meta name="twitter:description" content="A two-column builder, a drop preview that can't disagree with the real drop, and a one-click-one-item fix that needed one more step than its diagnosis." />
+<meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+<meta name="twitter:image:alt" content="Michael Rooney — IT Systems and Network Infrastructure, dark portfolio card" />
+<link rel="canonical" href="https://michaelrooney.dev/work/leftfootlabs/journal/12-10-2026.html" />
+<link rel="icon" type="image/svg+xml" href="../../../img/favicon/favicon.svg" />
+<link rel="stylesheet" href="../../../css/styles.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Correct Isn't the Same as Usable",
+  "description": "The first real browser pass over the Rack Planner's faceplate flow found a layout that forced scrolling mid-drag. Fixing it led to a two-column builder, a drop preview that shows where an item will land before release, a remove bug that needed one more step than its diagnosis, and drag-to-move built on top of that fix.",
+  "datePublished": "2026-12-10",
+  "url": "https://michaelrooney.dev/work/leftfootlabs/journal/12-10-2026.html",
+  "author": { "@type": "Person", "name": "Michael Rooney", "url": "https://michaelrooney.dev" }
+}
+</script>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header>
+  <nav class="nav" role="navigation" aria-label="Primary">
+    <a href="../../../index.html" class="logo" aria-label="Home">MR</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+      <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+    </button>
+    <ul id="primary-nav">
+      <li><a href="../../../portfolio-showcase.html" data-section="work">Work</a></li>
+      <li><a href="../../../index.html#about">About</a></li>
+      <li><a href="../../../journal.html" class="active">Journal</a></li>
+      <li><a href="../../../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+      <a href="../leftfootlabs-index.html" class="back-link reveal">← Back to leftfootLabs</a>
+  <article>
+    <header class="entry-header reveal">
+      <div class="entry-meta">
+        <time datetime="12-10-2026">December 10, 2026</time>
+        <span class="tag tag-projects">Projects</span>
+      </div>
+      <h1>Correct Isn't the Same as Usable</h1>
+    </header>
+    <div class="prose">
+      <p>
+        The <a href="09-16-2026.html" class="prose-link">faceplate generator</a>
+        had passed every test and its STL had been measured, but its
+        interface had never been looked at in a browser. The first real
+        pass found the builder validated everything correctly and was
+        still awkward to use: the parts list sat below the rack, so every
+        keystone placement meant dragging while scrolling the page, and
+        the 3D preview, once opened, had no way to close.
+      </p>
+
+      <h2>Put the thing you drag from next to the thing you drop onto</h2>
+      <p>
+        The Build page is now two columns. Parts &mdash; shelf, devices,
+        keystones &mdash; live in a left column that stays in place and
+        scrolls on its own, so a part is always one short drag from the
+        shelf it's going onto. The rack, the faceplate result, the Issues
+        panel and Save sit on the right. Below 900px the columns stack and
+        the parts list stops sticking, since a pinned panel on a phone
+        would cover the rack.
+      </p>
+      <p>
+        Only the Build page needed the extra width. Rather than teach the
+        app shell which view is mounted, one CSS rule using
+        <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/:has" class="prose-link" target="_blank" rel="noopener noreferrer"><code>:has()</code></a>
+        widens the page when the builder layout is present, and every
+        other page keeps its reading width.
+      </p>
+      <p>
+        The preview panel gained Download, Hide and Close in its header.
+        Hiding removes the 3D scene rather than covering it, because there
+        is no reason to keep a render loop running for a canvas nobody can
+        see. A generated faceplate also now clears when the layout
+        changes; before, it was possible to generate a plate, add a
+        keystone, and download a file that no longer matched the rack.
+      </p>
+
+      <h2>Show where it will land before it lands</h2>
+      <p>
+        While an item is dragged over a shelf, a dashed outline now sits at
+        the exact spot it will snap to, with a line of text underneath.
+        Slate means it fits. Amber means it will be placed but the Issues
+        panel will flag it &mdash; too close to an ear or a neighbor, or
+        running past the usable width. Red means the drop will be refused,
+        and the cursor says so too.
+      </p>
+      <p>
+        The important part is that the outline cannot lie. The highlight
+        and the real drop call the same function, so there is one
+        definition of "where does this land and is it allowed," not two
+        that could drift. The amber rules are the same ones the
+        <a href="09-15-2026c.html" class="prose-link">fit validation</a>
+        uses, including its refusal to guess when a width hasn't been
+        measured.
+      </p>
+      <p>
+        One browser detail shaped the code: during a drag, the
+        <a href="https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API" class="prose-link" target="_blank" rel="noopener noreferrer">HTML Drag and Drop API</a>
+        lets a drop target see <em>that</em> something is being dragged
+        but not <em>what</em> &mdash; the payload is only readable on
+        drop. The page records the item itself when the drag starts so
+        the highlight knows its width.
+      </p>
+
+      <h2>A fix that needed one more step than its diagnosis</h2>
+      <p>
+        The <a href="09-15-2026d.html" class="prose-link">bug that explained itself</a>
+        back in September &mdash; removing one of several identical
+        keystones removed all of them &mdash; had a recorded fix: match
+        on id and position, not id alone. Implementing it showed that
+        wasn't quite enough. No device in the catalog has a measured width
+        yet, and the overlap check deliberately doesn't guess about
+        unknown widths, so two identical devices can sit at the same
+        position. Matching on id and position would still remove both.
+        The version that is right in every case removes only the first
+        match: one click, one item.
+      </p>
+      <p>
+        The removal logic also moved out of the page component into a
+        small pure function with its own tests. The original bug had been
+        invisible to every existing test for exactly one reason: the code
+        lived where no test could reach it.
+      </p>
+
+      <h2>Moving is remove, then add</h2>
+      <p>
+        The other gap from September &mdash; a placed item couldn't be
+        moved, only removed and placed again &mdash; is closed. Placed
+        items are draggable, along their own shelf or onto another one.
+        A move is built as the fixed remove followed by an add, so it
+        inherits the one-click-one-item guarantee instead of
+        re-implementing it, and it changes nothing at all if either end
+        can't be found. A move can't lose an item or duplicate one.
+      </p>
+      <p>
+        Two small details make it feel right. The item's current spot
+        doesn't count against it, otherwise nudging a keystone 2mm would
+        always show red. And the item stays under the cursor where it was
+        grabbed instead of jumping its left edge to the pointer.
+      </p>
+
+      <p class="callout">
+        The honest gap that remains: placement is drag-only. WCAG 2.2's
+        <a href="https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html" class="prose-link" target="_blank" rel="noopener noreferrer">dragging movements</a>
+        criterion asks for a non-drag alternative, and the builder doesn't
+        have one yet. A click or keyboard way to place and move items is
+        the next real accessibility fix, not a nice-to-have.
+      </p>
+
+      <h2>How it was checked</h2>
+      <p>
+        The test suite grew from 39 to 58 frontend tests, covering the
+        remove and move functions and every outcome of the drop preview,
+        including the exact case from the browser pass: a 14.5mm keystone
+        dropped at 208mm on a 214mm-wide shelf. Automated browser runs
+        checked the layout at desktop and phone widths and every
+        interaction end to end. Browser automation can't hold a real drag
+        open, so the mid-drag states were checked by dispatching the
+        browser's own drag events at precise positions &mdash; and the
+        real mouse drag was then tried by hand, since that is the version
+        a user actually touches.
+      </p>
+    </div>
+    <nav class="entry-nav" aria-label="Entry navigation">
+      <span></span>
+      <a href="09-16-2026.html">← Previous: A Plate With Holes Doesn't Need a CAD Kernel</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+
+<footer role="contentinfo">
+  <span>© 2026 Michael Rooney</span>
+  <span>
+    <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+      <img src="../../../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+    </a>
+  </span>
+  <span>Front-End Developer</span>
+</footer>
+
+<script src="../../../js/main.js" defer></script>
+</body>
+</html>

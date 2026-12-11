@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Where the Vectors Live, and Why the Model Never Learns My Site — Michael Rooney</title>
+  <meta name="description" content="My portfolio chatbot&#x27;s whole search index is about 4.5 MB, while the models it uses are hundreds of megabytes to tens of gigabytes and run on Cloudflare&#x27;s hardware. Neither model learns anything from my site: the embedder measures it like a ruler, and the answer model reads a few passages per question and forgets them." />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Michael Rooney" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Where the Vectors Live, and Why the Model Never Learns My Site — Michael Rooney" />
+  <meta property="og:description" content="The whole index is about one photo&#x27;s worth of numbers, the models run on Cloudflare&#x27;s GPUs, and neither one learns my site: one measures it, the other reads and forgets." />
+  <meta property="og:url" content="https://michaelrooney.dev/journal/12-11-2026.html" />
+  <meta property="og:site_name" content="Michael Rooney" />
+  <meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta property="og:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Where the Vectors Live, and Why the Model Never Learns My Site — Michael Rooney" />
+  <meta name="twitter:description" content="The whole index is about one photo&#x27;s worth of numbers, the models run on Cloudflare&#x27;s GPUs, and neither one learns my site: one measures it, the other reads and forgets." />
+  <meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta name="twitter:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <link rel="canonical" href="https://michaelrooney.dev/journal/12-11-2026.html" />
+  <link rel="icon" type="image/svg+xml" href="../img/favicon/favicon.svg" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Where the Vectors Live, and Why the Model Never Learns My Site",
+    "description": "My portfolio chatbot's whole search index is about 4.5 MB, while the models it uses are hundreds of megabytes to tens of gigabytes and run on Cloudflare's hardware. Neither model learns anything from my site: the embedder measures it like a ruler, and the answer model reads a few passages per question and forgets them.",
+    "datePublished": "2026-12-11",
+    "url": "https://michaelrooney.dev/journal/12-11-2026.html",
+    "author": {
+      "@type": "Person",
+      "name": "Michael Rooney",
+      "url": "https://michaelrooney.dev"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <nav class="nav" role="navigation" aria-label="Primary">
+      <a href="../index.html" class="logo" aria-label="Home">MR</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+      </button>
+      <ul id="primary-nav">
+        <li><a href="../portfolio-showcase.html" data-section="work">Work</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../journal.html" class="active">Journal</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <a href="../journal.html" class="back-link reveal">← Back to Journal</a>
+
+    <article>
+      <header class="entry-header reveal">
+        <div class="entry-meta">
+          <time datetime="12-11-2026">December 11, 2026</time>
+          <span class="tag tag-projects">Projects</span>
+          <span class="tag tag-ai">AI</span>
+          <span class="tag tag-learning">Learning</span>
+        </div>
+        <h1>Where the Vectors Live, and Why the Model Never Learns My Site</h1>
+      </header>
+
+      <div class="prose">
+
+        <p>
+          After a couple of days building a chatbot that answers from my
+          portfolio, I went back to reading about how embeddings actually work,
+          and two questions came up. If every passage on my site becomes 768
+          numbers, how much memory and disk does that take, and whose? And does
+          running my site through the embedding model somehow prime it, teach
+          it something about me? The answers: the whole index is about the size
+          of one phone photo, the heavy parts run on Cloudflare's hardware, and
+          no model learns anything from my site. Each one only measures or
+          reads it.
+        </p>
+
+        <h2>The whole index is about one photo's worth of numbers</h2>
+
+        <p>
+          The index holds 1,152 passages, and each passage is a list of 768
+          numbers. That's 884,736 numbers. Stored as ordinary 4-byte floating
+          point values, they come to roughly 3.5 MB. Each passage also keeps
+          its text, URL and title next to its numbers, so the chatbot can quote
+          and link it, which adds about another megabyte. The entire searchable
+          version of my portfolio is around 4.5 MB, sitting in
+          <a href="https://developers.cloudflare.com/vectorize/" target="_blank" rel="noopener noreferrer" class="prose-link">Cloudflare Vectorize</a>.
+          That's why Vectorize's free tier, measured in millions of stored
+          dimensions, is so generous for a site like mine: this index uses
+          about 18% of it.
+        </p>
+
+        <h2>The heavy parts live on someone else's GPU</h2>
+
+        <p>
+          The real size is in the models, not the data. The embedding model,
+          <a href="https://huggingface.co/BAAI/bge-base-en-v1.5" target="_blank" rel="noopener noreferrer" class="prose-link">bge-base-en-v1.5</a>,
+          is a 438 MB file. The model that writes the answers, Gemma 4 26B, is
+          tens of gigabytes. I never download or store either. Workers AI runs
+          them on Cloudflare's hardware, and I pay per use from a daily free
+          allowance.
+        </p>
+
+        <figure style="margin: 2rem 0;">
+          <svg viewBox="0 0 640 190" width="100%" role="img" aria-labelledby="size-title size-desc" style="font-family: var(--sans); font-size: 14px;">
+            <title id="size-title">Size of the index compared with the two models</title>
+            <desc id="size-desc">Bars on a logarithmic scale: the portfolio index is about 4.5 megabytes, the embedding model is 438 megabytes, and the answer model is tens of gigabytes. Each step right is roughly a hundred times larger.</desc>
+            <text x="0" y="40" style="fill: var(--text);">My index</text>
+            <rect x="150" y="26" width="62" height="22" style="fill: var(--accent);" />
+            <text x="222" y="42" style="fill: var(--muted);">~4.5 MB (Vectorize)</text>
+            <text x="0" y="95" style="fill: var(--text);">Embedding model</text>
+            <rect x="150" y="81" width="253" height="22" style="fill: var(--accent-dim);" />
+            <text x="413" y="97" style="fill: var(--muted);">438 MB (Workers AI)</text>
+            <text x="0" y="150" style="fill: var(--text);">Answer model</text>
+            <rect x="150" y="136" width="451" height="22" style="fill: var(--subtle);" />
+            <text x="160" y="152" style="fill: var(--text);">tens of GB (Workers AI)</text>
+          </svg>
+          <figcaption class="callout">Log scale: each bar is roughly a hundred times the one above it. The part I own is the smallest by far.</figcaption>
+        </figure>
+
+        <p>
+          GitHub's share is temporary. When the index rebuilds, a GitHub
+          Actions runner holds the crawled pages and passages in memory, sends
+          passages off to be embedded, uploads the results, and is wiped when
+          the job ends. The only thing kept between runs is a small manifest of
+          hashes that records which passages changed, not the vectors
+          themselves. The Cloudflare Worker that answers questions stores
+          nothing at all: a question's 768 numbers are used for one search and
+          then thrown away.
+        </p>
+
+        <h2>The embedder is a ruler, not a student</h2>
+
+        <p>
+          The embedding model is fixed. Cloudflare runs the same pre-trained
+          model for everyone, and passing my site through it changes nothing
+          about it. The way I think about it now is a ruler. At build time, the
+          ruler measures every passage and the measurements get written down
+          in the index. At question time, the same ruler measures the question,
+          and the search finds the closest measurements on file.
+        </p>
+
+        <figure style="margin: 2rem 0;">
+          <svg viewBox="0 0 640 230" width="100%" role="img" aria-labelledby="ruler-title ruler-desc" style="font-family: var(--sans); font-size: 14px;">
+            <title id="ruler-title">The same embedding model measures passages and questions</title>
+            <desc id="ruler-desc">Top row, build time: a passage goes through the embedding model, becomes 768 numbers, and is stored in the index. Bottom row, question time: a question goes through the same embedding model, becomes 768 numbers, and is compared against the stored numbers to find the closest passages.</desc>
+            <text x="0" y="22" style="fill: var(--muted);">Build time</text>
+            <rect x="0" y="34" width="120" height="44" rx="6" style="fill: var(--subtle);" />
+            <text x="60" y="61" text-anchor="middle" style="fill: var(--text);">Passage</text>
+            <rect x="170" y="34" width="150" height="44" rx="6" style="fill: var(--accent);" />
+            <text x="245" y="61" text-anchor="middle" style="fill: var(--text);">Embedding model</text>
+            <rect x="370" y="34" width="120" height="44" rx="6" style="fill: var(--subtle);" />
+            <text x="430" y="61" text-anchor="middle" style="fill: var(--text);">768 numbers</text>
+            <rect x="530" y="34" width="110" height="160" rx="6" style="fill: var(--accent-dim);" />
+            <text x="585" y="110" text-anchor="middle" style="fill: var(--text);">Index</text>
+            <text x="585" y="128" text-anchor="middle" style="fill: var(--text);">1,152 rows</text>
+            <line x1="120" y1="56" x2="166" y2="56" style="stroke: var(--muted);" stroke-width="1.5" />
+            <line x1="320" y1="56" x2="366" y2="56" style="stroke: var(--muted);" stroke-width="1.5" />
+            <line x1="490" y1="56" x2="526" y2="56" style="stroke: var(--muted);" stroke-width="1.5" />
+            <text x="0" y="132" style="fill: var(--muted);">Question time</text>
+            <rect x="0" y="144" width="120" height="44" rx="6" style="fill: var(--subtle);" />
+            <text x="60" y="171" text-anchor="middle" style="fill: var(--text);">Question</text>
+            <rect x="170" y="144" width="150" height="44" rx="6" style="fill: var(--accent);" />
+            <text x="245" y="171" text-anchor="middle" style="fill: var(--text);">Same model</text>
+            <rect x="370" y="144" width="120" height="44" rx="6" style="fill: var(--subtle);" />
+            <text x="430" y="171" text-anchor="middle" style="fill: var(--text);">768 numbers</text>
+            <line x1="120" y1="166" x2="166" y2="166" style="stroke: var(--muted);" stroke-width="1.5" />
+            <line x1="320" y1="166" x2="366" y2="166" style="stroke: var(--muted);" stroke-width="1.5" />
+            <line x1="490" y1="166" x2="526" y2="166" style="stroke: var(--muted);" stroke-width="1.5" stroke-dasharray="4 3" />
+            <text x="508" y="214" text-anchor="middle" style="fill: var(--muted);">compare, closest wins</text>
+          </svg>
+          <figcaption class="callout">The model never changes. Only the index grows.</figcaption>
+        </figure>
+
+        <p>
+          That picture explains two rules I'd been following without fully
+          seeing why. The index and the questions must use the same model,
+          because measurements from two different rulers can't be compared.
+          And switching models means re-measuring everything, which is why my
+          indexer records which model and settings produced the current index
+          and re-embeds the whole site if they change. What the scores coming
+          out of that comparison mean is in
+          <a href="12-09-2026.html" class="prose-link">my entry on the 0.xx numbers</a>.
+        </p>
+
+        <h2>Gemma reads, answers, and forgets</h2>
+
+        <p>
+          The answer model isn't trained on my portfolio either. On every
+          question, the Worker hands Gemma the few passages that scored well,
+          Gemma answers from them, and when the request ends, it keeps nothing.
+          That's the core idea of retrieval-augmented generation, and the
+          <a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener noreferrer" class="prose-link">2020 paper that named it</a>
+          gives the two kinds of storage useful names. <em>Parametric</em>
+          memory is knowledge baked into a model's weights during training.
+          <em>Non-parametric</em> memory is an external index the model reads
+          from at the moment it answers. My site lives entirely in the second
+          kind. The paper's argument for it maps directly onto why I chose it:
+          knowledge in an index can be revised, expanded and inspected, while
+          knowledge in weights can't easily be.
+        </p>
+
+        <p>
+          Practically, that means a new journal entry reaches the chatbot a few
+          minutes after I publish it, because only the index changes. Teaching
+          a model my site directly would mean fine-tuning: retraining its
+          weights on my content, at a much higher cost, and doing it again every
+          time the site changed.
+        </p>
+
+        <h2>The name for what this embedder is</h2>
+
+        <p>
+          The model type has a name worth knowing: a <strong>bi-encoder</strong>.
+          It encodes questions and passages separately, into the same space,
+          which is what makes it fast. Every passage can be measured once, ahead
+          of time. The alternative is a <strong>cross-encoder</strong>, also
+          called a reranker, which reads a question and a passage together and
+          scores how well they match. It's more accurate, because it sees both
+          at once, but far too slow to run against every passage. The standard
+          pattern combines them:
+          <a href="https://www.sbert.net/examples/applications/retrieve_rerank/README.html" target="_blank" rel="noopener noreferrer" class="prose-link">retrieve with a bi-encoder, rerank the top few with a cross-encoder</a>.
+          That's the most likely next upgrade for my chatbot, and the
+          <a href="12-11-2026b.html" class="prose-link">next entry</a>
+          covers the other one: how the same pipeline looks at Google's scale.
+        </p>
+
+        <h2>Further reading</h2>
+
+        <ul>
+          <li><a href="https://developers.cloudflare.com/workers-ai/models/bge-base-en-v1.5/" target="_blank" rel="noopener noreferrer" class="prose-link">bge-base-en-v1.5 on Workers AI</a>: the model page, with its 768 output dimensions and 512-token input limit.</li>
+          <li><a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener noreferrer" class="prose-link">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a> (Lewis et al., 2020): the paper behind the term RAG.</li>
+          <li><a href="https://www.sbert.net/examples/applications/retrieve_rerank/README.html" target="_blank" rel="noopener noreferrer" class="prose-link">Sentence Transformers: Retrieve &amp; Re-Rank</a>: how bi-encoders and cross-encoders work together.</li>
+          <li><a href="12-08-2026b.html" class="prose-link">Teaching a chatbot to answer from my portfolio</a>: how the index itself was built.</li>
+        </ul>
+
+      </div>
+
+      <nav class="entry-nav" aria-label="Entry navigation">
+        <span></span>
+        <a href="12-09-2026c.html" class="prose-link">← Previous: 12-09-2026c Entry</a>
+        <a href="12-11-2026b.html" class="prose-link">Next: 12-11-2026b Entry →</a>
+        <span></span>
+      </nav>
+    </article>
+  </main>
+
+  <footer role="contentinfo">
+    <span>© 2026 Michael Rooney</span>
+    <span>
+      <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+        <img src="../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+      </a>
+    </span>
+    <span>Front-End Developer</span>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>
