@@ -115,7 +115,7 @@ Capstone entries additionally carry a **Session N** heading (sequential, continu
 
 ## Metadata & SEO/AEO
 
-Every dated entry's `<head>` carries a full metadata block — this isn't optional boilerplate, it's load-bearing for four separate things: search engines, social link previews, the feed/sitemap generator (which parses these exact fields rather than the prose body), and, through the sitemap, the chatbot's portfolio-mode index.
+Every dated entry's `<head>` carries a full metadata block — this isn't optional boilerplate, it's load-bearing for four separate things: search engines, social link previews, the feed/sitemap generator (which parses these exact fields rather than the prose body), and, through the sitemap, the chatbot's portfolio-mode index. 
 
 **Required fields, every entry:**
 
