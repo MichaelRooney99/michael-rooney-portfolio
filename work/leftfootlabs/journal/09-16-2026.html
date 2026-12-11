@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>A Plate With Holes Doesn't Need a CAD Kernel — Michael Rooney</title>
+<meta name="description" content="Turning a validated shelf layout into a real, printable faceplate STL — why a small constructive-geometry library beat a full CAD kernel, how the bundle stayed small, and how the geometry was checked against real measurements instead of trusted." />
+<meta name="robots" content="index, follow" />
+<meta name="author" content="Michael Rooney" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="A Plate With Holes Doesn't Need a CAD Kernel — Michael Rooney" />
+<meta property="og:description" content="Choosing the lightest library that could really do the job for a faceplate with rectangular cutouts, and checking the exported geometry numerically instead of trusting it." />
+<meta property="og:url" content="https://michaelrooney.dev/work/leftfootlabs/journal/09-16-2026.html" />
+<meta property="og:site_name" content="Michael Rooney" />
+<meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+<meta property="og:image:alt" content="Michael Rooney — IT Systems and Network Infrastructure, dark portfolio card" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="A Plate With Holes Doesn't Need a CAD Kernel — Michael Rooney" />
+<meta name="twitter:description" content="A faceplate with rectangular cutouts doesn't need a full CAD kernel — and the output got measured, not just rendered." />
+<meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+<meta name="twitter:image:alt" content="Michael Rooney — IT Systems and Network Infrastructure, dark portfolio card" />
+<link rel="canonical" href="https://michaelrooney.dev/work/leftfootlabs/journal/09-16-2026.html" />
+<link rel="icon" type="image/svg+xml" href="../../../img/favicon/favicon.svg" />
+<link rel="stylesheet" href="../../../css/styles.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "A Plate With Holes Doesn't Need a CAD Kernel",
+  "description": "Turning a validated shelf layout into a real, printable faceplate STL — why a small constructive-geometry library beat a full CAD kernel, how the bundle stayed small, and how the geometry was checked against real measurements instead of trusted.",
+  "datePublished": "2026-09-16",
+  "url": "https://michaelrooney.dev/work/leftfootlabs/journal/09-16-2026.html",
+  "author": { "@type": "Person", "name": "Michael Rooney", "url": "https://michaelrooney.dev" }
+}
+</script>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header>
+  <nav class="nav" role="navigation" aria-label="Primary">
+    <a href="../../../index.html" class="logo" aria-label="Home">MR</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+      <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+    </button>
+    <ul id="primary-nav">
+      <li><a href="../../../portfolio-showcase.html" data-section="work">Work</a></li>
+      <li><a href="../../../index.html#about">About</a></li>
+      <li><a href="../../../journal.html" class="active">Journal</a></li>
+      <li><a href="../../../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+      <a href="../leftfootlabs-index.html" class="back-link reveal">← Back to leftfootLabs</a>
+  <article>
+    <header class="entry-header reveal">
+      <div class="entry-meta">
+        <time datetime="09-16-2026">September 16, 2026</time>
+        <span class="tag tag-projects">Projects</span>
+      </div>
+      <h1>A Plate With Holes Doesn't Need a CAD Kernel</h1>
+    </header>
+    <div class="prose">
+      <p>
+        With <a href="09-15-2026c.html" class="prose-link">real fit validation</a>
+        in place, the planner could finally answer the question the whole
+        sequence had been building toward: given a layout that actually
+        fits, produce the part. The output is a faceplate &mdash; a flat
+        plate, 44.4mm tall and 2.4mm thick, with a rectangular cutout for
+        each keystone placed on the shelf &mdash; exported as an STL.
+      </p>
+
+      <h2>Matching the tool to the actual geometry</h2>
+      <p>
+        The obvious-sounding choice was a real CAD kernel in the browser.
+        The geometry didn't ask for one: a rectangle with rectangular
+        holes subtracted is about the simplest solid there is.
+        <a href="https://github.com/jscad/OpenJSCAD.org" class="prose-link" target="_blank" rel="noopener noreferrer">JSCAD</a>
+        covers exactly that &mdash; primitives, a boolean subtract, an STL
+        serializer &mdash; at a fraction of the weight of a kernel built
+        for filleted, curved, multi-feature parts. If the faceplate ever
+        needs curves or chamfers, that is a real reason to revisit the
+        choice; it isn't one today.
+      </p>
+
+      <h2>A preview that doesn't tax the page</h2>
+      <p>
+        A <a href="https://threejs.org" class="prose-link" target="_blank" rel="noopener noreferrer">three.js</a>
+        preview plus the geometry library pushed the first production
+        build from a lean app to roughly 823KB. Most people visiting the
+        builder never generate a faceplate, so both libraries moved behind
+        a dynamic import and a lazy-loaded component. The main bundle came
+        back down to about 167KB, and the heavy code only downloads on the
+        first click that needs it.
+      </p>
+
+      <h2>Checking the output instead of trusting it</h2>
+      <p>
+        A mesh that renders is not a mesh that is correct. The exported
+        STL was parsed back independently: overall dimensions against the
+        constants, watertightness, and whether each hole sat where the
+        layout said it should. The same habit from
+        <a href="09-14-2026d.html" class="prose-link">measuring a screenshot</a>
+        applied here &mdash; a number checked against the real thing beats
+        a picture that looks right.
+      </p>
+
+      <h2>Two deliberate limits</h2>
+      <p>
+        Generation is blocked while a layout has validation errors, so a
+        faceplate can never be produced for an arrangement the planner
+        itself says doesn't fit. And the faceplate is cosmetic, not
+        structural: at 2.4mm it was never meant to brace the shelf, which
+        is why the real
+        <a href="09-15-2026b.html" class="prose-link">standardized shelf</a>
+        carries the load and the faceplate only has to match the layout.
+        Devices are left out of the cutouts for now, because no real
+        device widths have been measured yet &mdash; inventing them would
+        have produced a confident-looking but meaningless part.
+      </p>
+
+      <p class="callout">
+        One standardization decision got revisited along the way: the
+        shelf flagged as the Build page standard moved to the universal
+        tray, since it is the only seeded shelf with a real measured usable
+        width to generate from. A matching rack width alone wasn't enough.
+      </p>
+    </div>
+    <nav class="entry-nav" aria-label="Entry navigation">
+      <span></span>
+      <a href="09-15-2026d.html">← Previous: The Bug That Explained Itself</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+
+<footer role="contentinfo">
+  <span>© 2026 Michael Rooney</span>
+  <span>
+    <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+      <img src="../../../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+    </a>
+  </span>
+  <span>Front-End Developer</span>
+</footer>
+
+<script src="../../../js/main.js" defer></script>
+</body>
+</html>
