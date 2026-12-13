@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Close Isn&#x27;t the Same as Agreeing: What an Embedding Model Actually Measures — Michael Rooney</title>
+  <meta name="description" content="An embedding model measures how related two texts are, in whatever sense its training defined related, not whether they agree. That explains why opposite statements score as neighbors, why context and language shift similarity scores, and why judging truth belongs to a different kind of model." />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Michael Rooney" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Close Isn&#x27;t the Same as Agreeing: What an Embedding Model Actually Measures — Michael Rooney" />
+  <meta property="og:description" content="Embeddings measure relatedness, not agreement: opposites score as neighbors, context and language move the arrow, and judging truth needs a different kind of model." />
+  <meta property="og:url" content="https://michaelrooney.dev/journal/12-13-2026.html" />
+  <meta property="og:site_name" content="Michael Rooney" />
+  <meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta property="og:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Close Isn&#x27;t the Same as Agreeing: What an Embedding Model Actually Measures — Michael Rooney" />
+  <meta name="twitter:description" content="Embeddings measure relatedness, not agreement: opposites score as neighbors, context and language move the arrow, and judging truth needs a different kind of model." />
+  <meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta name="twitter:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <link rel="canonical" href="https://michaelrooney.dev/journal/12-13-2026.html" />
+  <link rel="icon" type="image/svg+xml" href="../img/favicon/favicon.svg" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Close Isn't the Same as Agreeing: What an Embedding Model Actually Measures",
+    "description": "An embedding model measures how related two texts are, in whatever sense its training defined related, not whether they agree. That explains why opposite statements score as neighbors, why context and language shift similarity scores, and why judging truth belongs to a different kind of model.",
+    "datePublished": "2026-12-13",
+    "url": "https://michaelrooney.dev/journal/12-13-2026.html",
+    "author": {
+      "@type": "Person",
+      "name": "Michael Rooney",
+      "url": "https://michaelrooney.dev"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <nav class="nav" role="navigation" aria-label="Primary">
+      <a href="../index.html" class="logo" aria-label="Home">MR</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+      </button>
+      <ul id="primary-nav">
+        <li><a href="../portfolio-showcase.html" data-section="work">Work</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../journal.html" class="active">Journal</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <a href="../journal.html" class="back-link reveal">← Back to Journal</a>
+
+    <article>
+      <header class="entry-header reveal">
+        <div class="entry-meta">
+          <time datetime="12-13-2026">December 13, 2026</time>
+          <span class="tag tag-projects">Projects</span>
+          <span class="tag tag-ai">AI</span>
+          <span class="tag tag-learning">Learning</span>
+        </div>
+        <h1>Close Isn&#x27;t the Same as Agreeing: What an Embedding Model Actually Measures</h1>
+      </header>
+
+      <div class="prose">
+
+        <p>
+          Playing with my chatbot's embedding model, I kept running into
+          questions I couldn't quite phrase correctly. Following them led to
+          one idea that explains all of them: an embedding model measures how
+          related two pieces of text are, in whatever sense its training data
+          defined "related." It doesn't measure whether they agree. That's why
+          opposites score as neighbors, why context and language shift the
+          score, and why reading and judging belongs to a different kind of
+          model entirely.
+        </p>
+
+        <h2>Three sets of numbers, and why scores never go negative</h2>
+
+        <p>
+          My first question was badly worded: if the weights can't go
+          negative, why does the scale include negative values? The confusion
+          was in the word "weights." Three different sets of numbers are
+          involved:
+        </p>
+
+        <ul>
+          <li><strong>Weights:</strong> the roughly 110 million numbers inside the embedding model, learned during training. Fixed, invisible to me, and plenty of them negative.</li>
+          <li><strong>Embedding values:</strong> the 768 numbers the model outputs for a piece of text. Many of these are negative too.</li>
+          <li><strong>The score:</strong> the cosine between two sets of 768 numbers, which I covered in <a href="12-09-2026.html" class="prose-link">what my chatbot's scores mean</a>. This is the one that, in practice, never goes negative on my site.</li>
+        </ul>
+
+        <p>
+          Nobody chose to "include" negative scores. Cosine measures the angle
+          between two arrows, two arrows can point opposite ways, so the range
+          runs from −1 to 1 as a matter of geometry. The negative embedding
+          values are what make that possible. If every value were positive,
+          every arrow would point into the same corner of the space, no two
+          could be more than 90 degrees apart, and every score would fall
+          between 0 and 1.
+        </p>
+
+        <figure style="margin: 2rem 0;">
+          <svg viewBox="0 0 640 260" width="100%" role="img" aria-labelledby="cone-title cone-desc" style="font-family: var(--sans); font-size: 14px;">
+            <title id="cone-title">Where text embeddings actually point</title>
+            <desc id="cone-desc">Left: with only positive values, arrows are confined to one quarter of the space, so scores range from 0 to 1. Right: with negative values allowed, arrows can point anywhere, but text embeddings still cluster inside a narrow cone, which is why real scores between texts rarely drop below about 0.4.</desc>
+            <text x="300" y="24" text-anchor="end" style="fill: var(--text);">Only positive values</text>
+            <line x1="40" y1="200" x2="270" y2="200" style="stroke: var(--muted);" stroke-width="1" />
+            <line x1="40" y1="200" x2="40" y2="40" style="stroke: var(--muted);" stroke-width="1" />
+            <path d="M 40 200 L 230 200 A 190 190 0 0 0 40 10 Z" style="fill: var(--subtle);" opacity="0.6" />
+            <line x1="40" y1="200" x2="200" y2="124" style="stroke: var(--text);" stroke-width="2" />
+            <line x1="40" y1="200" x2="100" y2="76" style="stroke: var(--text);" stroke-width="2" />
+            <text x="150" y="236" text-anchor="middle" style="fill: var(--muted);">at most 90° apart: scores 0 to 1</text>
+            <text x="490" y="24" text-anchor="middle" style="fill: var(--text);">Any sign allowed</text>
+            <line x1="380" y1="140" x2="600" y2="140" style="stroke: var(--muted);" stroke-width="1" />
+            <line x1="490" y1="40" x2="490" y2="210" style="stroke: var(--muted);" stroke-width="1" />
+            <path d="M 490 140 L 600 66 A 132 132 0 0 0 560 28 Z" style="fill: var(--accent);" opacity="0.85" />
+            <line x1="490" y1="140" x2="400" y2="190" style="stroke: var(--muted);" stroke-width="1.5" stroke-dasharray="4 3" />
+            <text x="574" y="98" text-anchor="start" style="fill: var(--text);">text</text>
+            <text x="404" y="208" text-anchor="middle" style="fill: var(--muted);">possible</text>
+            <text x="490" y="236" text-anchor="middle" style="fill: var(--muted);">text clusters in a narrow cone</text>
+          </svg>
+          <figcaption class="callout">Negative values give the model room to point anywhere. Real text still ends up in one narrow region.</figcaption>
+        </figure>
+
+        <p>
+          So why are my scores always positive? Not because of a rule. Two
+          pieces of English share grammar, common words and structure, so their
+          arrows point roughly the same general way. Researchers have measured
+          this: a
+          <a href="https://ai.stanford.edu/blog/contextual" target="_blank" rel="noopener noreferrer" class="prose-link">Stanford study of models like BERT</a>
+          found that their representations occupy a narrow cone instead of
+          spreading in every direction. That cone is the floor of about 0.4 I
+          kept seeing. Negative scores are allowed by the math; text just never
+          goes there.
+        </p>
+
+        <h2>Opposites are neighbors</h2>
+
+        <p>
+          The surprising part: "the server is up" and "the server is down"
+          mean opposite things, but they score as close neighbors. Same topic,
+          same kind of sentence, used in the same kinds of places. The model
+          learned what text is about, not whether it's true.
+        </p>
+
+        <p>
+          My first instinct was that this is a flaw. For search, it's the
+          opposite. Embedding models like mine are trained on pairs: a question
+          and a passage that answers it get pulled together, unrelated pairs
+          get pushed apart. So "similar" really means "relevant to each other."
+          If someone asks whether the server is up, a passage saying it's up
+          and a passage saying it's down are both relevant, and a search should
+          find both. Deciding which is true is the answer model's job, which is
+          the split I described in
+          <a href="12-11-2026b.html" class="prose-link">where the thinking happens</a>.
+        </p>
+
+        <p>
+          The clearest example came from thinking about two film critics with
+          opposite taste. Embed their reviews and they land close together:
+          they write about the same films, in the same vocabulary, for the same
+          readers. Build their vectors from their ratings instead, and opposite
+          taste really does point in opposite directions, because now the
+          numbers encode preference, not topic. Same formula, same people.
+          What the data measures decides what "opposite" means.
+        </p>
+
+        <p>
+          Models that do judge agreement exist. They're trained on datasets
+          like the
+          <a href="https://nlp.stanford.edu/projects/snli/" target="_blank" rel="noopener noreferrer" class="prose-link">Stanford Natural Language Inference corpus</a>,
+          where people labeled hundreds of thousands of sentence pairs as
+          entailment, contradiction or neutral. Like the rerankers in
+          <a href="12-11-2026.html" class="prose-link">an earlier entry</a>,
+          they read both texts together instead of measuring each alone.
+        </p>
+
+        <h2>Context moves the arrow</h2>
+
+        <p>
+          Older approaches gave every word one fixed vector, so "bank" was the
+          same arrow whether it meant a river bank or a money bank. Models like
+          mine read the whole passage at once, and every word's meaning is
+          shaped by its neighbors. The score compares two whole contexts, not
+          two words. Everything in the text pulls on the arrow: subject,
+          framing, style, which details are mentioned.
+        </p>
+
+        <p>
+          I'd already measured this without knowing the name for it. Swapping
+          "Mike" for "I" in a question moved the right page to the top in
+          <a href="12-09-2026b.html" class="prose-link">my name-swap experiment</a>,
+          even though the meaning didn't change. And asking the same question
+          twice as a follow-up dropped its score from 0.698 to 0.689, because
+          repeating a sentence is a different context than saying it once.
+        </p>
+
+        <h2>Language is just more context</h2>
+
+        <p>
+          Then: if similarity depends on wording and structure, what happens
+          across languages? It's the critics again. My chatbot's model,
+          bge-base-en-v1.5, was trained on English only. It can still turn a
+          Spanish question into 768 numbers, but that arrow mostly says "this
+          is Spanish-looking text," not what the question means. A Spanish
+          question about my homelab would likely score below my 0.45 floor and
+          get the "the site doesn't cover that" reply, even though the site
+          does.
+        </p>
+
+        <figure style="margin: 2rem 0;">
+          <svg viewBox="0 0 640 230" width="100%" role="img" aria-labelledby="near-title near-desc" style="font-family: var(--sans); font-size: 14px;">
+            <title id="near-title">Related is not the same as agreeing</title>
+            <desc id="near-desc">Three arrows from one point. "The server is up" and "the server is down" point almost the same way, because they share a topic. A Spanish translation of "the server is down," measured by an English-only model, points well away from both, even though it means the same as one of them.</desc>
+            <line x1="60" y1="200" x2="420" y2="70" style="stroke: var(--accent);" stroke-width="2.5" />
+            <line x1="60" y1="200" x2="430" y2="100" style="stroke: var(--accent);" stroke-width="2.5" />
+            <line x1="60" y1="200" x2="300" y2="200" style="stroke: var(--muted);" stroke-width="2" stroke-dasharray="6 4" />
+            <text x="428" y="66" style="fill: var(--text);">"the server is up"</text>
+            <text x="438" y="106" style="fill: var(--text);">"the server is down"</text>
+            <text x="310" y="196" style="fill: var(--muted);">"el servidor está caído"</text>
+            <text x="310" y="216" style="fill: var(--muted);">(English-only model)</text>
+            <text x="100" y="100" style="fill: var(--muted);">small angle: same topic</text>
+          </svg>
+          <figcaption class="callout">Opposite meanings, close arrows. Same meaning in another language, distant arrow. The model measures what its training pulled together.</figcaption>
+        </figure>
+
+        <p>
+          Multilingual models fix this by training on translation pairs: a
+          sentence and its translation get pulled together, across many
+          languages, until language mostly stops steering the arrow. Workers AI
+          hosts one,
+          <a href="https://developers.cloudflare.com/workers-ai/models/bge-m3/" target="_blank" rel="noopener noreferrer" class="prose-link">bge-m3</a>,
+          but switching isn't a swap. It produces 1,024 numbers instead of 768,
+          so it would need a new index, a full re-embed, and new score cutoffs
+          tested from scratch. My site and visitors are English, so that's a
+          cost without a payoff for now. The answer model, Gemma, already reads
+          and writes many languages; only the search step is English-only.
+        </p>
+
+        <h2>How meaning survives imprecise words</h2>
+
+        <p>
+          The last question was about the conversation itself. My questions
+          often used the wrong word, like "weights," yet the AI assistant I was
+          asking kept answering what I meant. How, if meaning comes from the
+          words?
+        </p>
+
+        <p>
+          Because it isn't reading one sentence. An embedding model turns one
+          text into one arrow and sees nothing else. A large language model
+          reads the entire conversation every time it replies. "If the weights
+          can't go negative" is ambiguous alone, but right after a discussion of
+          scores running from −1 to 1, "weights" most plausibly meant the
+          scores. Even a typo of mine that turned "understand" into "ampersand"
+          read correctly, because nothing else fit. Linguists call this
+          <a href="https://plato.stanford.edu/entries/pragmatics/" target="_blank" rel="noopener noreferrer" class="prose-link">pragmatics</a>:
+          what someone means depends on context and intent, not only the
+          words. It's still a best guess, which is why the replies stated
+          their reading ("I think by weights you mean…") and invited a
+          correction. My chatbot does a small version of this too: it searches
+          on the last two questions together, so a follow-up keeps its topic.
+        </p>
+
+        <p>
+          That also changed how I see the explanations I was getting. An
+          analogy and a technical term point at the same meaning with
+          different precision. "Arrows pointing the same way" lands near
+          cosine similarity; the term lands exactly on it. A vague word covers
+          a wide region of meaning, and a precise one marks a point. An analogy
+          is a route to that point that starts from what you already know, and
+          learning the vocabulary means you no longer need the route. It's the
+          same relationship the whole entry is about: closeness measured from
+          wherever you're standing.
+        </p>
+
+        <h2>Further reading</h2>
+
+        <ul>
+          <li><a href="https://ai.stanford.edu/blog/contextual" target="_blank" rel="noopener noreferrer" class="prose-link">How Contextual are Contextualized Word Representations?</a> (Stanford AI Lab): the narrow-cone finding, and how much context changes a word's vector.</li>
+          <li><a href="https://jalammar.github.io/illustrated-word2vec/" target="_blank" rel="noopener noreferrer" class="prose-link">The Illustrated Word2vec</a> (Jay Alammar): the one-vector-per-word approach that came before, with excellent diagrams.</li>
+          <li><a href="https://nlp.stanford.edu/projects/snli/" target="_blank" rel="noopener noreferrer" class="prose-link">The Stanford Natural Language Inference corpus</a>: what training a model to judge agreement looks like.</li>
+          <li><a href="https://developers.cloudflare.com/workers-ai/models/bge-m3/" target="_blank" rel="noopener noreferrer" class="prose-link">bge-m3 on Workers AI</a>: the multilingual option on the platform my chatbot already uses.</li>
+          <li><a href="https://plato.stanford.edu/entries/pragmatics/" target="_blank" rel="noopener noreferrer" class="prose-link">Pragmatics</a> (Stanford Encyclopedia of Philosophy): how meaning goes beyond the literal words.</li>
+        </ul>
+
+      </div>
+
+      <nav class="entry-nav" aria-label="Entry navigation">
+        <span></span>
+        <a href="12-12-2026.html" class="prose-link">← Previous: 12-12-2026 Entry</a>
+        <span></span>
+      </nav>
+    </article>
+  </main>
+
+  <footer role="contentinfo">
+    <span>© 2026 Michael Rooney</span>
+    <span>
+      <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+        <img src="../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+      </a>
+    </span>
+    <span>Front-End Developer</span>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>
