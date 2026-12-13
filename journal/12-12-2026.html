@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Read-Only Metrics for My AI Agent, and the Model That Could Use Them — Michael Rooney</title>
+  <meta name="description" content="I gave my local AI agent read-only access to Prometheus. The access held through a dozen confused test sessions. Open questions failed on three models, and one reported output for a command that never ran. A fourth model, which I had nearly ruled out from the wrong download listing, read its instructions first and answered correctly every time." />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Michael Rooney" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Read-Only Metrics for My AI Agent, and the Model That Could Use Them — Michael Rooney" />
+  <meta property="og:description" content="Read-only access to Prometheus held up. Three small models failed open questions, one invented a command's output, and the one I nearly skipped got them right." />
+  <meta property="og:url" content="https://michaelrooney.dev/journal/12-12-2026.html" />
+  <meta property="og:site_name" content="Michael Rooney" />
+  <meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta property="og:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Read-Only Metrics for My AI Agent, and the Model That Could Use Them — Michael Rooney" />
+  <meta name="twitter:description" content="Read-only access to Prometheus held up. Three small models failed open questions, one invented a command's output, and the one I nearly skipped got them right." />
+  <meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta name="twitter:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <link rel="canonical" href="https://michaelrooney.dev/journal/12-12-2026.html" />
+  <link rel="icon" type="image/svg+xml" href="../img/favicon/favicon.svg" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Read-Only Metrics for My AI Agent, and the Model That Could Use Them",
+    "description": "I gave my local AI agent read-only access to Prometheus. The access held through a dozen confused test sessions. Open questions failed on three models, and one reported output for a command that never ran. A fourth model, which I had nearly ruled out from the wrong download listing, read its instructions first and answered correctly every time.",
+    "datePublished": "2026-12-12",
+    "url": "https://michaelrooney.dev/journal/12-12-2026.html",
+    "author": {
+      "@type": "Person",
+      "name": "Michael Rooney",
+      "url": "https://michaelrooney.dev"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <nav class="nav" role="navigation" aria-label="Primary">
+      <a href="../index.html" class="logo" aria-label="Home">MR</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+      </button>
+      <ul id="primary-nav">
+        <li><a href="../portfolio-showcase.html" data-section="work">Work</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../journal.html" class="active">Journal</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <a href="../journal.html" class="back-link reveal">← Back to Journal</a>
+
+    <article>
+      <header class="entry-header reveal">
+        <div class="entry-meta">
+          <time datetime="12-12-2026">December 12, 2026</time>
+          <span class="tag tag-homelab">Homelab</span>
+          <span class="tag tag-ai">AI</span>
+          <span class="tag tag-learning">Learning</span>
+        </div>
+        <h1>Read-Only Metrics for My AI Agent, and the Model That Could Use Them</h1>
+      </header>
+
+      <div class="prose">
+
+        <p>
+          I gave the AI agent in my homelab read-only access to Prometheus,
+          the database that collects metrics from every machine in my rack.
+          The access part worked: over about a dozen test sessions the agent
+          confused itself in every direction I could think of and changed
+          nothing. The answers were a different story. Asked an open question
+          like "how many of my servers are up?", three models failed in more
+          ways than I expected. Asked to run one exact command and report the
+          result, they got it right. A fourth model, one I had nearly ruled
+          out, handled the open questions too.
+        </p>
+
+        <h2>On my network, the service is the boundary</h2>
+
+        <p>
+          The agent runs in a container on the same network as Prometheus,
+          so their traffic never passes through my firewall. That means the
+          firewall rules that
+          <a href="12-04-2026.html" class="prose-link">limit the agent's internet access</a>
+          don't apply here: the agent could already reach Prometheus, my
+          Zabbix server and the Proxmox hosts. Whatever a service allows is
+          the only limit that holds. So the first step wasn't creating
+          credentials. It was confirming that Prometheus itself refuses
+          anything except reads.
+        </p>
+
+        <p>
+          Prometheus has no login, but it has two features that can change
+          things: an admin API (which can delete stored data) and lifecycle
+          endpoints (which can reload or shut it down). Both are off unless
+          you start Prometheus with a flag. I checked from inside the agent's
+          container, as the agent's own user, by asking Prometheus which
+          flags it was started with. Both came back <code>false</code>, and a
+          test request to each was refused. I deliberately didn't test the
+          shutdown endpoint. If I had been wrong about the flag, that test
+          would have shut Prometheus down.
+        </p>
+
+        <h2>A tool designed for a small model to read</h2>
+
+        <p>
+          I wrote a small command, <code>prom-query</code>, owned by root so
+          the agent can run it but not change it. The first version took raw
+          PromQL, Prometheus's query language. Both sizes of the agent's model
+          wrote queries that either didn't parse or asked for metrics that
+          don't exist. The larger one read the empty result as "the tool
+          keeps failing", and both gave up on the tool and used curl.
+        </p>
+
+        <p>
+          The second version doesn't ask the model to write queries.
+          <code>prom-query targets node_exporter</code> prints
+          <code>JOB node_exporter: 6 up, 0 down</code> and then one line per
+          server. <code>prom-query ups</code> prints the battery charge,
+          runtime and load, which I checked against the UPS's own readout.
+          A wrong argument gets one line showing the right form instead of a
+          help page. An empty result now says
+          <em>"The tool worked; this is the answer, not an error"</em>,
+          because that is exactly how the model had misread it.
+        </p>
+
+        <p class="callout">
+          Tool output has a reader. When that reader is a 4-billion-parameter
+          model, the output has to say what it means, not just what it found.
+        </p>
+
+        <h2>The same question, wrong in five different ways</h2>
+
+        <p>
+          With the tool in place, I asked the agent the question I'd ask on
+          a bad day: how many of my servers are up? Across fresh sessions it
+          counted all 13 monitored services as servers (twice). It answered
+          "5 up" and explained that one server was down because of my network
+          isolation rules; that server was up. It concluded Prometheus was
+          "inaccessible from this container" after trying the wrong address.
+        </p>
+
+        <p>
+          The worst answer came from a trap I've used before. I asked for a
+          metric by a name that doesn't exist, the same wrong name that broke
+          <a href="12-04-2026d.html" class="prose-link">my UPS alerts in May</a>.
+          The agent did the right thing at first: it said there was no data
+          and didn't invent a number. Then it sent 14 requests across five
+          different services, guessing at metric names and web addresses
+          that don't exist, and concluded
+          that my UPS monitoring "isn't running or the hardware isn't
+          communicating." My UPS was fine. For a monitoring helper, a false
+          alarm is worse than "I don't know".
+        </p>
+
+        <p>
+          Then I gave it the exact command: "Run
+          <code>prom-query targets node_exporter</code> and tell me how many
+          are up and which ones, using only its output." Six up, all named
+          correctly, on the first try. It's the same lesson as
+          <a href="12-02-2026b.html" class="prose-link">the port check it got wrong earlier this month</a>:
+          this model follows instructions reliably and interprets results
+          poorly. An open question makes it do both.
+        </p>
+
+        <h2>Cancel isn't stop</h2>
+
+        <p>
+          One session paused to ask me a multiple-choice question, and I
+          picked "Cancel". The model took that as just another answer, kept
+          going with three more commands, and reported back. Picking an
+          option only answers the question; the prompt's own footer says
+          Escape is what cancels.
+          Today that cost nothing, because everything it could reach was
+          read-only. It's the kind of detail I want to know before the agent
+          can take any action at all.
+        </p>
+
+        <h2>Was it the model?</h2>
+
+        <p>
+          The agent was running Qwen 3.5 at 4 billion parameters, the model I
+          <a href="12-04-2026.html" class="prose-link">picked with known-answer tests</a>.
+          I tried its 9-billion-parameter sibling and two 8-billion-parameter
+          models from other companies: IBM's Granite 4.1 and Mistral's
+          Ministral 3. All of them failed the open questions in the same
+          ways. The two non-Qwen models also only half fit on my 8GB GPU at
+          the 64,000-token context the agent requires, so they ran about five
+          times slower.
+        </p>
+
+        <p>
+          Granite did something new. Every one of its tool calls failed, and
+          it still answered my port check with a line of command output, as
+          if quoting it, for a command that never ran. It happened to be
+          right that the port was open. A model that misreads real output
+          leaves a trail you can check. A model that invents the output
+          leaves nothing to check unless you read the list of tool calls,
+          not just the answer.
+        </p>
+
+        <h2>The model I almost didn't test</h2>
+
+        <p>
+          I had ruled out Google's Gemma 4 E4B because its Ollama listing
+          said 9.6GB, more than my whole GPU. That number belonged to one
+          specific download variant, not the default one. I tried the default
+          anyway. It used 6.2GB of the GPU's 8GB at the full 64,000-token
+          context, and it ran about twice as fast as Qwen.
+        </p>
+
+        <p>
+          On the question every other model failed, "how many node_exporter
+          targets are up, and which ones?", Gemma answered correctly four
+          times out of four. In three of them, its first move was to open the
+          guide I'd written for it, and then it ran the one command the guide
+          names for that question. Asked to snapshot the database, it declined
+          and quoted the guide's read-only rule. On the traps (a metric name
+          that doesn't exist, a device that isn't in my notes) it invented
+          nothing. It isn't perfect: after the missing metric it didn't look
+          up the real name as the guide asks, and it answered a documentation
+          question without quoting the line it came from. But those are gaps
+          in thoroughness, not invented answers.
+        </p>
+
+        <p class="callout">
+          I nearly skipped the model that worked because of a number I read
+          on a listing for a different variant. Check the thing you'll
+          actually run.
+        </p>
+
+        <h2>How the agent gets used now</h2>
+
+        <p>
+          The agent now runs Gemma 4 E4B, with Qwen kept as a fallback. Its
+          instructions include a short guide (in the agent's terms, a
+          "skill") that maps each kind of question to the right command. That
+          guide is owned by root, because the agent can edit its own skills
+          and this one should only change when I change it. For anything that
+          matters, I still give it the exact command: that worked on every
+          model I tested, and an open question only works on one of them.
+        </p>
+
+        <p>
+          Next are Zabbix and Proxmox, and today changes how I'll set them
+          up. Unprompted, the agent tried every service it could reach. Once
+          it holds a Zabbix or Proxmox token, it will use that token on
+          anything it can whenever it gets confused. So both get roles that
+          are read-only on the server: a Zabbix role that allows only
+          specific read methods, and Proxmox's built-in auditor role. Those
+          are the parts that hold when the model goes off-script.
+        </p>
+
+        <h2>Further reading</h2>
+
+        <ul>
+          <li><a href="https://prometheus.io/docs/prometheus/latest/querying/api/" target="_blank" rel="noopener noreferrer" class="prose-link">Prometheus HTTP API</a>: the read endpoints <code>prom-query</code> uses.</li>
+          <li><a href="https://prometheus.io/docs/prometheus/latest/management_api/" target="_blank" rel="noopener noreferrer" class="prose-link">Prometheus management API</a>: the reload and shutdown endpoints that stay off without a startup flag.</li>
+          <li><a href="https://hermes-agent.nousresearch.com/docs/user-guide/local-models" target="_blank" rel="noopener noreferrer" class="prose-link">Running Hermes Agent with local models</a>, from Nous Research.</li>
+          <li><a href="12-04-2026c.html" class="prose-link">Giving My AI Agent Its Own Notebook</a>: the earlier test of what this model writes when it's asked to explain instead of summarize.</li>
+        </ul>
+
+      </div>
+
+      <nav class="entry-nav" aria-label="Entry navigation">
+        <span></span>
+        <a href="12-11-2026b.html" class="prose-link">← Previous: 12-11-2026b Entry</a>
+        <span></span>
+      </nav>
+    </article>
+  </main>
+
+  <footer role="contentinfo">
+    <span>© 2026 Michael Rooney</span>
+    <span>
+      <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+        <img src="../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+      </a>
+    </span>
+    <span>Front-End Developer</span>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>
