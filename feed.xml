@@ -5,8 +5,22 @@
     <link>https://michaelrooney.dev/journal.html</link>
     <description>Homelabbing, certifications, front-end development, and the process of transitioning into tech — documented as it happens.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 11 Dec 2026 17:28:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 00:14:26 GMT</lastBuildDate>
     <atom:link href="https://michaelrooney.dev/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>The Mount in My Rack Disagreed With the Planner</title>
+      <link>https://michaelrooney.dev/work/leftfootlabs/journal/12-12-2026b.html</link>
+      <guid isPermaLink="true">https://michaelrooney.dev/work/leftfootlabs/journal/12-12-2026b.html</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[Real hardware against the Rack Planner: a print-once tray, a fit test before printing, and why an 8mm rule was doing two jobs.]]></description>
+    </item>
+    <item>
+      <title>Dragging Can't Be the Only Way In</title>
+      <link>https://michaelrooney.dev/work/leftfootlabs/journal/12-12-2026.html</link>
+      <guid isPermaLink="true">https://michaelrooney.dev/work/leftfootlabs/journal/12-12-2026.html</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[One pick-up and put-down mode that accepts clicks or keys, so the Rack Planner meets WCAG 2.2's Dragging Movements and Keyboard criteria.]]></description>
+    </item>
     <item>
       <title>What My Chatbot and Google Search Have in Common, and Where the Thinking Happens</title>
       <link>https://michaelrooney.dev/journal/12-11-2026b.html</link>

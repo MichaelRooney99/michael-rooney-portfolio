@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dragging Can't Be the Only Way In — Michael Rooney</title>
+<meta name="description" content="Every placement in the Rack Planner now works by click or keyboard as well as drag. One holding mode covers both WCAG 2.2's Dragging Movements and Keyboard criteria, a banner that shifted the page caused misclicks, and the 3D preview camera now frames the plate from any angle." />
+<meta name="robots" content="index, follow" />
+<meta name="author" content="Michael Rooney" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Dragging Can't Be the Only Way In — Michael Rooney" />
+<meta property="og:description" content="One pick-up and put-down mode that accepts clicks or keys, so the Rack Planner meets WCAG 2.2's Dragging Movements and Keyboard criteria." />
+<meta property="og:url" content="https://michaelrooney.dev/work/leftfootlabs/journal/12-12-2026.html" />
+<meta property="og:site_name" content="Michael Rooney" />
+<meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+<meta property="og:image:alt" content="Michael Rooney — IT Systems and Network Infrastructure, dark portfolio card" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Dragging Can't Be the Only Way In — Michael Rooney" />
+<meta name="twitter:description" content="Click and keyboard placement that shares the drop preview's rules, a misclick caused by a banner moving the page, and a camera that frames the plate from any angle." />
+<meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+<meta name="twitter:image:alt" content="Michael Rooney — IT Systems and Network Infrastructure, dark portfolio card" />
+<link rel="canonical" href="https://michaelrooney.dev/work/leftfootlabs/journal/12-12-2026.html" />
+<link rel="icon" type="image/svg+xml" href="../../../img/favicon/favicon.svg" />
+<link rel="stylesheet" href="../../../css/styles.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Dragging Can't Be the Only Way In",
+  "description": "Every placement in the Rack Planner now works by click or keyboard as well as drag. One holding mode covers both WCAG 2.2's Dragging Movements and Keyboard criteria, a banner that shifted the page caused misclicks, and the 3D preview camera now frames the plate from any angle.",
+  "datePublished": "2026-12-12",
+  "url": "https://michaelrooney.dev/work/leftfootlabs/journal/12-12-2026.html",
+  "author": { "@type": "Person", "name": "Michael Rooney", "url": "https://michaelrooney.dev" }
+}
+</script>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header>
+  <nav class="nav" role="navigation" aria-label="Primary">
+    <a href="../../../index.html" class="logo" aria-label="Home">MR</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+      <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+    </button>
+    <ul id="primary-nav">
+      <li><a href="../../../portfolio-showcase.html" data-section="work">Work</a></li>
+      <li><a href="../../../index.html#about">About</a></li>
+      <li><a href="../../../journal.html" class="active">Journal</a></li>
+      <li><a href="../../../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+      <a href="../leftfootlabs-index.html" class="back-link reveal">← Back to leftfootLabs</a>
+  <article>
+    <header class="entry-header reveal">
+      <div class="entry-meta">
+        <time datetime="12-12-2026">December 12, 2026</time>
+        <span class="tag tag-projects">Projects</span>
+        <span class="tag tag-learning">Learning</span>
+      </div>
+      <h1>Dragging Can't Be the Only Way In</h1>
+    </header>
+    <div class="prose">
+      <p>
+        Every placement in the Rack Planner can now be done without
+        dragging. Click a part, or focus it and press Enter, to pick it
+        up; click a spot on a shelf, or aim with the arrow keys and press
+        Enter, to put it down. That closes the gap the
+        <a href="12-10-2026.html" class="prose-link">last entry</a> ended
+        on: a builder that only worked by dragging wasn't finished, however
+        well the dragging worked.
+      </p>
+
+      <h2>Two accessibility rules, one piece of state</h2>
+      <p>
+        WCAG 2.2 asks for two separate things here, and neither one covers
+        the other.
+        <a href="https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html" class="prose-link" target="_blank" rel="noopener noreferrer">Dragging Movements (2.5.7)</a>
+        wants a single-pointer alternative to every drag &mdash; someone
+        with a tremor or a head pointer can click but can't hold a button
+        down while moving.
+        <a href="https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html" class="prose-link" target="_blank" rel="noopener noreferrer">Keyboard (2.1.1)</a>
+        wants everything operable without a pointer at all. Keyboard support
+        alone fails the first rule; click-to-place alone fails the second.
+      </p>
+      <p>
+        The answer was one "holding" mode that accepts either input. While
+        an item is held, the mouse moves an outline along the shelves and a
+        click puts it down; the arrow keys move the same outline &mdash;
+        2mm a press, 10mm with Shift, up and down to change shelf &mdash;
+        and Enter puts it down. Escape or a Cancel button puts it back.
+        Placed items are picked up and moved the same way. It also turned
+        out to be how placement works on a phone, where the browser's
+        drag-and-drop never fires for a finger.
+      </p>
+
+      <h2>The outline still can't lie</h2>
+      <p>
+        The movement rules &mdash; how far a key moves the cursor, where it
+        stops, which shelf is next &mdash; live in a small pure module with
+        their own tests. Whether a spot is allowed is still decided by the
+        same function that powers the
+        <a href="12-10-2026.html" class="prose-link">drop preview</a>, so a
+        keyboard placement, a click and a drag all get exactly the same
+        answer and the same slate, amber or red outline.
+      </p>
+      <p>
+        Someone who can't see the outline gets the same information in
+        words. Each pick-up, move and placement is announced through an
+        <a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-live" class="prose-link" target="_blank" rel="noopener noreferrer"><code>aria-live</code></a>
+        region &mdash; "Lenovo ThinkCentre M920q, U5 shelf, 26.5mm, fits."
+        &mdash; and focus goes back to where the item came from when it's
+        put down or cancelled.
+      </p>
+      <p>
+        A picked-up item also starts somewhere useful: the first free spot
+        on the shelf, not the far-left edge. Picking up a mini PC beside a
+        pair of keystones puts it right after them, so the common case is
+        one key press.
+      </p>
+
+      <h2>A banner that moved the target</h2>
+      <p>
+        The first version showed a "Placing&hellip;" banner above the rack
+        while an item was held. Using it by hand, clicks kept landing in the
+        wrong place. The banner was pushing the whole page down about 50px
+        the moment it appeared, so the spot under the pointer when the
+        click started was no longer the spot under it when the click
+        landed. The banner is now fixed to the viewport and doesn't take up
+        space in the layout. No automated test had caught this, because a
+        script clicks at coordinates it measures after the page settles.
+      </p>
+
+      <h2>Framing a plate that's five times wider than it is tall</h2>
+      <p>
+        The 3D faceplate preview used a camera position tuned once by eye.
+        The plate is over 200mm wide and under 42mm tall, and the preview box
+        changes shape with its column, so that one position was wrong at
+        most sizes. The obvious formula &mdash; back the camera off until
+        the width fits the field of view &mdash; assumes you're looking
+        straight at the face. The preview looks from slightly above and to
+        one side so the plate reads as 3D, and from there the near end is
+        closer to the camera and looks bigger, so the formula let it run off
+        the frame.
+      </p>
+      <p>
+        The fix checks all eight corners of the plate's bounding box against
+        both the horizontal and vertical field of view and backs off until
+        every corner is inside. That's exact from any angle, and like the
+        placement rules it's plain math in its own tested module rather
+        than buried in the
+        <a href="https://threejs.org/" class="prose-link" target="_blank" rel="noopener noreferrer">three.js</a>
+        component.
+      </p>
+
+      <h2>How it was checked</h2>
+      <p>
+        Unit tests cover the cursor's rules: both ends of the face, no
+        shelf to aim at, the top and bottom shelf, and a jump onto a
+        narrower shelf. The camera has its own tests, including the exact
+        angled view that clipped the plate and a phone-width preview.
+        Automated browser runs placed and moved items by keyboard alone and
+        by click alone, and checked what was announced. The
+        misclick problem was found by actually clicking, which is still the
+        check a user's experience depends on.
+      </p>
+    </div>
+    <nav class="entry-nav" aria-label="Entry navigation">
+      <span></span>
+      <a href="12-10-2026.html">← Previous: Correct Isn't the Same as Usable</a>
+      <a href="12-12-2026b.html">Next: The Mount in My Rack Disagreed With the Planner →</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+
+<footer role="contentinfo">
+  <span>© 2026 Michael Rooney</span>
+  <span>
+    <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+      <img src="../../../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+    </a>
+  </span>
+  <span>Front-End Developer</span>
+</footer>
+
+<script src="../../../js/main.js" defer></script>
+</body>
+</html>

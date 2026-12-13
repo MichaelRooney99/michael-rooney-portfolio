@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Mount in My Rack Disagreed With the Planner — Michael Rooney</title>
+<meta name="description" content="The mini-PC mount in my rack needed 208mm and the Rack Planner allowed 184mm. Fixing it meant real devices from spec sheets, a print-once tray with a faceplate groove, a fit test that runs before the printer does, a split clearance rule, device cutouts and choosing your own gear in the catalog." />
+<meta name="robots" content="index, follow" />
+<meta name="author" content="Michael Rooney" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="The Mount in My Rack Disagreed With the Planner — Michael Rooney" />
+<meta property="og:description" content="Real hardware against the Rack Planner: a print-once tray, a fit test before printing, and why an 8mm rule was doing two jobs." />
+<meta property="og:url" content="https://michaelrooney.dev/work/leftfootlabs/journal/12-12-2026b.html" />
+<meta property="og:site_name" content="Michael Rooney" />
+<meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+<meta property="og:image:alt" content="Michael Rooney — IT Systems and Network Infrastructure, dark portfolio card" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="The Mount in My Rack Disagreed With the Planner — Michael Rooney" />
+<meta name="twitter:description" content="A print-once tray generated with Manifold, an assembly test that found a collision before printing, device cutouts, and picking your own gear from the catalog." />
+<meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+<meta name="twitter:image:alt" content="Michael Rooney — IT Systems and Network Infrastructure, dark portfolio card" />
+<link rel="canonical" href="https://michaelrooney.dev/work/leftfootlabs/journal/12-12-2026b.html" />
+<link rel="icon" type="image/svg+xml" href="../../../img/favicon/favicon.svg" />
+<link rel="stylesheet" href="../../../css/styles.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "The Mount in My Rack Disagreed With the Planner",
+  "description": "The mini-PC mount in my rack needed 208mm and the Rack Planner allowed 184mm. Fixing it meant real devices from spec sheets, a print-once tray with a faceplate groove, a fit test that runs before the printer does, a split clearance rule, device cutouts and choosing your own gear in the catalog.",
+  "datePublished": "2026-12-12",
+  "url": "https://michaelrooney.dev/work/leftfootlabs/journal/12-12-2026b.html",
+  "author": { "@type": "Person", "name": "Michael Rooney", "url": "https://michaelrooney.dev" }
+}
+</script>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header>
+  <nav class="nav" role="navigation" aria-label="Primary">
+    <a href="../../../index.html" class="logo" aria-label="Home">MR</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+      <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+    </button>
+    <ul id="primary-nav">
+      <li><a href="../../../portfolio-showcase.html" data-section="work">Work</a></li>
+      <li><a href="../../../index.html#about">About</a></li>
+      <li><a href="../../../journal.html" class="active">Journal</a></li>
+      <li><a href="../../../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+      <a href="../leftfootlabs-index.html" class="back-link reveal">← Back to leftfootLabs</a>
+  <article>
+    <header class="entry-header reveal">
+      <div class="entry-meta">
+        <time datetime="12-12-2026">December 12, 2026</time>
+        <span class="tag tag-projects">Projects</span>
+        <span class="tag tag-homelab">Homelab</span>
+      </div>
+      <h1>The Mount in My Rack Disagreed With the Planner</h1>
+    </header>
+    <div class="prose">
+      <p>
+        The mini-PC mount already in my rack couldn't be laid out in the
+        Rack Planner. It holds a Lenovo M920q and two keystone jacks across
+        about 208mm, and the planner allowed 184mm. Finding out why changed
+        the planner's clearances, its keystones, its faceplate and its
+        catalog. It started with a simpler goal: put real hardware into a
+        tool that so far had only been tested against itself.
+      </p>
+
+      <h2>Real devices, from spec sheets and meshes</h2>
+      <p>
+        The device list had been empty, so faceplates could only ever hold
+        keystones. It now has the gear in my rack &mdash; a Lenovo
+        ThinkCentre M920q, a NETGEAR GS308E, a GS308T and a TP-Link
+        TL-SG1005P &mdash; with width, depth, height, weight and power taken
+        from each manufacturer's published specs. The one gap is the
+        TL-SG1005P's weight: TP-Link doesn't publish it, and the switch
+        stays in the rack rather than coming down to be weighed, so it holds
+        a zero placeholder for now instead of an estimate.
+      </p>
+      <p>
+        Shelves came from the 3D files of the mounts I actually use: an SSD
+        holder, an HDD holder and a reference tray. As with
+        <a href="09-14-2026d.html" class="prose-link">earlier measurements</a>,
+        the numbers come from the mesh's own vertices, not from a slicer
+        readout or a screenshot.
+      </p>
+
+      <h2>A tray you print once</h2>
+      <p>
+        The planner's faceplates were designed as standalone plates, with
+        how they attach left out of scope. That changed. The faceplate is
+        the part that changes with every layout and the tray never does, so
+        the planner now offers one downloadable leftfootLabs tray with a
+        groove at the front that any generated faceplate slides into. Print
+        the tray once and swap faceplates as the rack changes.
+      </p>
+      <p>
+        The tray is 254 &times; 200 &times; 44.2mm &mdash; deep enough for
+        the M920q &mdash; with a honeycomb floor in the same cell style as
+        the rack's foot panels and the leftfootLabs footprint traced through
+        it. The side walls slope down from full height at the front to 15mm
+        at the back, which saves filament without losing the stiffness
+        where the faceplate sits. The groove has 0.3mm of clearance on
+        purpose: a print with a slightly fat layer should still slide
+        together.
+      </p>
+
+      <h2>When the geometry library leaves holes</h2>
+      <p>
+        Back in September a faceplate turned out to be
+        <a href="09-16-2026.html" class="prose-link">simple enough not to need a CAD kernel</a>,
+        and <a href="https://openjscad.xyz/" class="prose-link" target="_blank" rel="noopener noreferrer">JSCAD</a>
+        still generates it. The tray was different. Its honeycomb floor is
+        thousands of small cuts, and JSCAD's output had about 4,800 edges
+        that didn't close &mdash; places where one surface's corner lands
+        almost, but not exactly, on another's edge. A slicer may repair a
+        mesh like that, or may print it with gaps.
+      </p>
+      <p>
+        The tray is generated with
+        <a href="https://github.com/elalish/manifold" class="prose-link" target="_blank" rel="noopener noreferrer">Manifold</a>
+        instead, a geometry library whose output is closed by construction.
+        It runs only in a build script, never in the app. The STL is
+        generated once, committed and served as a plain file, so nobody
+        downloads the library to use the planner.
+      </p>
+
+      <h2>Testing the fit before printing it</h2>
+      <p>
+        A tray and a faceplate that are each correct can still collide. One
+        test now does what a test print would: it takes a generated
+        faceplate, stands it in the tray's mesh, and measures the volume
+        where the two overlap. On its first run that volume wasn't zero
+        &mdash; it was 796 cubic millimetres. Set flush with the tray's top
+        edge, the 42.5mm plate copied from the reference design reached
+        0.8mm down into the 2.5mm floor. The plate now stands on the floor
+        at 41.7mm tall, and the overlap is exactly zero.
+      </p>
+      <p>
+        The same test shifts the plate 0.6mm and expects a collision. A fit
+        test that can never fail proves nothing; this one is shown to fail
+        when the fit is wrong.
+      </p>
+
+      <h2>The real mount needed 208mm; the planner offered 184</h2>
+      <p>
+        Measured from its file, my M920q mount has two keystone jacks
+        stacked one above the other and turned sideways, 8mm of gap, then
+        the PC &mdash; about 207.7mm from the first opening to the last.
+        The planner's face was 200mm, and it required 8mm at each end, which
+        left 184mm.
+      </p>
+      <p>
+        That 8mm rule was doing two jobs. Between two items it's real
+        spacing. At the ends it had been standing in for clearance from the
+        rack's mounting ears &mdash; but on this tray the side walls already
+        keep the face clear of the ears. Splitting it into two numbers, 8mm
+        between items and 2.5mm from each edge, and widening the tray face
+        to 208mm, made the real layout fit: 2.5 + 16 + 8 + 179 + 2.5 = 208,
+        with nothing to spare.
+      </p>
+      <p>
+        "Nothing to spare" mattered too. A drop used to snap to a 2mm grid,
+        and on that grid the exact positions this layout needs don't exist.
+        Drops now snap to 0.5mm. The stacked, sideways keystone pair is a
+        catalog item of its own, measured from the mount.
+      </p>
+
+      <h2>Placed devices now cut the plate</h2>
+      <p>
+        Before this, a device could be placed on a shelf and the faceplate
+        STL ignored it &mdash; a plate that would block the PC's front
+        ports. Each placed device now cuts an opening 1mm wider than its
+        front face on each side and 1mm taller, keeping a 2mm strip along
+        the bottom. A device without a measured height gets no opening
+        instead of a guessed one, the same rule the
+        <a href="09-15-2026c.html" class="prose-link">fit validation</a>
+        follows for unknown widths.
+      </p>
+      <p>
+        The volume tests caught one more problem. A keystone's thinned
+        pocket extends 3mm past its opening, so a jack 2.5mm from the edge
+        &mdash; exactly where my mount puts one &mdash; had its pocket cut
+        into the tab that slides into the groove. The removed volume came
+        out 25 cubic millimetres off from the calculation, and that gap was
+        the tab. The pocket now stops at the plate's edge.
+      </p>
+
+      <h2>Choose your gear first</h2>
+      <p>
+        With real devices in the catalog, the Build page's parts list was
+        going to keep growing. The plan is a catalog organised by
+        manufacturer and product line, and a parts list showing all of it
+        wouldn't be usable. So placing parts and browsing the catalog are
+        now separate: you tick the devices you own in the Catalog, and only
+        those appear on the Build page. The picks are saved in the browser's
+        <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage" class="prose-link" target="_blank" rel="noopener noreferrer"><code>localStorage</code></a>
+        &mdash; no account, nothing sent anywhere &mdash; and an empty list
+        links straight to the Catalog.
+      </p>
+      <p>
+        Building this also fixed a bug: opening the Catalog to look
+        something up threw away the rack being built, because the Build
+        page was removed from the page entirely. It now stays loaded and is
+        only hidden, and anything held is put down so the arrow keys stop
+        steering an item nobody can see.
+      </p>
+
+      <p class="callout">
+        What hasn't been checked yet is the one that matters most: a real
+        print. The clearances are measured and tested in software, but
+        whether 0.3mm is right in PETG, and whether a 2mm panel holds a
+        keystone firmly, only the printer can answer.
+      </p>
+
+      <h2>How it was checked</h2>
+      <p>
+        Across today's work, backend tests went from 66 to 71 and frontend
+        from 58 to 97. The new ones include the tray's watertightness, slot positions and floor
+        pattern, the assembly test, volume checks for every kind of cutout,
+        and the saved selection surviving storage that's corrupt or blocked.
+        The database upgrade was run against a copy of an existing one. An
+        automated browser then built my real layout &mdash; keystone pair
+        at 2.5mm, M920q at 26.5mm &mdash; with no issues flagged, switched
+        to the Catalog and back with the rack intact, and downloaded a
+        faceplate with no open edges.
+      </p>
+    </div>
+    <nav class="entry-nav" aria-label="Entry navigation">
+      <span></span>
+      <a href="12-12-2026.html">← Previous: Dragging Can't Be the Only Way In</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+
+<footer role="contentinfo">
+  <span>© 2026 Michael Rooney</span>
+  <span>
+    <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+      <img src="../../../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+    </a>
+  </span>
+  <span>Front-End Developer</span>
+</footer>
+
+<script src="../../../js/main.js" defer></script>
+</body>
+</html>
