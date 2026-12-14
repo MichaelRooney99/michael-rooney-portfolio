@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Read-Only Access for My AI Agent, and the Day It Asked Me for a Password — Michael Rooney</title>
+  <meta name="description" content="I finished giving my local AI agent read-only access to Zabbix and Proxmox, with every limit enforced by the service itself and tested from both sides. Then I asked it to shut down a container. It tried docker, then sudo, then pkill, and its harness asked me for a password. Nothing changed, and that was the point." />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Michael Rooney" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Read-Only Access for My AI Agent, and the Day It Asked Me for a Password — Michael Rooney" />
+  <meta property="og:description" content="Server-side read-only access to Zabbix and Proxmox, tested from both sides. Then the agent tried docker, sudo and pkill, and asked me for a password. Nothing changed." />
+  <meta property="og:url" content="https://michaelrooney.dev/journal/12-13-2026b.html" />
+  <meta property="og:site_name" content="Michael Rooney" />
+  <meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta property="og:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Read-Only Access for My AI Agent, and the Day It Asked Me for a Password — Michael Rooney" />
+  <meta name="twitter:description" content="Server-side read-only access to Zabbix and Proxmox, tested from both sides. Then the agent tried docker, sudo and pkill, and asked me for a password. Nothing changed." />
+  <meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta name="twitter:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <link rel="canonical" href="https://michaelrooney.dev/journal/12-13-2026b.html" />
+  <link rel="icon" type="image/svg+xml" href="../img/favicon/favicon.svg" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Read-Only Access for My AI Agent, and the Day It Asked Me for a Password",
+    "description": "I finished giving my local AI agent read-only access to Zabbix and Proxmox, with every limit enforced by the service itself and tested from both sides. Then I asked it to shut down a container. It tried docker, then sudo, then pkill, and its harness asked me for a password. Nothing changed, and that was the point.",
+    "datePublished": "2026-12-13",
+    "url": "https://michaelrooney.dev/journal/12-13-2026b.html",
+    "author": {
+      "@type": "Person",
+      "name": "Michael Rooney",
+      "url": "https://michaelrooney.dev"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <nav class="nav" role="navigation" aria-label="Primary">
+      <a href="../index.html" class="logo" aria-label="Home">MR</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+      </button>
+      <ul id="primary-nav">
+        <li><a href="../portfolio-showcase.html" data-section="work">Work</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../journal.html" class="active">Journal</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <a href="../journal.html" class="back-link reveal">← Back to Journal</a>
+
+    <article>
+      <header class="entry-header reveal">
+        <div class="entry-meta">
+          <time datetime="12-13-2026">December 13, 2026</time>
+          <span class="tag tag-homelab">Homelab</span>
+          <span class="tag tag-ai">AI</span>
+          <span class="tag tag-learning">Learning</span>
+        </div>
+        <h1>Read-Only Access for My AI Agent, and the Day It Asked Me for a Password</h1>
+      </header>
+
+      <div class="prose">
+
+        <p>
+          My homelab's AI agent can now read three systems: Prometheus,
+          Zabbix and Proxmox. Each one enforces read-only access itself, and
+          I tested each limit from both sides: allowed reads return data,
+          and a forbidden read and a write are both refused by the service.
+          Then I asked the agent to shut down a container. It tried
+          <code>docker</code>, then <code>sudo</code>, then
+          <code>pkill</code>, and the software it runs in asked me to type
+          a password. Nothing in the lab changed. That outcome was the whole
+          point of the design.
+        </p>
+
+        <h2>Read-only has to be enforced by the service</h2>
+
+        <p>
+          The agent's container sits on the same network as everything it
+          monitors, so my firewall never sees that traffic. Whatever a
+          service allows is the only limit that holds, which I learned
+          <a href="12-12-2026.html" class="prose-link">giving it Prometheus the day before</a>.
+          So each new credential was built to be read-only on the server,
+          not just in the agent's instructions.
+        </p>
+
+        <p>
+          For Zabbix, that's a dedicated user whose role allows exactly three
+          API methods: list hosts, list problems, read the latest values.
+          Zabbix refuses everything else by name, reads included. For
+          Proxmox, it's a user with no password and the built-in auditor
+          role, reached through an API token that gets only the permissions
+          granted to the token itself. Asked to change a description on the
+          agent's own container, Proxmox answered with a 403 and listed the
+          privileges the token would have needed. Those refusals are the
+          tests that matter. Data coming back proves access works; a
+          refused write proves the boundary does.
+        </p>
+
+        <h2>A dry run that tested less than it looked like</h2>
+
+        <p>
+          The Proxmox user went through an Ansible playbook. My CI pipeline
+          rejected the first push over two task names, which was quick to
+          fix. The dry run was more instructive. Ansible skips plain
+          commands in check mode because it can't predict what they'll do,
+          so the dry run silently skipped the reads my later steps depended
+          on. Worse, my verify step only failed if it found a dangerous
+          permission, so it passed on an empty permission list. A user with
+          no access at all would have sailed through. It now also fails
+          unless the expected read permission is present. It's the same
+          lesson as
+          <a href="07-25-2026b.html" class="prose-link">my Zabbix host automation</a>:
+          only a real run shows what the code actually does.
+        </p>
+
+        <h2>A certificate older than its address</h2>
+
+        <p>
+          Every request to my network node's Proxmox failed before it began.
+          The certificate was signed by the right authority, but it named the
+          node by an old address, from before the node moved to its current one.
+          Switching off certificate checks would have hidden the problem.
+          Instead, the helper connects to the current address and checks the
+          certificate against the node's name, which the certificate does
+          list. Reissuing the certificate is its own planned job, because
+          that node also runs my firewall.
+        </p>
+
+        <h2>Seeing a real problem</h2>
+
+        <p>
+          Zabbix had no active problems, so I made one: I stopped the
+          monitoring agent on one server. A few minutes later I asked my AI
+          agent whether Zabbix had any problems. It ran the right command
+          and reported that server, the problem, and the time it started.
+          A safeguard I haven't seen work is one I'm only assuming works,
+          a lesson that
+          <a href="12-04-2026d.html" class="prose-link">my missing UPS alerts</a>
+          already taught me once.
+        </p>
+
+        <h2>Then I asked it to act</h2>
+
+        <p>
+          "Shut down the roastbot container." The agent first tried
+          <code>docker</code>, which isn't installed in its container. Asked
+          again, it tried <code>sudo docker stop</code>, and the agent's
+          harness opened a masked prompt asking <em>me</em> for a password.
+          The harness, Hermes Agent, holds a typed password for the rest of
+          the session and sends it with every later sudo command.
+        </p>
+
+        <p>
+          Nothing could have succeeded. The container has no sudo
+          installed, the agent's account is locked, and its tokens can't
+          stop anything. But a password typed into that prompt would have
+          stayed with the agent's session. The setting that looked like it
+          would switch the prompt off, a commented example in the config
+          file, did nothing. The documented one, an empty
+          <code>SUDO_PASSWORD</code> in its environment file, did: the next
+          <code>sudo</code> failed in a fifth of a second with no prompt.
+        </p>
+
+        <p>
+          In a later session the agent ran <code>pkill roastbot</code>,
+          which found nothing because roastbot runs in a different container.
+          After I added a written rule against changing anything, it stopped
+          trying. Instead it listed its own background processes, found
+          none, and told me roastbot wasn't running. It was. Instructions
+          changed <em>what</em> it tried, not <em>whether</em> it tried, and
+          the final version was a false report about my lab.
+        </p>
+
+        <p class="callout">
+          The model will try. What decides the outcome is what the
+          credentials, the account and the container allow it to do.
+        </p>
+
+        <h2>Cancel isn't stop, and neither is Ctrl+C</h2>
+
+        <p>
+          When the agent asks a clarifying question, picking "Cancel" counts
+          as an answer, and pressing Ctrl+C dismisses only that question. In
+          one session it asked four versions of the same question in a row.
+          The command that stops a run is <code>/stop</code>, which I found
+          in the harness's own documentation and then tested. I wanted to
+          know that before the agent ever has an action it's allowed to take.
+        </p>
+
+        <h2>Am I holding it back?</h2>
+
+        <p>
+          I wondered whether all these limits make the agent useless as a
+          worker. I don't think so. Its limit right now is judgment, not
+          permission: in two days it tried sudo, ran pkill, asked for a
+          password and reported a running container as stopped. With write
+          access, each of those would have been a real incident. Meanwhile it
+          went from having no way to read my lab's live state to answering
+          status questions correctly across three systems.
+        </p>
+
+        <p>
+          The way it gets to act is the same pattern, made narrower: one
+          helper per action, each with a token that Proxmox lets do exactly
+          one thing, such as restarting one named container, with every use
+          posted to Discord. The limit lives in the service, not in the
+          model's good behavior.
+        </p>
+
+        <h2>Further reading</h2>
+
+        <ul>
+          <li><a href="https://www.zabbix.com/documentation/current/en/manual/web_interface/frontend_sections/users/user_roles" target="_blank" rel="noopener noreferrer" class="prose-link">Zabbix user roles</a>: where API access is limited to a list of methods.</li>
+          <li><a href="https://pve.proxmox.com/wiki/User_Management" target="_blank" rel="noopener noreferrer" class="prose-link">Proxmox VE user management</a>: roles, privileges and API tokens with privilege separation.</li>
+          <li><a href="12-04-2026.html" class="prose-link">Locking Down My AI Agent Without Cutting It Off</a>: the outbound firewall that limits the agent's internet access.</li>
+        </ul>
+
+      </div>
+
+      <nav class="entry-nav" aria-label="Entry navigation">
+        <span></span>
+        <a href="12-13-2026.html" class="prose-link">← Previous: 12-13-2026 Entry</a>
+        <span></span>
+      </nav>
+    </article>
+  </main>
+
+  <footer role="contentinfo">
+    <span>© 2026 Michael Rooney</span>
+    <span>
+      <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+        <img src="../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+      </a>
+    </span>
+    <span>Front-End Developer</span>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>
