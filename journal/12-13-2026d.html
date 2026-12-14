@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Letting My AI Agent Write Its Own Skills, With Git Watching — Michael Rooney</title>
+  <meta name="description" content="I wanted my local AI agent to write its own skills as it learns, without me approving every one in advance. Turning on staged approval, putting the skills folder under git with automatic commits, and a review script on my laptop gives me a record of every change and a say over each one." />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Michael Rooney" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Letting My AI Agent Write Its Own Skills, With Git Watching — Michael Rooney" />
+  <meta property="og:description" content="My AI agent can now write its own skills. Staged approval, automatic git commits and a review script give me a record of every change and a say over each one." />
+  <meta property="og:url" content="https://michaelrooney.dev/journal/12-13-2026d.html" />
+  <meta property="og:site_name" content="Michael Rooney" />
+  <meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta property="og:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Letting My AI Agent Write Its Own Skills, With Git Watching — Michael Rooney" />
+  <meta name="twitter:description" content="My AI agent can now write its own skills. Staged approval, automatic git commits and a review script give me a record of every change and a say over each one." />
+  <meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta name="twitter:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <link rel="canonical" href="https://michaelrooney.dev/journal/12-13-2026d.html" />
+  <link rel="icon" type="image/svg+xml" href="../img/favicon/favicon.svg" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Letting My AI Agent Write Its Own Skills, With Git Watching",
+    "description": "I wanted my local AI agent to write its own skills as it learns, without me approving every one in advance. Turning on staged approval, putting the skills folder under git with automatic commits, and a review script on my laptop gives me a record of every change and a say over each one.",
+    "datePublished": "2026-12-13",
+    "url": "https://michaelrooney.dev/journal/12-13-2026d.html",
+    "author": {
+      "@type": "Person",
+      "name": "Michael Rooney",
+      "url": "https://michaelrooney.dev"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <nav class="nav" role="navigation" aria-label="Primary">
+      <a href="../index.html" class="logo" aria-label="Home">MR</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+      </button>
+      <ul id="primary-nav">
+        <li><a href="../portfolio-showcase.html" data-section="work">Work</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../journal.html" class="active">Journal</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <a href="../journal.html" class="back-link reveal">← Back to Journal</a>
+
+    <article>
+      <header class="entry-header reveal">
+        <div class="entry-meta">
+          <time datetime="12-13-2026">December 13, 2026</time>
+          <span class="tag tag-homelab">Homelab</span>
+          <span class="tag tag-ai">AI</span>
+          <span class="tag tag-learning">Learning</span>
+        </div>
+        <h1>Letting My AI Agent Write Its Own Skills, With Git Watching</h1>
+      </header>
+
+      <div class="prose">
+
+        <p>
+          I want my homelab's AI agent to write its own skills, the short
+          instruction files it reads before doing a kind of task, as it
+          learns how I work. I don't want to approve every idea in advance.
+          But earlier that evening I'd seen that one badly worded
+          sentence in a skill can change how it behaves. So the agent now
+          writes skills freely, each new one waits for my review before it
+          takes effect, and every change lands in git where I can read it.
+        </p>
+
+        <h2>Why the agent can't edit the skill I wrote</h2>
+
+        <p>
+          The web dashboard of Hermes Agent, the software the agent runs in,
+          wouldn't let me edit my monitoring skill. That's because I made the
+          file owned by root. The agent's own account can read it but not
+          rewrite it, so the skill that tells it how to query my lab can't be
+          changed by the thing it's instructing. Skills the agent creates are
+          its own files, and that's where the next two safeguards come in.
+        </p>
+
+        <h2>Staged, not blocked</h2>
+
+        <p>
+          Hermes has a setting that holds new skills for approval. My first
+          instinct was to turn it off so the agent could learn without
+          waiting on me. I left it on, because review matters most for
+          instructions the agent will follow later without me watching. I
+          also turned on a periodic reminder for the agent to consider
+          writing a skill, so it actually uses the ability. A test skill went into the
+          staging area as expected, but it wasn't shown where I first looked.
+          The harness's documentation showed the commands that list, accept
+          and reject staged skills.
+        </p>
+
+        <h2>Git as the record</h2>
+
+        <p>
+          The skills folder in the agent's container is now a git repository.
+          A cron job commits any change every thirty minutes, with a
+          timestamp as the message. Usage counters the harness updates on its
+          own are ignored, so commits only show real changes. On my laptop,
+          the folder is cloned alongside the agent's notes.
+        </p>
+
+        <p>
+          I wrote a short PowerShell script that reviews both repositories
+          at once. For each one it fetches, shows the incoming commits and
+          the full diff, and asks before merging. It only fast-forwards, and
+          it skips any repository with uncommitted local changes. Then it
+          pushes a backup copy to GitHub. The first version had a bug that
+          came from PowerShell itself: a question mark right after a variable
+          name made it read the mark as part of the name. Writing the name in
+          braces fixed it.
+        </p>
+
+        <h2>Changes that were only line endings</h2>
+
+        <p>
+          The first run showed two files as modified that nobody had touched.
+          The only difference was line endings: Linux writes one character at
+          the end of each line, Windows writes two, and Git for Windows was
+          converting them. Turning off that conversion for these two
+          repositories, then checking the files out again, cleared it. The
+          files are written on Linux and only read on my laptop, so there's
+          nothing to convert.
+        </p>
+
+        <h2>Cleaning out the test sessions</h2>
+
+        <p>
+          Two days of testing had left dozens of sessions behind, nearly all
+          of them me asking the same question to see if the answer changed.
+          The dashboard deleted them only one at a time, so I used the
+          command-line prune and delete commands. I pinned the few sessions
+          worth keeping, such as the one where the agent first built its
+          notes, so cleanup never removes them.
+        </p>
+
+        <p class="callout">
+          Letting the agent change its own instructions is fine as long as
+          every change is reviewed, recorded and reversible.
+        </p>
+
+        <h2>Further reading</h2>
+
+        <ul>
+          <li><a href="https://hermes-agent.nousresearch.com/docs" target="_blank" rel="noopener noreferrer" class="prose-link">Hermes Agent documentation</a>: skills, write approval and session management.</li>
+          <li><a href="https://git-scm.com/docs/git-config" target="_blank" rel="noopener noreferrer" class="prose-link">git-config documentation</a>: <code>core.autocrlf</code> and line-ending conversion.</li>
+          <li><a href="12-04-2026c.html" class="prose-link">Giving My AI Agent Its Own Notebook</a>: where the agent's notes repository started.</li>
+        </ul>
+
+      </div>
+
+      <nav class="entry-nav" aria-label="Entry navigation">
+        <span></span>
+        <a href="12-13-2026c.html" class="prose-link">← Previous: 12-13-2026c Entry</a>
+        <a href="12-13-2026e.html" class="prose-link">Next: 12-13-2026e Entry →</a>
+        <span></span>
+      </nav>
+    </article>
+  </main>
+
+  <footer role="contentinfo">
+    <span>© 2026 Michael Rooney</span>
+    <span>
+      <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+        <img src="../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+      </a>
+    </span>
+    <span>Front-End Developer</span>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

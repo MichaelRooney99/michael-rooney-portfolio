@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Borrowing a Bigger Model to Rebuild My Agent&#x27;s Notebook — Michael Rooney</title>
+  <meta name="description" content="My local AI agent&#x27;s notes about my homelab had gone stale, and the small model it runs on isn&#x27;t good at reading a whole documentation vault. So for one session I opened a single firewall path to a large cloud model, let it rebuild the notes, then closed everything back down and checked that it was closed. The biggest win was a list of places where my own documentation disagrees with itself." />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Michael Rooney" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Borrowing a Bigger Model to Rebuild My Agent&#x27;s Notebook — Michael Rooney" />
+  <meta property="og:description" content="For one session I gave my AI agent a large cloud model to rebuild its homelab notes, then closed it all back down. The best output was a list of my own docs&#x27; contradictions." />
+  <meta property="og:url" content="https://michaelrooney.dev/journal/12-13-2026e.html" />
+  <meta property="og:site_name" content="Michael Rooney" />
+  <meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta property="og:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Borrowing a Bigger Model to Rebuild My Agent&#x27;s Notebook — Michael Rooney" />
+  <meta name="twitter:description" content="For one session I gave my AI agent a large cloud model to rebuild its homelab notes, then closed it all back down. The best output was a list of my own docs&#x27; contradictions." />
+  <meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta name="twitter:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <link rel="canonical" href="https://michaelrooney.dev/journal/12-13-2026e.html" />
+  <link rel="icon" type="image/svg+xml" href="../img/favicon/favicon.svg" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Borrowing a Bigger Model to Rebuild My Agent's Notebook",
+    "description": "My local AI agent's notes about my homelab had gone stale, and the small model it runs on isn't good at reading a whole documentation vault. So for one session I opened a single firewall path to a large cloud model, let it rebuild the notes, then closed everything back down and checked that it was closed. The biggest win was a list of places where my own documentation disagrees with itself.",
+    "datePublished": "2026-12-13",
+    "url": "https://michaelrooney.dev/journal/12-13-2026e.html",
+    "author": {
+      "@type": "Person",
+      "name": "Michael Rooney",
+      "url": "https://michaelrooney.dev"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <nav class="nav" role="navigation" aria-label="Primary">
+      <a href="../index.html" class="logo" aria-label="Home">MR</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+      </button>
+      <ul id="primary-nav">
+        <li><a href="../portfolio-showcase.html" data-section="work">Work</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../journal.html" class="active">Journal</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <a href="../journal.html" class="back-link reveal">← Back to Journal</a>
+
+    <article>
+      <header class="entry-header reveal">
+        <div class="entry-meta">
+          <time datetime="12-13-2026">December 13, 2026</time>
+          <span class="tag tag-homelab">Homelab</span>
+          <span class="tag tag-ai">AI</span>
+          <span class="tag tag-learning">Learning</span>
+        </div>
+        <h1>Borrowing a Bigger Model to Rebuild My Agent&#x27;s Notebook</h1>
+      </header>
+
+      <div class="prose">
+
+        <p>
+          My homelab's AI agent keeps its own notes about the lab, built from
+          my documentation vault. Those notes had gone stale, and the small
+          local model it normally runs is good at answering questions but
+          not at reading a whole vault and summarizing it. So for one session
+          I switched the agent to a large cloud model, Claude Sonnet through
+          OpenRouter, and had it rebuild the notes. Then I closed everything
+          back down and checked that it was closed.
+        </p>
+
+        <h2>Opening exactly one path out</h2>
+
+        <p>
+          The agent's container can only reach the internet addresses my
+          firewall allows, which I set up in
+          <a href="12-04-2026.html" class="prose-link">Locking Down My AI Agent Without Cutting It Off</a>.
+          For this session I added one temporary rule for OpenRouter and put
+          the API key, which I had access to through school, in the agent's
+          environment file. The agent's lab access didn't change: it still
+          had read-only access to the vault and could only write to its own
+          notes repository.
+        </p>
+
+        <h2>What it produced</h2>
+
+        <p>
+          The rebuild produced twenty-four topic cards, each tied to the
+          vault files it was drawn from, and a fresh index. It also wrote two
+          files I didn't ask for: a list of places where my documentation
+          contradicts itself, and a list of open questions it couldn't
+          answer from the vault.
+        </p>
+
+        <p>
+          The contradictions list was the most useful thing it made. My
+          Tailscale note says one instance "remains stopped," but both
+          instances run on purpose: one gives me access to the lab if the
+          firewall goes down, and the other is an exit node. Another note
+          gives a container an old ID. A third
+          still says Zabbix monitors five servers when it's been six, and a fourth lists a proxy port that changed. None of these
+          broke anything, but every one is a wrong answer waiting for whoever
+          reads that note next, including the agent.
+        </p>
+
+        <h2>Closing it back down, and checking</h2>
+
+        <p>
+          Afterwards I removed the key, switched the agent back to its local
+          model and removed the firewall rule. Then I tested from inside the
+          container: a request to OpenRouter was blocked. I also checked what
+          the session had changed. The agent's memory file was byte for byte
+          the same, and the skills repository showed only the usage counters
+          the harness updates itself. I pinned the session so the record of
+          the rebuild stays.
+        </p>
+
+        <p class="callout">
+          A temporary exception is only temporary if I check that it's gone,
+          not just that I meant to remove it.
+        </p>
+
+        <h2>The right model for each job</h2>
+
+        <p>
+          This is how I expect to use both kinds of model from now on. The
+          local model answers everyday questions with no data leaving the
+          lab. A large model, used rarely and on purpose, does the occasional
+          heavy reading. I don't know what the session cost, because the key
+          wasn't billed to me, and next time I'll want that number before
+          deciding how often to do this.
+        </p>
+
+        <h2>Further reading</h2>
+
+        <ul>
+          <li><a href="https://openrouter.ai/docs" target="_blank" rel="noopener noreferrer" class="prose-link">OpenRouter documentation</a>: one API in front of many hosted models.</li>
+          <li><a href="12-04-2026c.html" class="prose-link">Giving My AI Agent Its Own Notebook</a>: the first time the agent built these notes, with a local model.</li>
+          <li><a href="12-04-2026b.html" class="prose-link">My Firewall Stopped Logging in March and Nothing Told Me</a>: another case of finding that something I assumed was true wasn't.</li>
+        </ul>
+
+      </div>
+
+      <nav class="entry-nav" aria-label="Entry navigation">
+        <span></span>
+        <a href="12-13-2026d.html" class="prose-link">← Previous: 12-13-2026d Entry</a>
+        <span></span>
+      </nav>
+    </article>
+  </main>
+
+  <footer role="contentinfo">
+    <span>© 2026 Michael Rooney</span>
+    <span>
+      <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+        <img src="../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+      </a>
+    </span>
+    <span>Front-End Developer</span>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

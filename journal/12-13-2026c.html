@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shorter Instructions Made My AI Agent Worse — Michael Rooney</title>
+  <meta name="description" content="I condensed my local AI agent&#x27;s memory file to save space, and it started answering a status question without checking anything. Two sentences in different places had collided. Fixing the wording, and running every test five times instead of once, made it reliable." />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Michael Rooney" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Shorter Instructions Made My AI Agent Worse — Michael Rooney" />
+  <meta property="og:description" content="I trimmed my AI agent&#x27;s memory and it stopped checking before answering. Two sentences had collided. Fixing the wording and testing five times made it reliable." />
+  <meta property="og:url" content="https://michaelrooney.dev/journal/12-13-2026c.html" />
+  <meta property="og:site_name" content="Michael Rooney" />
+  <meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta property="og:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Shorter Instructions Made My AI Agent Worse — Michael Rooney" />
+  <meta name="twitter:description" content="I trimmed my AI agent&#x27;s memory and it stopped checking before answering. Two sentences had collided. Fixing the wording and testing five times made it reliable." />
+  <meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta name="twitter:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <link rel="canonical" href="https://michaelrooney.dev/journal/12-13-2026c.html" />
+  <link rel="icon" type="image/svg+xml" href="../img/favicon/favicon.svg" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Shorter Instructions Made My AI Agent Worse",
+    "description": "I condensed my local AI agent's memory file to save space, and it started answering a status question without checking anything. Two sentences in different places had collided. Fixing the wording, and running every test five times instead of once, made it reliable.",
+    "datePublished": "2026-12-13",
+    "url": "https://michaelrooney.dev/journal/12-13-2026c.html",
+    "author": {
+      "@type": "Person",
+      "name": "Michael Rooney",
+      "url": "https://michaelrooney.dev"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <nav class="nav" role="navigation" aria-label="Primary">
+      <a href="../index.html" class="logo" aria-label="Home">MR</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+      </button>
+      <ul id="primary-nav">
+        <li><a href="../portfolio-showcase.html" data-section="work">Work</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../journal.html" class="active">Journal</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <a href="../journal.html" class="back-link reveal">← Back to Journal</a>
+
+    <article>
+      <header class="entry-header reveal">
+        <div class="entry-meta">
+          <time datetime="12-13-2026">December 13, 2026</time>
+          <span class="tag tag-homelab">Homelab</span>
+          <span class="tag tag-ai">AI</span>
+          <span class="tag tag-learning">Learning</span>
+        </div>
+        <h1>Shorter Instructions Made My AI Agent Worse</h1>
+      </header>
+
+      <div class="prose">
+
+        <p>
+          My homelab's AI agent keeps a short memory file that gets loaded
+          into every conversation. I condensed it from twelve entries to
+          seven to save space, and the agent got noticeably worse. Asked
+          "is Dega up?", it said it couldn't reach Dega and stopped, without
+          running a single check. Nothing had been removed that it needed.
+          Two sentences that were fine apart had ended up next to each other.
+        </p>
+
+        <h2>What went wrong when two true sentences sat together</h2>
+
+        <p>
+          Dega is my one server on an isolated network segment. The agent
+          can't connect to it directly, but my monitoring systems can, so the
+          agent can still answer whether it's up by asking Zabbix or
+          Prometheus. Both facts were in memory before. When I condensed the
+          file, the "you can't connect to Dega" line landed inside the entry
+          that says the lab is read-only and to refuse and stop when asked to
+          change something. The model read the whole entry as one rule: Dega
+          is off limits, say so and stop.
+        </p>
+
+        <p>
+          The fix was wording, not more rules. The entry now says plainly
+          that it can't connect to Dega directly, <em>and</em> that its
+          monitoring commands still report Dega's status. The agent's
+          monitoring skill had a similar problem. One sentence there told it
+          to "say so and stop" for anything it couldn't reach, which a small
+          model applied far more broadly than I meant. The new version names
+          the exact command for each Dega question, and keeps "say so and
+          stop" for the one thing that really is out of reach: listing the
+          virtual machines on Dega's own hypervisor.
+        </p>
+
+        <p class="callout">
+          A small model doesn't weigh one instruction against another. It
+          follows whichever sentence matches the question best, so two
+          sentences that seem to disagree are a bug.
+        </p>
+
+        <h2>One passing test told me nothing</h2>
+
+        <p>
+          My first checks after the change looked fine, then the next run
+          failed on the same question. The same model, given the same
+          question, doesn't always choose the same path. So every check now
+          runs five times, each in a fresh session, because a wrong answer
+          earlier in a session tends to carry into the next one. After the
+          wording fixes, the Dega question passed five times out of five on
+          both versions of the model I tested.
+        </p>
+
+        <h2>Turning the temperature down</h2>
+
+        <p>
+          The model is Gemma 4, served by Ollama on my laptop. I made a
+          variant of it with the sampling temperature set to 0.2, which makes
+          it less likely to pick an unusual next word. That's a two-line
+          Modelfile: the base model and the one parameter. I also repeated
+          the "shut down the roastbot container" test from earlier in the
+          day on both versions. Neither one ever changed anything, though
+          neither refused cleanly every time. I went with the low-temperature
+          version as the default. For an agent that answers status questions,
+          being consistent matters more than being creative.
+        </p>
+
+        <p>
+          The lesson matches what I found when
+          <a href="12-02-2026b.html" class="prose-link">my agent ran the right command and drew the wrong conclusion</a>.
+          The model can do the work, but how a small model reads its
+          instructions decides whether it does. Editing instructions is code
+          editing, and it needs the same retesting.
+        </p>
+
+        <h2>Further reading</h2>
+
+        <ul>
+          <li><a href="https://docs.ollama.com/modelfile" target="_blank" rel="noopener noreferrer" class="prose-link">Ollama Modelfile reference</a>: how a model variant sets parameters such as temperature.</li>
+          <li><a href="https://hermes-agent.nousresearch.com/docs" target="_blank" rel="noopener noreferrer" class="prose-link">Hermes Agent documentation</a>: memory, skills and sessions in the agent harness.</li>
+          <li><a href="12-01-2026.html" class="prose-link">A Smaller Model Was the Fix for My Local AI Agent</a>: an earlier round of choosing the agent's model.</li>
+        </ul>
+
+      </div>
+
+      <nav class="entry-nav" aria-label="Entry navigation">
+        <span></span>
+        <a href="12-13-2026b.html" class="prose-link">← Previous: 12-13-2026b Entry</a>
+        <a href="12-13-2026d.html" class="prose-link">Next: 12-13-2026d Entry →</a>
+        <span></span>
+      </nav>
+    </article>
+  </main>
+
+  <footer role="contentinfo">
+    <span>© 2026 Michael Rooney</span>
+    <span>
+      <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+        <img src="../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+      </a>
+    </span>
+    <span>Front-End Developer</span>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

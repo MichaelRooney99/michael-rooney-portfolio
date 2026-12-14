@@ -5,8 +5,29 @@
     <link>https://michaelrooney.dev/journal.html</link>
     <description>Homelabbing, certifications, front-end development, and the process of transitioning into tech — documented as it happens.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 14 Dec 2026 01:54:30 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 20:14:11 GMT</lastBuildDate>
     <atom:link href="https://michaelrooney.dev/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Borrowing a Bigger Model to Rebuild My Agent's Notebook</title>
+      <link>https://michaelrooney.dev/journal/12-13-2026e.html</link>
+      <guid isPermaLink="true">https://michaelrooney.dev/journal/12-13-2026e.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[For one session I gave my AI agent a large cloud model to rebuild its homelab notes, then closed it all back down. The best output was a list of my own docs' contradictions.]]></description>
+    </item>
+    <item>
+      <title>Letting My AI Agent Write Its Own Skills, With Git Watching</title>
+      <link>https://michaelrooney.dev/journal/12-13-2026d.html</link>
+      <guid isPermaLink="true">https://michaelrooney.dev/journal/12-13-2026d.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[My AI agent can now write its own skills. Staged approval, automatic git commits and a review script give me a record of every change and a say over each one.]]></description>
+    </item>
+    <item>
+      <title>Shorter Instructions Made My AI Agent Worse</title>
+      <link>https://michaelrooney.dev/journal/12-13-2026c.html</link>
+      <guid isPermaLink="true">https://michaelrooney.dev/journal/12-13-2026c.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[I trimmed my AI agent's memory and it stopped checking before answering. Two sentences had collided. Fixing the wording and testing five times made it reliable.]]></description>
+    </item>
     <item>
       <title>Read-Only Access for My AI Agent, and the Day It Asked Me for a Password</title>
       <link>https://michaelrooney.dev/journal/12-13-2026b.html</link>
