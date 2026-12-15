@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A Dry Run Said &#x27;Changed.&#x27; The Database Wasn&#x27;t Ready. — Michael Rooney</title>
+  <meta name="description" content="I upgraded my Wi-Fi controller from 5.15 to 6.3 through Ansible. The dry run reported a clean change, but a major version needed its database upgraded first, seven MongoDB versions in sequence. Reading the upgrade notes before the real run caught it." />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Michael Rooney" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="A Dry Run Said &#x27;Changed.&#x27; The Database Wasn&#x27;t Ready. — Michael Rooney" />
+  <meta property="og:description" content="The dry run reported a clean change. The controller&#x27;s database needed seven MongoDB upgrades first. Reading the notes before the real run caught it." />
+  <meta property="og:url" content="https://michaelrooney.dev/journal/12-14-2026b.html" />
+  <meta property="og:site_name" content="Michael Rooney" />
+  <meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta property="og:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="A Dry Run Said &#x27;Changed.&#x27; The Database Wasn&#x27;t Ready. — Michael Rooney" />
+  <meta name="twitter:description" content="The dry run reported a clean change. The controller&#x27;s database needed seven MongoDB upgrades first. Reading the notes before the real run caught it." />
+  <meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta name="twitter:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <link rel="canonical" href="https://michaelrooney.dev/journal/12-14-2026b.html" />
+  <link rel="icon" type="image/svg+xml" href="../img/favicon/favicon.svg" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "A Dry Run Said 'Changed.' The Database Wasn't Ready.",
+    "description": "I upgraded my Wi-Fi controller from 5.15 to 6.3 through Ansible. The dry run reported a clean change, but a major version needed its database upgraded first, seven MongoDB versions in sequence. Reading the upgrade notes before the real run caught it.",
+    "datePublished": "2026-12-14",
+    "url": "https://michaelrooney.dev/journal/12-14-2026b.html",
+    "author": {
+      "@type": "Person",
+      "name": "Michael Rooney",
+      "url": "https://michaelrooney.dev"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <nav class="nav" role="navigation" aria-label="Primary">
+      <a href="../index.html" class="logo" aria-label="Home">MR</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+      </button>
+      <ul id="primary-nav">
+        <li><a href="../portfolio-showcase.html" data-section="work">Work</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../journal.html" class="active">Journal</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <a href="../journal.html" class="back-link reveal">← Back to Journal</a>
+
+    <article>
+      <header class="entry-header reveal">
+        <div class="entry-meta">
+          <time datetime="12-14-2026">December 14, 2026</time>
+          <span class="tag tag-homelab">Homelab</span>
+          <span class="tag tag-learning">Learning</span>
+        </div>
+        <h1>A Dry Run Said &#x27;Changed.&#x27; The Database Wasn&#x27;t Ready.</h1>
+      </header>
+
+      <div class="prose">
+
+        <p>
+          I upgraded my Wi-Fi controller from version 5.15 to 6.3 through
+          Ansible, and the dry run said it was ready: one task would change,
+          nothing would fail. It wasn't ready. A major version of this
+          controller needs its database upgraded first, and a dry run can
+          only see the container, not the data inside it. Reading the
+          image's upgrade notes before the real run is what caught it.
+        </p>
+
+        <h2>Why the update button was the wrong tool</h2>
+
+        <p>
+          The controller offered an update with a Download button. My
+          controller runs as a Docker container, though, so updating means
+          running a newer image, not installing over the top. My playbook
+          also used the <code>latest</code> tag, and Ansible's Docker module
+          only downloads an image that isn't there yet. Rerunning the
+          playbook would have kept the image I already had, possibly
+          forever.
+        </p>
+
+        <p>
+          So the first change was to pin the version in the playbook,
+          <code>mbentley/omada-controller:6.3</code>, as a variable. An
+          upgrade is now a one-line change I can read in git history, the
+          same principle as the rest of my
+          <a href="08-28-2026.html" class="prose-link">Ansible work on this controller</a>.
+          Before touching anything I took two backups: the controller's own
+          configuration export, and a backup of the whole container to my
+          backup server with the container stopped, so the database was
+          copied while nothing was writing to it.
+        </p>
+
+        <h2>What the dry run couldn't know</h2>
+
+        <p>
+          I checked the running version before going further: 5.15, not a
+          6.x release. That made it a major upgrade, and the image's
+          maintainer documents a required step for exactly this case.
+          Version 6 runs MongoDB 8, version 5 used MongoDB 3.6, and the
+          database has to be upgraded before the new controller starts.
+          The dry run had reported a clean change because, from Ansible's
+          point of view, swapping one image for another is a clean change.
+          Running it for real would have started version 6 on top of data
+          it couldn't read.
+        </p>
+
+        <p class="callout">
+          A dry run checks the steps you wrote. It can't tell you a step is
+          missing.
+        </p>
+
+        <h2>Seven database versions in one container</h2>
+
+        <p>
+          The maintainer provides an upgrade container for this. MongoDB
+          can only move one major version at a time, so it stepped the data
+          through 4.0, 4.2, 4.4, 5.0, 6.0, 7.0 and 8.0, confirming each
+          step before the next. Before running it I checked that the server's
+          processor supports AVX, which MongoDB 5 and later require. It
+          also made its own copy of the old database before starting, and
+          it rolls back by itself if any step fails. Every step reported
+          complete.
+        </p>
+
+        <p>
+          Then the playbook ran for real, recreated the container on 6.3,
+          and the controller came up on the upgraded data. The access point
+          reconnected and the networks were intact, with one surprise: a
+          Wi-Fi network I'd disabled earlier that day was switched back on.
+          The upgrade had re-enabled it. I turned it off again and added a
+          rule to my notes: after any controller upgrade, check every
+          network's enabled state, not just that the access point says
+          connected. The access point's own firmware update came next, from
+          1.4.4 to 1.8.0, with the same check afterwards.
+        </p>
+
+        <h2>Rolling back is a restore, not a tag change</h2>
+
+        <p>
+          Once the database is upgraded, pointing the playbook back at the
+          old version doesn't undo anything; the old controller can't read
+          the new data. The real undo is restoring the container from the
+          backup taken before the upgrade, which is why that backup came
+          first. It's the same idea as
+          <a href="12-13-2026b.html" class="prose-link">testing a playbook's dry run against what actually happens</a>:
+          know what each step really does before you depend on it.
+        </p>
+
+        <h2>Further reading</h2>
+
+        <ul>
+          <li><a href="https://github.com/mbentley/docker-omada-controller" target="_blank" rel="noopener noreferrer" class="prose-link">mbentley/docker-omada-controller</a>: the image, its version tags and its v5-to-v6 upgrade guide.</li>
+          <li><a href="https://docs.ansible.com/ansible/latest/collections/community/docker/docker_container_module.html" target="_blank" rel="noopener noreferrer" class="prose-link">community.docker.docker_container</a>: including when it pulls an image.</li>
+          <li><a href="https://www.mongodb.com/docs/manual/reference/command/setFeatureCompatibilityVersion/" target="_blank" rel="noopener noreferrer" class="prose-link">MongoDB feature compatibility version</a>: why the upgrade moves one version at a time.</li>
+          <li><a href="08-30-2026.html" class="prose-link">The VLAN That Existed on Exactly One Port</a>: setting up the Wi-Fi networks this controller manages.</li>
+        </ul>
+
+      </div>
+
+      <nav class="entry-nav" aria-label="Entry navigation">
+        <span></span>
+        <a href="12-14-2026.html" class="prose-link">← Previous: 12-14-2026 Entry</a>
+        <span></span>
+      </nav>
+    </article>
+  </main>
+
+  <footer role="contentinfo">
+    <span>© 2026 Michael Rooney</span>
+    <span>
+      <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+        <img src="../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+      </a>
+    </span>
+    <span>Front-End Developer</span>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

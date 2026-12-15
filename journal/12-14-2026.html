@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Exit Node Was Running in Two Places, and My Test Never Used It — Michael Rooney</title>
+  <meta name="description" content="In April I moved my homelab&#x27;s Tailscale exit node off my firewall&#x27;s server. Today a documentation check showed the old copy running again, holding the tailnet identity, with the same IP and MAC as the new one. And my phone test had passed without ever touching Tailscale." />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Michael Rooney" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="My Exit Node Was Running in Two Places, and My Test Never Used It — Michael Rooney" />
+  <meta property="og:description" content="A documentation check found my old Tailscale exit node running again, sharing an IP and MAC with its replacement. My phone test had never used the tailnet at all." />
+  <meta property="og:url" content="https://michaelrooney.dev/journal/12-14-2026.html" />
+  <meta property="og:site_name" content="Michael Rooney" />
+  <meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta property="og:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="My Exit Node Was Running in Two Places, and My Test Never Used It — Michael Rooney" />
+  <meta name="twitter:description" content="A documentation check found my old Tailscale exit node running again, sharing an IP and MAC with its replacement. My phone test had never used the tailnet at all." />
+  <meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta name="twitter:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <link rel="canonical" href="https://michaelrooney.dev/journal/12-14-2026.html" />
+  <link rel="icon" type="image/svg+xml" href="../img/favicon/favicon.svg" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "My Exit Node Was Running in Two Places, and My Test Never Used It",
+    "description": "In April I moved my homelab's Tailscale exit node off my firewall's server. Today a documentation check showed the old copy running again, holding the tailnet identity, with the same IP and MAC as the new one. And my phone test had passed without ever touching Tailscale.",
+    "datePublished": "2026-12-14",
+    "url": "https://michaelrooney.dev/journal/12-14-2026.html",
+    "author": {
+      "@type": "Person",
+      "name": "Michael Rooney",
+      "url": "https://michaelrooney.dev"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <nav class="nav" role="navigation" aria-label="Primary">
+      <a href="../index.html" class="logo" aria-label="Home">MR</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+      </button>
+      <ul id="primary-nav">
+        <li><a href="../portfolio-showcase.html" data-section="work">Work</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../journal.html" class="active">Journal</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <a href="../journal.html" class="back-link reveal">← Back to Journal</a>
+
+    <article>
+      <header class="entry-header reveal">
+        <div class="entry-meta">
+          <time datetime="12-14-2026">December 14, 2026</time>
+          <span class="tag tag-homelab">Homelab</span>
+          <span class="tag tag-learning">Learning</span>
+        </div>
+        <h1>My Exit Node Was Running in Two Places, and My Test Never Used It</h1>
+      </header>
+
+      <div class="prose">
+
+        <p>
+          In April I moved my homelab's Tailscale exit node off the server
+          that runs my firewall, so that losing the firewall wouldn't also
+          cut off my remote access. Today I found the move had never fully
+          finished. The old container was running again on the original
+          server, holding the tailnet identity, and the new one on the
+          other server was logged out. Both shared one IP address and one
+          MAC address. My "it works from my phone" test hadn't caught any
+          of it, because the test never used Tailscale.
+        </p>
+
+        <h2>How a documentation check found a live problem</h2>
+
+        <p>
+          The trail started with paperwork. Last night a large cloud model
+          rebuilt my AI agent's notes about the lab and listed every place
+          my documentation contradicted itself, which I wrote about in
+          <a href="12-13-2026e.html" class="prose-link">Borrowing a Bigger Model to Rebuild My Agent's Notebook</a>.
+          One entry flagged my Tailscale note for calling the old container
+          "stopped," when the agent's read-only Proxmox access had listed it
+          running the day before. My main infrastructure note also listed a
+          Tailscale container at the same address on two different
+          servers. Both looked like stale docs. I checked the live
+          configuration instead of editing the text.
+        </p>
+
+        <p>
+          The two container configurations were identical: same hostname,
+          same IP, same MAC address, both set to start at boot. The new
+          container had been restored from a backup of the old one, so it
+          carried everything, including the Tailscale identity. Running
+          <code>tailscale status</code> inside the new one returned two
+          words: "Logged out."
+        </p>
+
+        <h2>"A few days" that lasted eight months</h2>
+
+        <p>
+          My own entry from April,
+          <a href="04-23-2026b.html" class="prose-link">Never Locked Out Again</a>,
+          describes this exact conflict during the move and the fix:
+          stop the old copy, disable auto-start, keep it for a few days as
+          a fallback, then delete it. It never got deleted, and at some
+          point it was set to start at boot again. From then on, whenever
+          the firewall's server started, the old copy came up too, and it
+          was the one holding the tailnet identity. The exit node
+          was back in the failure domain the move was meant to leave, and
+          nothing reported it.
+        </p>
+
+        <p class="callout">
+          A migration isn't finished until the old copy is gone. "Keep it
+          for a few days" needs a date and someone to check it.
+        </p>
+
+        <h2>The fix, and a reboot to prove it</h2>
+
+        <p>
+          I stopped the old container and turned off its auto-start. Then
+          I logged the new one in with a new name, so the admin console
+          couldn't confuse the two, and approved its subnet route and exit
+          node. It took over the old identity's address, so there was no
+          second machine to clean up. Before deleting the old container, I
+          restarted the new one to confirm it rejoins the tailnet on its
+          own. A remote-access path that needs me at the keyboard after a
+          reboot isn't a remote-access path. It came back by itself, so the
+          old copy is gone now.
+        </p>
+
+        <h2>The test that never used the path</h2>
+
+        <p>
+          This afternoon, after upgrading the firewall server's memory, I
+          checked remote access from my phone and it worked. But Tailscale's
+          own status listed my phone as last seen 57 days ago. The phone had
+          reached my services through their public addresses, which go
+          through Cloudflare and my reverse proxy, not the tailnet. The test
+          passed without touching the thing it was meant to test.
+        </p>
+
+        <p>
+          The real test turns off Wi-Fi, connects the Tailscale app, and
+          opens a private address, one that only loads through the tailnet.
+          It loaded, and Tailscale showed the phone's traffic within
+          minutes. A test proves something only if it can only pass by
+          using the path you care about.
+        </p>
+
+        <h2>Why I check instead of editing the text</h2>
+
+        <p>
+          Most items on the contradiction list really were stale text: an
+          old container ID, an old port, a count that went from five servers
+          to six. Fixing those was editing. This one looked the same on
+          paper and turned out to be a live fault. That's why every item got
+          checked against the system before I changed a word, the same habit
+          that found
+          <a href="12-04-2026b.html" class="prose-link">my firewall had stopped logging for eight months</a>.
+          It was also the first real job for my AI agent's
+          <a href="12-13-2026b.html" class="prose-link">read-only access to the lab</a>:
+          it confirmed today's memory upgrade and showed the old container
+          running, without being able to change either.
+        </p>
+
+        <h2>Further reading</h2>
+
+        <ul>
+          <li><a href="https://tailscale.com/kb/1103/exit-nodes" target="_blank" rel="noopener noreferrer" class="prose-link">Tailscale exit nodes</a>: how a device routes internet traffic for the tailnet.</li>
+          <li><a href="https://tailscale.com/kb/1019/subnets" target="_blank" rel="noopener noreferrer" class="prose-link">Tailscale subnet routers</a>: how the lab's private network is reachable from anywhere.</li>
+          <li><a href="04-23-2026b.html" class="prose-link">Never Locked Out Again</a>: the original move, and why the exit node had to leave the firewall's server.</li>
+        </ul>
+
+      </div>
+
+      <nav class="entry-nav" aria-label="Entry navigation">
+        <span></span>
+        <a href="12-13-2026e.html" class="prose-link">← Previous: 12-13-2026e Entry</a>
+        <a href="12-14-2026b.html" class="prose-link">Next: 12-14-2026b Entry →</a>
+        <span></span>
+      </nav>
+    </article>
+  </main>
+
+  <footer role="contentinfo">
+    <span>© 2026 Michael Rooney</span>
+    <span>
+      <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+        <img src="../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+      </a>
+    </span>
+    <span>Front-End Developer</span>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

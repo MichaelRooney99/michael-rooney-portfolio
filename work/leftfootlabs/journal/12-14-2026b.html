@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Zero Isn't the Same as Unknown — Michael Rooney</title>
+<meta name="description" content="The Rack Planner's tray now comes in four depths, placed items can be deleted from the keyboard, and the device catalog grew from four to eighteen devices organised by manufacturer, each citing its spec sheet. A weight stored as zero showed why an unpublished number has to stay empty." />
+<meta name="robots" content="index, follow" />
+<meta name="author" content="Michael Rooney" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Zero Isn't the Same as Unknown — Michael Rooney" />
+<meta property="og:description" content="Four tray depths, a Delete key, and a catalog where an unpublished number stays empty instead of becoming zero." />
+<meta property="og:url" content="https://michaelrooney.dev/work/leftfootlabs/journal/12-14-2026b.html" />
+<meta property="og:site_name" content="Michael Rooney" />
+<meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+<meta property="og:image:alt" content="Michael Rooney — IT Systems and Network Infrastructure, dark portfolio card" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Zero Isn't the Same as Unknown — Michael Rooney" />
+<meta name="twitter:description" content="Tray depths, a keyboard Delete, a cited device catalog, and why an unknown weight isn't 0kg." />
+<meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+<meta name="twitter:image:alt" content="Michael Rooney — IT Systems and Network Infrastructure, dark portfolio card" />
+<link rel="canonical" href="https://michaelrooney.dev/work/leftfootlabs/journal/12-14-2026b.html" />
+<link rel="icon" type="image/svg+xml" href="../../../img/favicon/favicon.svg" />
+<link rel="stylesheet" href="../../../css/styles.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Zero Isn't the Same as Unknown",
+  "description": "The Rack Planner's tray now comes in four depths, placed items can be deleted from the keyboard, and the device catalog grew from four to eighteen devices organised by manufacturer, each citing its spec sheet. A weight stored as zero showed why an unpublished number has to stay empty.",
+  "datePublished": "2026-12-14",
+  "url": "https://michaelrooney.dev/work/leftfootlabs/journal/12-14-2026b.html",
+  "author": { "@type": "Person", "name": "Michael Rooney", "url": "https://michaelrooney.dev" }
+}
+</script>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header>
+  <nav class="nav" role="navigation" aria-label="Primary">
+    <a href="../../../index.html" class="logo" aria-label="Home">MR</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+      <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+    </button>
+    <ul id="primary-nav">
+      <li><a href="../../../portfolio-showcase.html" data-section="work">Work</a></li>
+      <li><a href="../../../index.html#about">About</a></li>
+      <li><a href="../../../journal.html" class="active">Journal</a></li>
+      <li><a href="../../../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+      <a href="../leftfootlabs-index.html" class="back-link reveal">← Back to leftfootLabs</a>
+  <article>
+    <header class="entry-header reveal">
+      <div class="entry-meta">
+        <time datetime="12-14-2026">December 14, 2026</time>
+        <span class="tag tag-projects">Projects</span>
+        <span class="tag tag-learning">Learning</span>
+      </div>
+      <h1>Zero Isn't the Same as Unknown</h1>
+    </header>
+    <div class="prose">
+      <p>
+        Tonight's work on the Rack Planner covered three things. The
+        leftfootLabs tray now comes in four depths. Placed items can be
+        deleted from the keyboard. And the device catalog grew from four
+        devices to eighteen, every one citing the spec sheet its numbers
+        came from. The idea that tied it together came from a field I'd
+        been filling with a zero: a number nobody published isn't zero,
+        and the catalog shouldn't pretend it is.
+      </p>
+
+      <h2>One tray, four depths</h2>
+      <p>
+        The tray was 200mm deep because the deepest thing it was built for,
+        a Lenovo M920q, is 182.9mm. A switch doesn't need that much depth,
+        so the tray now comes in 125, 150, 175 and 200mm, each with its own
+        download. Only the length changes from front to back. The faceplate
+        slots, the face and the rack ears are identical on all four, so any
+        generated faceplate fits any depth. The tests check that directly:
+        the same faceplate is seated in every depth of tray and checked for
+        overlap.
+      </p>
+      <p>
+        Each depth is a separate shelf in the catalog rather than a setting
+        on one shelf. That kept the existing depth check working unchanged:
+        an M920q placed on the 150mm tray is flagged as too deep, the same
+        way it would be on any shelf. The catalog's other nine reference
+        shelves were retired: hidden from building, but kept so any saved
+        layout that uses one still loads. Shelves now get the same
+        <a href="12-12-2026b.html" class="prose-link">pick-what-you-own checkboxes</a>
+        devices already had.
+      </p>
+
+      <h2>Delete, and a bug the × button hid</h2>
+      <p>
+        Delete now removes the selected item, whether it's focused or picked
+        up. While adding it I found out why clicking × on a picked-up item
+        made the planner misbehave. The item was removed from the shelf, but
+        the planner still thought it was holding it, so the next click tried
+        to place something that no longer existed. The fix is to put down
+        anything held before removing anything. It's a small change that
+        keeps the
+        <a href="12-12-2026.html" class="prose-link">keyboard placement mode</a>
+        honest about what's in hand.
+      </p>
+
+      <h2>A catalog organised by who makes things</h2>
+      <p>
+        Devices used to have a free-text manufacturer field. They now point
+        at manufacturers and product lines stored in their own tables:
+        Lenovo &rarr; ThinkCentre Tiny &rarr; M920q. A search box finds
+        devices by name, maker or product line, and results are grouped
+        under each manufacturer. The planned browsable tree waits for
+        later. Over four devices it would have been mostly empty branches.
+      </p>
+      <p>
+        The new devices are common one-litre PCs and small switches: Lenovo
+        ThinkCentre Tiny, Dell OptiPlex Micro and HP Desktop Mini machines,
+        and more NETGEAR and TP-Link switches. Each number comes from the
+        manufacturer, and each row links the source, such as Lenovo's
+        <a href="https://psref.lenovo.com/" class="prose-link" target="_blank" rel="noopener noreferrer">PSREF</a>
+        pages. One wrinkle: Dell lists its Micro PCs standing on end, height
+        first. Lying flat on a shelf, the 182mm "height" becomes the width
+        the faceplate has to fit.
+      </p>
+      <p>
+        Anything wider than 203mm is now refused when it's added: the 208mm
+        tray face, less the 2.5mm margin at each edge. NETGEAR's 16-port
+        switch is 286mm wide and is the test case for that rule.
+      </p>
+
+      <h2>Zero isn't the same as unknown</h2>
+      <p>
+        TP-Link doesn't publish weights for its desktop switches. The
+        database required a weight, so the one TP-Link switch already in
+        the catalog had been stored as 0kg, with a comment explaining it.
+        A comment doesn't reach a weight total, though. Added to a shelf,
+        that switch counted as weighing nothing. Weight can now be empty:
+        an unpublished weight is left out of a shelf's total, and the
+        total says so.
+      </p>
+      <p>
+        The same rule kept the Raspberry Pi out of this round. Its official
+        product briefs give the board outline but no height or weight. A Pi
+        with no height would get no opening in the faceplate, which defeats
+        the point of listing it. It goes in once one is measured in the case
+        it would actually be racked in. This is the same idea as the earlier
+        <a href="09-15-2026c.html" class="prose-link">fit validation</a>
+        rule: a missing number should switch off only the checks that need
+        it, and never be filled in with a guess.
+      </p>
+
+      <h2>Changing a column SQLite can't change</h2>
+      <p>
+        Turning the manufacturer text into a reference to another table,
+        and letting weight be empty, are both changes SQLite can't make to
+        an existing column. The fix is to
+        <a href="https://www.sqlite.org/lang_altertable.html" class="prose-link" target="_blank" rel="noopener noreferrer">rebuild the table</a>:
+        create the new shape, copy every row across, and swap the new table
+        in for the old one. Each manufacturer name became a row of its own
+        first, so every device, including any added by hand, came across
+        under the right manufacturer with the same id. Saved layouts and
+        catalog picks kept working. A test builds a database in the old
+        shape, adds a device the seed has never heard of, and checks that
+        it survives the upgrade.
+      </p>
+
+      <p class="callout">
+        Still to come: a 10 lb load test on a printed tray, the Pi once one
+        is measured, and the browsable catalog tree when there's enough to
+        browse.
+      </p>
+
+      <h2>How it was checked</h2>
+      <p>
+        Backend tests went from 75 to 88 and frontend from 102 to 146. They
+        cover all four tray depths, shelf picking, the Delete key, the width
+        limit, empty weights, search, and the database upgrade. The live
+        API was queried after deploying to confirm the upgrade ran there
+        too. A 125mm tray is printing as I write this.
+      </p>
+    </div>
+    <nav class="entry-nav" aria-label="Entry navigation">
+      <span></span>
+      <a href="12-14-2026.html">← Previous: From Ten Test Prints to One Download</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+
+<footer role="contentinfo">
+  <span>© 2026 Michael Rooney</span>
+  <span>
+    <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+      <img src="../../../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+    </a>
+  </span>
+  <span>Front-End Developer</span>
+</footer>
+
+<script src="../../../js/main.js" defer></script>
+</body>
+</html>
