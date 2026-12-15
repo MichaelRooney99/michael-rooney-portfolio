@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Eight Coupons to Hold One Keystone — Michael Rooney</title>
+<meta name="description" content="Getting a keystone jack to click into a 3D-printed faceplate, sit flush, hold firm and still come out took eight test prints. The design that works came from measuring a mount that already worked: front-down printing, a cage behind the plate, and a rear lip with a 0.4mm flat land." />
+<meta name="robots" content="index, follow" />
+<meta name="author" content="Michael Rooney" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Eight Coupons to Hold One Keystone — Michael Rooney" />
+<meta property="og:description" content="Eight test prints to make a keystone jack click, sit flush and hold — and why measuring a working part beat copying reference panels." />
+<meta property="og:url" content="https://michaelrooney.dev/work/leftfootlabs/journal/12-13-2026.html" />
+<meta property="og:site_name" content="Michael Rooney" />
+<meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+<meta property="og:image:alt" content="Michael Rooney — IT Systems and Network Infrastructure, dark portfolio card" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Eight Coupons to Hold One Keystone — Michael Rooney" />
+<meta name="twitter:description" content="Why the first faceplate's keystones failed, what a working mount revealed, and how one rear lip was tuned a millimetre at a time." />
+<meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+<meta name="twitter:image:alt" content="Michael Rooney — IT Systems and Network Infrastructure, dark portfolio card" />
+<link rel="canonical" href="https://michaelrooney.dev/work/leftfootlabs/journal/12-13-2026.html" />
+<link rel="icon" type="image/svg+xml" href="../../../img/favicon/favicon.svg" />
+<link rel="stylesheet" href="../../../css/styles.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Eight Coupons to Hold One Keystone",
+  "description": "Getting a keystone jack to click into a 3D-printed faceplate, sit flush, hold firm and still come out took eight test prints. The design that works came from measuring a mount that already worked: front-down printing, a cage behind the plate, and a rear lip with a 0.4mm flat land.",
+  "datePublished": "2026-12-13",
+  "url": "https://michaelrooney.dev/work/leftfootlabs/journal/12-13-2026.html",
+  "author": { "@type": "Person", "name": "Michael Rooney", "url": "https://michaelrooney.dev" }
+}
+</script>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header>
+  <nav class="nav" role="navigation" aria-label="Primary">
+    <a href="../../../index.html" class="logo" aria-label="Home">MR</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+      <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+    </button>
+    <ul id="primary-nav">
+      <li><a href="../../../portfolio-showcase.html" data-section="work">Work</a></li>
+      <li><a href="../../../index.html#about">About</a></li>
+      <li><a href="../../../journal.html" class="active">Journal</a></li>
+      <li><a href="../../../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+      <a href="../leftfootlabs-index.html" class="back-link reveal">← Back to leftfootLabs</a>
+  <article>
+    <header class="entry-header reveal">
+      <div class="entry-meta">
+        <time datetime="12-13-2026">December 13, 2026</time>
+        <span class="tag tag-projects">Projects</span>
+        <span class="tag tag-learning">Learning</span>
+      </div>
+      <h1>Eight Coupons to Hold One Keystone</h1>
+    </header>
+    <div class="prose">
+      <p>
+        The test print that ended the
+        <a href="12-12-2026b.html" class="prose-link">last entry</a>
+        answered half its question. The faceplate slid into the tray and
+        seated flush. The keystone jacks did not: the openings were too
+        small, and the thinned pocket around them printed as a mess of
+        loose strands. Getting a jack to click in, sit flush, hold firm and
+        still come back out took eight printed coupons. The design that
+        works came from measuring a part that already worked, not from
+        copying panels that worked for someone else.
+      </p>
+
+      <h2>Why the first faceplate failed</h2>
+      <p>
+        The opening was cut to exactly the jack's body size, 14.5 &times;
+        16mm, with no room to spare. Every reference panel I measured
+        afterwards was about half a millimetre larger. The bigger problem
+        was printing. The faceplate printed back-side down, so the thin
+        panel that the jack clips behind was printed in mid-air across a
+        pocket. A bridge needs solid ground at both ends, and the jack
+        openings cut straight through it. Every strand had nothing to land
+        on.
+      </p>
+
+      <h2>Copying a working panel isn't the same as fitting your jack</h2>
+      <p>
+        The next four coupons borrowed from published
+        <a href="https://en.wikipedia.org/wiki/Keystone_module" class="prose-link" target="_blank" rel="noopener noreferrer">keystone</a>
+        panels. A 16-port panel's 45&deg; sloped openings printed cleanly,
+        but jacks pulled straight out, because the latch had no square edge
+        to hook on. An opening copied from my M920q mount held the jack, but
+        it rocked. A blend of the two fitted but never clicked. Each one
+        was a reasonable guess. None was built around the jack I actually
+        use.
+      </p>
+
+      <h2>The answer was already in the rack</h2>
+      <p>
+        My mini-PC mount holds the same jacks firmly, so I measured its 3D
+        file through its full depth instead of just its front face, the
+        same lesson as
+        <a href="09-14-2026d.html" class="prose-link">measuring from the mesh rather than a screenshot</a>.
+        Three things were different from every coupon so far:
+      </p>
+      <ul>
+        <li>It prints <strong>front-face down</strong>, so every cavity grows upward and nothing bridges.</li>
+        <li>Behind the plate there is a <strong>cage about 10mm deep</strong> around the jacks, roughly double the plate.</li>
+        <li>Inside that cage, a <strong>rear lip</strong> sits about 8.5mm behind the face. The jack is held at two planes, front and back, so it can't rock.</li>
+      </ul>
+      <p>
+        The first coupon copying that held the jack snug and flush. It also
+        broke a lip on the way out.
+      </p>
+
+      <h2>Tuning one lip, one millimetre at a time</h2>
+      <p>
+        The rear lip turned out to be the real catch: the jack hooks behind
+        its back face. Four prints tuned it:
+      </p>
+      <ul>
+        <li><strong>A square lip</strong> held tight and snapped off along its layer lines when the jack was pulled.</li>
+        <li><strong>A 45&deg; ramp</strong> printed stronger and released more easily, but making room for it moved the back face 1mm deeper, and the jack sat 1mm recessed.</li>
+        <li><strong>A ramp ending right at the back face</strong> fixed flushness but left nothing flat to hook, and the jack came out too easily.</li>
+        <li><strong>A steeper ramp with a 0.4mm flat land</strong> at the back face held: snug, removable, and it doesn't push back when a cable goes in.</li>
+      </ul>
+      <p>
+        Three of those prints were A/B tests: two variants on one coupon, so
+        one print answered one question. Dropping the latch-side lip
+        entirely was one of them; that jack fell out.
+      </p>
+
+      <h2>Deeper only where it has to be</h2>
+      <p>
+        The cage doesn't make the whole faceplate thicker. It wraps the
+        keystones only, and the rest of the plate, device openings
+        included, stays 5mm. It doesn't cost depth either, since a keystone
+        jack already reaches about 30mm behind the plate. It does cost
+        width for the cage walls: my M920q layout would end about 1.2mm from
+        the 208mm face's edge instead of the 2.5mm the planner requires.
+        That's the next thing to settle.
+      </p>
+      <p>
+        Printing front-down has its own cost: the tabs that slide into the
+        tray now hang in the air and need a small support. A support under
+        two tabs is a better trade than a keystone that wobbles.
+      </p>
+
+      <p class="callout">
+        None of this is in the planner yet. One more coupon checks the cage
+        next to a device opening, and then the generator changes: front-down
+        geometry, a cage per keystone group, and catalog widths that include
+        the cage.
+      </p>
+
+      <h2>How it was checked</h2>
+      <p>
+        Every coupon was checked as a closed, printable mesh before it went
+        to the printer, and cut in cross-section to confirm the profile
+        matched the intent. That check caught a set of open edges on the
+        last coupon before it printed. Each print was then tested by hand
+        with a real CAT6A jack: does it click, does it sit flush, does it
+        hold when a cable goes in, and can it come out without breaking
+        anything. The settled numbers are written down as a spec, so the
+        planner work starts from measurements rather than memory.
+      </p>
+    </div>
+    <nav class="entry-nav" aria-label="Entry navigation">
+      <span></span>
+      <a href="12-12-2026b.html">← Previous: The Mount in My Rack Disagreed With the Planner</a>
+      <a href="12-14-2026.html">Next: From Ten Test Prints to One Download →</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+
+<footer role="contentinfo">
+  <span>© 2026 Michael Rooney</span>
+  <span>
+    <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+      <img src="../../../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+    </a>
+  </span>
+  <span>Front-End Developer</span>
+</footer>
+
+<script src="../../../js/main.js" defer></script>
+</body>
+</html>
