@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Out-of-Band Access That Doesn&#x27;t Need My Firewall — Michael Rooney</title>
+  <meta name="description" content="I built remote access to my network node that survives a firewall outage: a small Tailscale container on the ISP router&#x27;s side, a host address guarded by nftables, and IP forwarding switched off first. Then I shut the firewall down and started it again from my phone over 5G." />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Michael Rooney" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Out-of-Band Access That Doesn&#x27;t Need My Firewall — Michael Rooney" />
+  <meta property="og:description" content="A jump box outside the firewall, a guard on the host, and a real test: firewall off, recovered from my phone over 5G." />
+  <meta property="og:url" content="https://michaelrooney.dev/journal/12-15-2026b.html" />
+  <meta property="og:site_name" content="Michael Rooney" />
+  <meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta property="og:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Out-of-Band Access That Doesn&#x27;t Need My Firewall — Michael Rooney" />
+  <meta name="twitter:description" content="A jump box outside the firewall, a guard on the host, and a real test: firewall off, recovered from my phone over 5G." />
+  <meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta name="twitter:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <link rel="canonical" href="https://michaelrooney.dev/journal/12-15-2026b.html" />
+  <link rel="icon" type="image/svg+xml" href="../img/favicon/favicon.svg" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Out-of-Band Access That Doesn't Need My Firewall",
+    "description": "I built remote access to my network node that survives a firewall outage: a small Tailscale container on the ISP router's side, a host address guarded by nftables, and IP forwarding switched off first. Then I shut the firewall down and started it again from my phone over 5G.",
+    "datePublished": "2026-12-15",
+    "url": "https://michaelrooney.dev/journal/12-15-2026b.html",
+    "author": {
+      "@type": "Person",
+      "name": "Michael Rooney",
+      "url": "https://michaelrooney.dev"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <nav class="nav" role="navigation" aria-label="Primary">
+      <a href="../index.html" class="logo" aria-label="Home">MR</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+      </button>
+      <ul id="primary-nav">
+        <li><a href="../portfolio-showcase.html" data-section="work">Work</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../journal.html" class="active">Journal</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <a href="../journal.html" class="back-link reveal">← Back to Journal</a>
+
+    <article>
+      <header class="entry-header reveal">
+        <div class="entry-meta">
+          <time datetime="12-15-2026">December 15, 2026</time>
+          <span class="tag tag-homelab">Homelab</span>
+          <span class="tag tag-learning">Learning</span>
+        </div>
+        <h1>Out-of-Band Access That Doesn&#x27;t Need My Firewall</h1>
+      </header>
+
+      <div class="prose">
+
+        <p>
+          The same evening my firewall took my remote access down with it, I
+          built remote access that doesn't need the firewall at all. Then I
+          proved it the only way that counts: I shut the firewall down on
+          purpose and started it again from my phone over 5G, without touching
+          the lab network.
+        </p>
+
+        <h2>Using the network I hadn't known was there</h2>
+
+        <p>
+          My lab sits behind OPNsense, and OPNsense sits behind my ISP's
+          router, which runs its own household network. As I found out
+          <a href="12-15-2026.html" class="prose-link">earlier the same day</a>,
+          that network exists and has its own route to the internet. Anything
+          connected there keeps working when OPNsense is down.
+        </p>
+
+        <p>
+          So the out-of-band box lives there. It's a tiny container on the
+          network node, named <code>oob</code>, with exactly one network
+          connection: the bridge that carries OPNsense's WAN link to the ISP
+          router. It has no connection to the lab network at all. It runs
+          Tailscale and nothing else, and its SSH server is switched off, so
+          the only way in is Tailscale's own SSH. The network node's host also
+          got an address on that side, with no gateway, so <code>oob</code>
+          has something to connect to.
+        </p>
+
+        <p>
+          The recovery path is three hops: phone to <code>oob</code> over
+          Tailscale, <code>oob</code> to the host over the ISP router's
+          network, then <code>qm start 100</code> to start the firewall VM.
+        </p>
+
+        <h2>Two designs I ruled out</h2>
+
+        <p>
+          The first was a device plugged into both the ISP router and the lab
+          switch. It would work, but it would also be a second way into the
+          lab that skips the firewall entirely. That is exactly the kind of
+          gap I've spent weeks closing.
+        </p>
+
+        <p>
+          The second was giving the host a backup default route through the
+          ISP router. That sounds like automatic failover, but Linux doesn't
+          drop a route because the router at the other end has died; it keeps
+          sending traffic to the dead firewall. A failover that needs a person
+          to switch it isn't one.
+        </p>
+
+        <h2>The setting that would have opened a hole</h2>
+
+        <p>
+          Before giving the host its new address, I checked whether it would
+          forward traffic between networks. It would. IP forwarding was on,
+          set by a file Tailscale's installer had left behind, even though
+          that host never needed it. On its own that was harmless. But a host
+          with forwarding on and an address on both sides of the firewall is
+          a router around the firewall: any device on the household network
+          could have sent traffic through it into the lab.
+        </p>
+
+        <p>
+          The Ansible playbook I wrote for this turns forwarding off before
+          anything else, and that is why the order of the steps mattered: the
+          playbook ran first, and the address went on afterwards.
+        </p>
+
+        <h2>A guard on the door to the host, and nothing else</h2>
+
+        <p>
+          The host's new address is reachable from every device in the
+          house, so the playbook also installs a small nftables rule set. It
+          looks only at traffic addressed to the host itself that arrives from
+          the ISP side. Replies to the host's own connections are allowed. SSH
+          and the Proxmox web port are allowed from <code>oob</code>'s address.
+          Everything else is dropped.
+        </p>
+
+        <p>
+          Two details there came from thinking about how it could go wrong.
+          The guard never filters traffic passing through the host, because
+          OPNsense's own internet traffic crosses that same bridge, and a
+          broad rule in the wrong place could take the whole network down. It
+          also loads from its own small service, not the standard nftables
+          service, whose default config starts by wiping every existing rule,
+          including the ones Proxmox's firewall depends on. On top of that,
+          the host only accepts <code>oob</code>'s SSH key from
+          <code>oob</code>'s own address.
+        </p>
+
+        <h2>Testing both directions, then the real thing</h2>
+
+        <p>
+          From <code>oob</code>, an SSH connection to the host listed the
+          virtual machines, and the guard's accept counter showed exactly one
+          new connection. From my laptop on the household Wi-Fi, connections
+          to the same two ports failed, and so did ping. The drop counter
+          climbed from 66 to 401. Most of that was ordinary household network
+          chatter, which gets dropped too.
+        </p>
+
+        <p>
+          Then the test that matters. I shut down the firewall VM, so the lab
+          had no gateway and no Wi-Fi. On my phone, on 5G, I opened an SSH
+          app, connected to <code>oob</code> through Tailscale, and ran
+          <code>qm start 100</code> on the host. It printed nothing, which is
+          what success looks like. <code>qm status 100</code> said
+          <code>running</code>, and a minute later the lab was back.
+        </p>
+
+        <p class="callout">
+          A recovery test only counts if the only way it can pass is through
+          the path you're testing.
+        </p>
+
+        <h2>What it costs</h2>
+
+        <p>
+          One more small machine to look after, and it lives outside the
+          firewall, where my monitoring on the lab network can't see it. It
+          needs keeping patched, and its Tailscale key is set not to expire,
+          because an expired key would fail without warning on the one day I
+          need it. That's a fair price for not needing a monitor and keyboard
+          next time.
+        </p>
+
+        <h2>Further reading</h2>
+
+        <ul>
+          <li><a href="04-23-2026b.html" class="prose-link">Never Locked Out Again</a>: the April version of this, and why it didn't hold.</li>
+          <li><a href="12-04-2026.html" class="prose-link">Locking Down My AI Agent Without Cutting It Off</a>: more on deciding exactly what a machine is allowed to reach.</li>
+          <li><a href="https://pve.proxmox.com/wiki/Network_Configuration" target="_blank" rel="noopener noreferrer" class="prose-link">Proxmox VE network configuration</a>: Linux bridges and how Proxmox manages them.</li>
+          <li><a href="https://wiki.nftables.org/wiki-nftables/index.php/Netfilter_hooks" target="_blank" rel="noopener noreferrer" class="prose-link">Netfilter hooks</a>: why an input rule never sees traffic that's only passing through.</li>
+          <li><a href="https://tailscale.com/kb/1193/tailscale-ssh" target="_blank" rel="noopener noreferrer" class="prose-link">Tailscale SSH</a>: logging in over the tailnet without running an SSH server.</li>
+        </ul>
+
+      </div>
+
+      <nav class="entry-nav" aria-label="Entry navigation">
+        <span></span>
+        <a href="12-15-2026.html" class="prose-link">← Previous: 12-15-2026 Entry</a>
+        <span></span>
+      </nav>
+    </article>
+  </main>
+
+  <footer role="contentinfo">
+    <span>© 2026 Michael Rooney</span>
+    <span>
+      <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+        <img src="../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+      </a>
+    </span>
+    <span>Front-End Developer</span>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

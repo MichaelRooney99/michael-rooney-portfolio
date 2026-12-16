@@ -285,12 +285,21 @@
 
           <p>
             The WAN technology in use here is a standard cable broadband connection.
-            OPNsense sits behind the ISP router with no double NAT — the ISP router
-            is in bridge mode, making OPNsense the true network edge. Cloudflare DDNS
+            OPNsense sits behind the ISP router, which routes and does its own NAT,
+            so the lab is double NAT. The ISP router forwards unsolicited traffic to
+            OPNsense as its DMZ host, which makes it behave almost like single NAT
+            in practice. Cloudflare DDNS
             tracks the public IP and updates DNS records automatically when it changes,
             which is exactly the problem SD-WAN solves at enterprise scale: making
             connectivity stable and manageable regardless of what the underlying
             circuits are doing.
+          </p>
+
+          <p class="callout">
+            Correction (December 15, 2026): this page originally said the ISP router
+            was in bridge mode with no double NAT. It isn't: OPNsense's WAN has a
+            private address behind the ISP router, with OPNsense as its DMZ host. See
+            <a href="12-15-2026.html" class="prose-link">My Backup Access Failed the Test I Wrote for It in April</a>.
           </p>
 
           <p>

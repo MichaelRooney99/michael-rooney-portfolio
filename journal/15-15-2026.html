@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Backup Access Failed the Test I Wrote for It in April — Michael Rooney</title>
+  <meta name="description" content="In April I wrote that a backup access method which fails with the thing it backs up isn&#x27;t a backup, then built exactly that. A firewall update exposed it today, and two more facts in my notes fell the same day: no double NAT, and NIC passthrough." />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Michael Rooney" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="My Backup Access Failed the Test I Wrote for It in April — Michael Rooney" />
+  <meta property="og:description" content="A firewall outage proved my out-of-band access depended on the firewall. Two more facts in my notes turned out false the same day." />
+  <meta property="og:url" content="https://michaelrooney.dev/journal/12-15-2026.html" />
+  <meta property="og:site_name" content="Michael Rooney" />
+  <meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta property="og:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="My Backup Access Failed the Test I Wrote for It in April — Michael Rooney" />
+  <meta name="twitter:description" content="A firewall outage proved my out-of-band access depended on the firewall. Two more facts in my notes turned out false the same day." />
+  <meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta name="twitter:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <link rel="canonical" href="https://michaelrooney.dev/journal/12-15-2026.html" />
+  <link rel="icon" type="image/svg+xml" href="../img/favicon/favicon.svg" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "My Backup Access Failed the Test I Wrote for It in April",
+    "description": "In April I wrote that a backup access method which fails with the thing it backs up isn't a backup, then built exactly that. A firewall update exposed it today, and two more facts in my notes fell the same day: no double NAT, and NIC passthrough.",
+    "datePublished": "2026-12-15",
+    "url": "https://michaelrooney.dev/journal/12-15-2026.html",
+    "author": {
+      "@type": "Person",
+      "name": "Michael Rooney",
+      "url": "https://michaelrooney.dev"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <nav class="nav" role="navigation" aria-label="Primary">
+      <a href="../index.html" class="logo" aria-label="Home">MR</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+      </button>
+      <ul id="primary-nav">
+        <li><a href="../portfolio-showcase.html" data-section="work">Work</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../journal.html" class="active">Journal</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <a href="../journal.html" class="back-link reveal">← Back to Journal</a>
+
+    <article>
+      <header class="entry-header reveal">
+        <div class="entry-meta">
+          <time datetime="12-15-2026">December 15, 2026</time>
+          <span class="tag tag-homelab">Homelab</span>
+          <span class="tag tag-learning">Learning</span>
+          <span class="tag tag-reflection">Reflection</span>
+        </div>
+        <h1>My Backup Access Failed the Test I Wrote for It in April</h1>
+      </header>
+
+      <div class="prose">
+
+        <p>
+          In April I set this apart as a callout in a journal entry about getting
+          locked out of my own network: a backup access method that fails
+          at the same time as the thing it's backing up isn't a backup.
+          Then I installed Tailscale on my Proxmox host and called it my
+          out-of-band access. Today my firewall didn't come back from an
+          update, and that access failed in exactly the way the sentence
+          warned about. I recovered with a monitor and keyboard, the same
+          way I did in April.
+        </p>
+
+        <p>
+          It wasn't the only thing I had wrong. By the end of the day, three
+          statements written in my notes as facts had turned out to be false.
+          This entry is about how that happened, because the assumptions
+          themselves are more useful to me than the fixes.
+        </p>
+
+        <h2>Three things I believed</h2>
+
+        <p>
+          My infrastructure notes said three things with no hedging at all.
+          The Tailscale install on the network node "survives OPNsense down".
+          The ISP router is in bridge mode, so there's no double NAT. And
+          OPNsense gets its network cards through PCI passthrough. One of my
+          <a href="n10-009-02.html" class="prose-link">Network+ study notes</a>
+          even repeated the double NAT claim as an example of how my lab
+          works.
+        </p>
+
+        <p>
+          None of them had ever been tested. Each was true in the sense that
+          I'd intended it, or set something up with that goal, and then
+          written it down. Writing it down is what made it feel settled.
+        </p>
+
+        <h2>Starting with the firewall's own counters</h2>
+
+        <p>
+          The day began as a cleanup: walking through a list of small
+          documentation mismatches and checking each against the live system.
+          OPNsense has an Inspect view that shows how many packets each rule
+          has actually matched, and that view did most of the work.
+        </p>
+
+        <p>
+          A rule meant to allow Prometheus to scrape my isolated backup node
+          had matched zero packets, because it was set to the wrong direction.
+          A rule for Tailscale's direct connections had matched zero, because
+          the traffic it was written for can't arrive on that interface. And
+          a rule I'd recently written off as redundant, the one allowing
+          Ansible to reach that node, sat at zero until I ran a single
+          Ansible ping, then jumped to 184. It wasn't redundant. It was the
+          rule doing the work.
+        </p>
+
+        <p class="callout">
+          A rule list tells you what you intended. The counter tells you
+          what happened.
+        </p>
+
+        <h2>The outage that tested the first assumption</h2>
+
+        <p>
+          To install a small plugin, OPNsense needed a firmware update, and
+          the update reboots the router. It didn't come back up on its own.
+          I picked up my phone, turned Wi-Fi off, and opened Tailscale over
+          cellular. The exit node on my main cluster node was offline. The
+          Tailscale install on the network node's host, the one my notes
+          called out-of-band, was unreachable too. So I went and got the
+          monitor and keyboard.
+        </p>
+
+        <p>
+          The reason is simple once you look at the routing table. Every one
+          of those Tailscale nodes lives on my lab network, and the only way
+          off that network is the firewall. Back in April I moved the exit
+          node to a different machine to get it out of the firewall's failure
+          domain. Moving it to another machine didn't change the fact that it
+          still routed through the same firewall. The host install had the
+          same problem from the day I set it up: its only default route
+          points at OPNsense. Neither could have survived. I'd just never
+          turned the firewall off to find out.
+        </p>
+
+        <p class="callout">
+          Moving something to another machine doesn't move it out of a
+          failure domain if it still depends on the same thing.
+        </p>
+
+        <h2>The assumption underneath: there was a network I didn't know about</h2>
+
+        <p>
+          While working out a fix, I noticed OPNsense's WAN address:
+          192.168.1.176. That's a private address. A router in bridge mode
+          would have handed OPNsense my public IP. Mine doesn't, because my
+          ISP's router is routing and doing its own NAT, with OPNsense set
+          as its DMZ host. That's double NAT. The DMZ setting forwards
+          everything unsolicited straight to OPNsense, so in day-to-day use it
+          behaves almost like single NAT, which is how "no double NAT" got
+          into my notes and stayed there.
+        </p>
+
+        <p>
+          This one mattered more than it sounds. Believing there was nothing
+          between OPNsense and the internet meant I never looked for a path
+          there. That household network in front of the firewall is exactly
+          what made real out-of-band access possible, and I built it the same
+          evening. That's the
+          <a href="12-15-2026b.html" class="prose-link">next entry</a>.
+        </p>
+
+        <p>
+          The third belief fell over the same afternoon. Once Proxmox could
+          talk to the OPNsense VM through its guest agent, it listed the
+          network interfaces as <code>vtnet0</code> to <code>vtnet2</code>.
+          Those are FreeBSD's names for virtual network cards. A passed-through
+          card would appear under its real driver's name. The VM's hardware
+          page confirmed it: three Linux bridges, no passthrough at all. Two
+          older entries here had used "NIC passthrough" to explain an odd
+          networking quirk on that node. The quirk was real, but that
+          explanation can't be, so I've added correction notes to both and to
+          the other pages that repeated these claims.
+        </p>
+
+        <h2>Why it was upsetting, and why I'm glad anyway</h2>
+
+        <p>
+          Finding this out was not fun. The outage itself was stressful, and
+          realizing that a sentence I'd written so confidently in April
+          described the thing I had then built was worse. But the alternative
+          was to keep believing it. These notes aren't just for me: they're
+          what I check before every change, and they're what my local AI
+          agent reads to answer questions about the lab. A wrong fact there
+          doesn't stay put. It gets repeated with confidence by everything
+          that reads it.
+        </p>
+
+        <h2>What changes</h2>
+
+        <p>
+          A claim about how my network behaves now needs a test that could
+          only pass if the claim is true, written down next to it. For a
+          recovery path, that means breaking the thing it recovers from and
+          recovering for real. That is the same lesson as
+          <a href="12-14-2026.html" class="prose-link">yesterday's exit node test, which never used the tailnet</a>,
+          and the same one as
+          <a href="12-04-2026b.html" class="prose-link">the firewall that had quietly stopped logging</a>.
+          Three entries in under two weeks point the same way, so I'm treating it
+          as a habit to build rather than a one-off mistake.
+        </p>
+
+        <h2>Further reading</h2>
+
+        <ul>
+          <li><a href="04-23-2026b.html" class="prose-link">Never Locked Out Again</a>: the April entry with the sentence this one is about, now with a correction note.</li>
+          <li><a href="04-23-2026.html" class="prose-link">The VM That Wouldn't Start</a>: the first time OPNsense took the network down.</li>
+          <li><a href="https://tailscale.com/blog/how-nat-traversal-works" target="_blank" rel="noopener noreferrer" class="prose-link">How NAT traversal works</a>: why Tailscale connects without port forwarding, even through double NAT.</li>
+          <li><a href="https://docs.opnsense.org/manual/firewall.html" target="_blank" rel="noopener noreferrer" class="prose-link">OPNsense firewall rules</a>: rule direction, evaluation order and the Inspect view.</li>
+        </ul>
+
+      </div>
+
+      <nav class="entry-nav" aria-label="Entry navigation">
+        <span></span>
+        <a href="12-14-2026b.html" class="prose-link">← Previous: 12-14-2026b Entry</a>
+        <a href="12-15-2026b.html" class="prose-link">Next: 12-15-2026b Entry →</a>
+        <span></span>
+      </nav>
+    </article>
+  </main>
+
+  <footer role="contentinfo">
+    <span>© 2026 Michael Rooney</span>
+    <span>
+      <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+        <img src="../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+      </a>
+    </span>
+    <span>Front-End Developer</span>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

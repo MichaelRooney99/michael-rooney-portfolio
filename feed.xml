@@ -5,8 +5,22 @@
     <link>https://michaelrooney.dev/journal.html</link>
     <description>Homelabbing, certifications, front-end development, and the process of transitioning into tech — documented as it happens.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 15 Dec 2026 03:07:41 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 03:17:19 GMT</lastBuildDate>
     <atom:link href="https://michaelrooney.dev/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>My Backup Access Failed the Test I Wrote for It in April</title>
+      <link>https://michaelrooney.dev/journal/12-15-2026.html</link>
+      <guid isPermaLink="true">https://michaelrooney.dev/journal/12-15-2026.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[A firewall outage proved my out-of-band access depended on the firewall. Two more facts in my notes turned out false the same day.]]></description>
+    </item>
+    <item>
+      <title>Out-of-Band Access That Doesn't Need My Firewall</title>
+      <link>https://michaelrooney.dev/journal/12-15-2026b.html</link>
+      <guid isPermaLink="true">https://michaelrooney.dev/journal/12-15-2026b.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[A jump box outside the firewall, a guard on the host, and a real test: firewall off, recovered from my phone over 5G.]]></description>
+    </item>
     <item>
       <title>A Dry Run Said 'Changed.' The Database Wasn't Ready.</title>
       <link>https://michaelrooney.dev/journal/12-14-2026b.html</link>

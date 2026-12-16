@@ -197,8 +197,12 @@
           <div class="tour-section">
             <h2>OPNsense — Router and Firewall</h2>
             <p>
-              OPNsense runs as a VM on the network node with direct NIC
-              passthrough. It handles routing, firewall rules, DHCP,
+              OPNsense runs as a VM on the network node, with the
+              node's network cards bridged into it. (Correction,
+              December 15, 2026: this originally said NIC passthrough;
+              the cards are bridged, not passed through. See
+              <a href="12-15-2026.html" class="prose-link">this entry</a>.)
+              It handles routing, firewall rules, DHCP,
               and local DNS resolution via Unbound. All inter-VLAN
               traffic is routed and filtered here — devices on the
               isolated VLAN can reach the internet but are blocked
