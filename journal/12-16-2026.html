@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Deploy That Wasn&#x27;t in My Firewall Log — Michael Rooney</title>
+  <meta name="description" content="I isolated my lab&#x27;s VLAN in both directions by logging real traffic first. A day of logs showed seven flows and missed the most important one: my CD pipelines, whose health checks cross the firewall too. Then I tested both directions." />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Michael Rooney" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="The Deploy That Wasn&#x27;t in My Firewall Log — Michael Rooney" />
+  <meta property="og:description" content="A day of firewall logs built my allowlist, and missed the deploy pipeline. Running it on purpose found the rule I needed." />
+  <meta property="og:url" content="https://michaelrooney.dev/journal/12-16-2026.html" />
+  <meta property="og:site_name" content="Michael Rooney" />
+  <meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta property="og:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Deploy That Wasn&#x27;t in My Firewall Log — Michael Rooney" />
+  <meta name="twitter:description" content="A day of firewall logs built my allowlist, and missed the deploy pipeline. Running it on purpose found the rule I needed." />
+  <meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta name="twitter:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <link rel="canonical" href="https://michaelrooney.dev/journal/12-16-2026.html" />
+  <link rel="icon" type="image/svg+xml" href="../img/favicon/favicon.svg" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "The Deploy That Wasn't in My Firewall Log",
+    "description": "I isolated my lab's VLAN in both directions by logging real traffic first. A day of logs showed seven flows and missed the most important one: my CD pipelines, whose health checks cross the firewall too. Then I tested both directions.",
+    "datePublished": "2026-12-16",
+    "url": "https://michaelrooney.dev/journal/12-16-2026.html",
+    "author": {
+      "@type": "Person",
+      "name": "Michael Rooney",
+      "url": "https://michaelrooney.dev"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <nav class="nav" role="navigation" aria-label="Primary">
+      <a href="../index.html" class="logo" aria-label="Home">MR</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+      </button>
+      <ul id="primary-nav">
+        <li><a href="../portfolio-showcase.html" data-section="work">Work</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../journal.html" class="active">Journal</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <a href="../journal.html" class="back-link reveal">← Back to Journal</a>
+
+    <article>
+      <header class="entry-header reveal">
+        <div class="entry-meta">
+          <time datetime="12-16-2026">December 16, 2026</time>
+          <span class="tag tag-homelab">Homelab</span>
+          <span class="tag tag-learning">Learning</span>
+        </div>
+        <h1>The Deploy That Wasn&#x27;t in My Firewall Log</h1>
+      </header>
+
+      <div class="prose">
+        <p>
+          My isolated lab network is now isolated in both directions, and the
+          most important rule in it is one that a full day of firewall logs
+          never showed me. The logs listed seven kinds of connection from my
+          main network into the isolated one. They didn't include my
+          deployment pipelines, because I hadn't deployed anything that day.
+          If I'd built the block from the log alone, the next push to either
+          app would have failed.
+        </p>
+
+        <h2>Isolation that only went one way</h2>
+
+        <p>
+          VLAN 20 holds my backup node, the capstone status page and Rack
+          Planner. Devices there could only reach the main network through a
+          short list of firewall exceptions. The other direction had no
+          limits: any machine on the main network could open any connection
+          into VLAN 20, because the firewall's default rule allows everything
+          that starts on the main network. I'd confirmed that two days ago,
+          in the same week as
+          <a href="12-15-2026.html" class="prose-link">finding three other things my notes had wrong</a>,
+          and decided to close it.
+        </p>
+
+        <h2>Log first, block second</h2>
+
+        <p>
+          The safe way to tighten a firewall is to find out what really uses
+          the path before blocking it. So I added a temporary rule that allowed
+          exactly what was already allowed, with logging switched on, and left
+          it for about a day. Every new connection from the main network into
+          VLAN 20 got written down.
+        </p>
+
+        <p>
+          The firewall's live log view only shows the most recent entries, so
+          I summarized the log files themselves with a one-line
+          <code>awk</code> command that picked out the source, destination,
+          protocol and port of each logged connection and counted them. Seven
+          flows came back. Zabbix checking the backup node's agent, Prometheus
+          scraping two exporters, my reverse proxy, my dashboard's widgets, and
+          my own laptop.
+        </p>
+
+        <p>
+          One count looked wrong. Prometheus had opened 31,964 connections to
+          one exporter and only 5 to the other, although it scrapes both on the
+          same schedule. The difference turned out to be keep-alive: one
+          exporter's connections stay open between scrapes, so the log only
+          sees a new connection now and then. A low count wasn't a missing
+          flow.
+        </p>
+
+        <h2>The deploy that wasn't in the log</h2>
+
+        <p>
+          A log only shows what happened while you were watching. My CD
+          pipelines run when I push code, and I hadn't pushed anything that
+          day. So I ran a Rack Planner deploy on purpose, and three new lines
+          appeared: my Ansible control node reaching the app on SSH, and on
+          two more ports I hadn't expected.
+        </p>
+
+        <p>
+          Those two ports were the deploy's own health checks. In my playbooks,
+          the checks that confirm a deploy worked run on the control node
+          itself, not on the app's server, so their traffic crosses the
+          firewall like anything else. I read the capstone playbook to find
+          its two equivalents instead of waiting for them to show up. Without
+          those rules, the block would have let each deploy copy its files and
+          then fail its own health check, and my pipeline would have tried to
+          roll back a perfectly good release.
+        </p>
+
+        <p class="callout">
+          A log shows what happened while you were watching. Some traffic
+          only happens when you do something, so do it on purpose before you
+          block.
+        </p>
+
+        <h2>Building it</h2>
+
+        <p>
+          Every host and port set got a named alias, so the rules read like
+          sentences: the Ansible control node to the capstone VM on the
+          capstone check ports. Then came one pass rule per real flow, all TCP,
+          and below them a rule that rejects everything else from the main
+          network into VLAN 20 and logs it. I chose reject over a silent block
+          so that anything I'd forgotten would fail straight away with
+          "connection refused" instead of hanging until it timed out.
+        </p>
+
+        <p>
+          Reviewing the rules before applying them caught three mistakes of my
+          own. One port alias had picked up a network alias name when I copied
+          it from an older one. The Zabbix rule allowed UDP that nothing uses.
+          And the new reject rule wasn't logging. None of them would have
+          shown up as an error. They'd have been quiet problems for later.
+        </p>
+
+        <h2>Testing both directions</h2>
+
+        <p>
+          After applying, both deploys finished green, with their rules'
+          counters climbing. Prometheus showed both targets up, Zabbix showed
+          the node available, the dashboard widgets loaded, and my laptop
+          still reached the node's web interface.
+        </p>
+
+        <p>
+          The other half of the test mattered just as much. From a server
+          that isn't on the list, a connection to the backup node's SSH port
+          came back "connection refused" instantly. That one result proves the
+          block works: the node's SSH server is definitely listening, because
+          Ansible had just used it, so the only thing that could have refused
+          the connection is the new firewall rule.
+        </p>
+
+        <h2>What it changes</h2>
+
+        <p>
+          Anything new that needs to reach VLAN 20 from the main network now
+          needs its own rule, and until it has one it fails loudly, with a log
+          entry that names the rule that stopped it. That's more work than a
+          default allow, but it's work done once, on purpose, with the reason
+          written down next to it.
+        </p>
+
+        <h2>Further reading</h2>
+
+        <ul>
+          <li><a href="08-12-2026.html" class="prose-link">What a Webhook Actually Asks of You</a>: the CD pipeline whose health checks this nearly broke.</li>
+          <li><a href="12-04-2026.html" class="prose-link">Locking Down My AI Agent Without Cutting It Off</a>: the same allow-then-reject pattern, applied to one machine.</li>
+          <li><a href="12-15-2026b.html" class="prose-link">Out-of-Band Access That Doesn't Need My Firewall</a>: the recovery path I'd use if a rule change ever cut me off.</li>
+          <li><a href="https://docs.opnsense.org/manual/aliases.html" target="_blank" rel="noopener noreferrer" class="prose-link">OPNsense aliases</a>: naming hosts and port sets so rules stay readable.</li>
+          <li><a href="https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_delegation.html" target="_blank" rel="noopener noreferrer" class="prose-link">Ansible delegation</a>: why a <code>delegate_to: localhost</code> task runs on the control node.</li>
+        </ul>
+      </div>
+
+      <nav class="entry-nav" aria-label="Entry navigation">
+        <span></span>
+        <a href="12-15-2026b.html" class="prose-link">← Previous: 12-15-2026b Entry</a>
+        <span></span>
+      </nav>
+    </article>
+  </main>
+
+  <footer role="contentinfo">
+    <span>© 2026 Michael Rooney</span>
+    <span>
+      <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+        <img src="../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+      </a>
+    </span>
+    <span>Front-End Developer</span>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>
