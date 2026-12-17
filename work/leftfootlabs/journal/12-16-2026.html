@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mounting a Pi I Don't Own — Michael Rooney</title>
+<meta name="description" content="The first leftfootLabs carrier plate mounts a Raspberry Pi on any tray, anywhere across it, and was proven with a printed stand-in board instead of a real Pi. The same day the catalog gained categories, and other boards were measured from their makers' own CAD files." />
+<meta name="robots" content="index, follow" />
+<meta name="author" content="Michael Rooney" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Mounting a Pi I Don't Own — Michael Rooney" />
+<meta property="og:description" content="A carrier plate that fits anywhere on the tray, a printed stand-in Pi, and boards measured from their makers' CAD files." />
+<meta property="og:url" content="https://michaelrooney.dev/work/leftfootlabs/journal/12-16-2026.html" />
+<meta property="og:site_name" content="Michael Rooney" />
+<meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+<meta property="og:image:alt" content="Michael Rooney — IT Systems and Network Infrastructure, dark portfolio card" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Mounting a Pi I Don't Own — Michael Rooney" />
+<meta name="twitter:description" content="One carrier plate per board, tested with a printed stand-in, and why small printed holes come out small." />
+<meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+<meta name="twitter:image:alt" content="Michael Rooney — IT Systems and Network Infrastructure, dark portfolio card" />
+<link rel="canonical" href="https://michaelrooney.dev/work/leftfootlabs/journal/12-16-2026.html" />
+<link rel="icon" type="image/svg+xml" href="../../../img/favicon/favicon.svg" />
+<link rel="stylesheet" href="../../../css/styles.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Mounting a Pi I Don't Own",
+  "description": "The first leftfootLabs carrier plate mounts a Raspberry Pi on any tray, anywhere across it, and was proven with a printed stand-in board instead of a real Pi. The same day the catalog gained categories, and other boards were measured from their makers' own CAD files.",
+  "datePublished": "2026-12-16",
+  "url": "https://michaelrooney.dev/work/leftfootlabs/journal/12-16-2026.html",
+  "author": { "@type": "Person", "name": "Michael Rooney", "url": "https://michaelrooney.dev" }
+}
+</script>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header>
+  <nav class="nav" role="navigation" aria-label="Primary">
+    <a href="../../../index.html" class="logo" aria-label="Home">MR</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+      <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+    </button>
+    <ul id="primary-nav">
+      <li><a href="../../../portfolio-showcase.html" data-section="work">Work</a></li>
+      <li><a href="../../../index.html#about">About</a></li>
+      <li><a href="../../../journal.html" class="active">Journal</a></li>
+      <li><a href="../../../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+      <a href="../leftfootlabs-index.html" class="back-link reveal">← Back to leftfootLabs</a>
+  <article>
+    <header class="entry-header reveal">
+      <div class="entry-meta">
+        <time datetime="12-16-2026">December 16, 2026</time>
+        <span class="tag tag-projects">Projects</span>
+        <span class="tag tag-learning">Learning</span>
+      </div>
+      <h1>Mounting a Pi I Don't Own</h1>
+    </header>
+    <div class="prose">
+      <p>
+        The grid on every tray now has its first user: a carrier plate for
+        the Raspberry Pi. It bolts to the grid, the board screws to the
+        plate, and the same plate fits any tray at any position across it.
+        I don't own a Pi, so the plate was proven against a printed stand-in
+        board instead. The same day, the catalog gained categories, and
+        other boards were measured from their manufacturers' own CAD files
+        rather than from community models.
+      </p>
+
+      <h2>One plate per board, anywhere on the tray</h2>
+      <p>
+        The plate is the board's outline, 3mm thick, with a standoff under
+        each of the board's four holes. It's screwed to the
+        <a href="12-15-2026.html" class="prose-link">tray's grid</a>
+        through two slots, on the first and third rows of bosses. Each slot
+        is longer than one grid column, so wherever the board sits from side
+        to side, a boss lands inside the slot. Front to back there's nothing
+        to choose: the ports have to meet the faceplate, and the grid rows
+        start in the same place on every tray depth. Together that means a
+        board model needs exactly one plate, whatever tray or position it
+        ends up on.
+      </p>
+      <p>
+        Because the plate never changes with the layout, it isn't generated
+        in the browser like a faceplate. It's built once at build time and
+        served as a download, the way the
+        <a href="12-14-2026.html" class="prose-link">trays are</a>.
+        That turned out to matter. The first attempt used the browser's
+        modelling library and left hundreds of open edges where rounded
+        corners met cut holes. The build-time
+        <a href="https://github.com/elalish/manifold" class="prose-link" target="_blank" rel="noopener noreferrer">Manifold</a>
+        library that already builds the trays always produces a closed
+        solid.
+      </p>
+      <p>
+        The first printed plate lined up with the first and third rows
+        exactly. One change came out of it. Once inserts were pressed in, a
+        slot was too tight whenever a boss sat right at one of its ends. The
+        slots now span two neighbouring bosses edge to edge, 34.7mm.
+      </p>
+
+      <h2>A Pi made of plastic</h2>
+      <p>
+        The stand-in board is the Pi's outline and holes from Raspberry Pi's
+        own
+        <a href="https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-mechanical-drawing.pdf" class="prose-link" target="_blank" rel="noopener noreferrer">mechanical drawing</a>,
+        with a ridge along the port edge so the front is obvious. Its holes
+        sat exactly over the standoffs. But they were tight: an M2 screw only
+        just went through, and the M2.5 a real Pi takes didn't go through at
+        all.
+      </p>
+      <p>
+        Nothing was wrong with the numbers. A printer builds a small circle
+        from short straight segments, and the plastic squeezes slightly
+        inward, so small holes print undersized. A real Pi's holes are
+        drilled. The stand-in now prints its holes 0.3mm larger while the
+        board's data keeps the true 2.7mm, and the second print fitted
+        perfectly. The same lesson moved the tray's insert holes from 4.3 to
+        4.5mm, after pressing a full tray of inserts showed melted plastic
+        gathering unevenly at 4.3. Because these files are sized from real
+        prints, the slicer's hole compensation stays off for them; turning
+        it on would enlarge them twice.
+      </p>
+
+      <h2>Less plastic, more air</h2>
+      <p>
+        A solid plate weighed 18g and blocked air rising through the tray's
+        honeycomb. A first version cut two long windows down the sides; it
+        was lighter, but looked wrong and did nothing useful. The plate now
+        has the leftfootLabs footprint cut through its middle, toes toward
+        the ports, with the tray's own honeycomb everywhere else there's
+        room, and a 2.5mm rib kept around every standoff and slot. It weighs
+        11g. The trays got a second footprint too: a left foot on the
+        outside of each wall and a right foot on the inside, so the walls
+        hold a pair.
+      </p>
+
+      <h2>A catalog you can browse by kind</h2>
+      <p>
+        The catalog had grown long enough that grouping by manufacturer
+        wasn't enough. Devices now belong to a category: PCs, network
+        devices, single-board computers, or miscellaneous. Each category
+        folds open and shut, and a row of links jumps to each one. A search
+        opens every category it matches, and searching "network" finds the
+        whole category. Keystones, which only ever appeared on the Build
+        page, now have a section of their own.
+      </p>
+      <p>
+        Both ZimaBoards joined as PCs. Zima lists their dimensions with the
+        long side first, but the ports are on the short face. Photos and
+        three community rack mounts confirmed it: all three cut their
+        openings in the short face. So the catalog records the short side as
+        the front, as it does for every device.
+      </p>
+
+      <h2>Measuring boards from their makers' own files</h2>
+      <p>
+        Many boards copy the Pi's hole pattern, but not its outline or where
+        the holes sit relative to the ports. Those differences decide where
+        a plate puts a board, so every board needs checking. Community case
+        and rack models helped, but where two of them disagree there's no
+        way to tell which is right. Manufacturer CAD files settle it.
+        Hardkernel's drawings for its
+        <a href="https://wiki.odroid.com/" class="prose-link" target="_blank" rel="noopener noreferrer">ODROID</a>
+        boards are DXF files, which list every hole as exact coordinates,
+        and Orange Pi and Radxa publish full 3D models of their boards as
+        STEP files. A STEP model gives something no drawing has so far:
+        how tall the board's parts stand.
+      </p>
+      <p>
+        That height decides whether a board fits at all. On a plate in a 1U
+        tray, a board has about 29mm above it before the next tray. An
+        Orange Pi Zero 3 stands 13.7mm and a Radxa ROCK 4C+ about 15.6mm,
+        well inside that. The ODROID-H4's connectors reach 35mm, so it
+        can't fit 1U even with no standoffs at all. It joins the list for
+        the two-unit option.
+      </p>
+
+      <p class="callout">
+        Next: making boards placeable in the planner, starting with those
+        that share the Pi's hole pattern, and an insert test for the plate's
+        M2.5 standoffs once the inserts arrive.
+      </p>
+
+      <h2>How it was checked</h2>
+      <p>
+        Frontend tests went to 168 and backend to 95. They check that:
+        the plate is one closed solid with its holes where the board's are;
+        its slots land on a boss at every position across the tray; the
+        footprint cut through it reads as a left foot; every window stays
+        clear of the standoffs; and every device has a category. Placed in
+        a 3D model of the 125mm tray at four positions across it, the plate
+        never overlapped the tray. The categories, links and
+        folding were checked in a browser against an upgraded copy of the
+        live database. On the bench, the plate's rows lined up exactly, the
+        second stand-in fitted, and the grid tray held 12.5 lb shifted side
+        to side.
+      </p>
+    </div>
+    <nav class="entry-nav" aria-label="Entry navigation">
+      <span></span>
+      <a href="12-15-2026.html">← Previous: A Grid Under Every Tray</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+
+<footer role="contentinfo">
+  <span>© 2026 Michael Rooney</span>
+  <span>
+    <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+      <img src="../../../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+    </a>
+  </span>
+  <span>Front-End Developer</span>
+</footer>
+
+<script src="../../../js/main.js" defer></script>
+</body>
+</html>
