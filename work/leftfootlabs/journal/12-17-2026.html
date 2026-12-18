@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Thirteen Boards and a Proud Insert — Michael Rooney</title>
+<meta name="description" content="Single-board computers became placeable in the leftfootLabs Rack Planner: thirteen boards measured from their makers' own models, cable room built into each footprint, faceplate openings cut to each board's ports, and a print list of every part. A printed stand-in tested the whole stack without a real Pi and found two problems." />
+<meta name="robots" content="index, follow" />
+<meta name="author" content="Michael Rooney" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Thirteen Boards and a Proud Insert — Michael Rooney" />
+<meta property="og:description" content="Thirteen boards placeable on one carrier plate, and a printed fit test that found two real problems." />
+<meta property="og:url" content="https://michaelrooney.dev/work/leftfootlabs/journal/12-17-2026.html" />
+<meta property="og:site_name" content="Michael Rooney" />
+<meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+<meta property="og:image:alt" content="Michael Rooney — IT Systems and Network Infrastructure, dark portfolio card" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Thirteen Boards and a Proud Insert — Michael Rooney" />
+<meta name="twitter:description" content="Boards in the planner, a stand-in with a Pi 5's ports, and why the plate no longer sits on its inserts." />
+<meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+<meta name="twitter:image:alt" content="Michael Rooney — IT Systems and Network Infrastructure, dark portfolio card" />
+<link rel="canonical" href="https://michaelrooney.dev/work/leftfootlabs/journal/12-17-2026.html" />
+<link rel="icon" type="image/svg+xml" href="../../../img/favicon/favicon.svg" />
+<link rel="stylesheet" href="../../../css/styles.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Thirteen Boards and a Proud Insert",
+  "description": "Single-board computers became placeable in the leftfootLabs Rack Planner: thirteen boards measured from their makers' own models, cable room built into each footprint, faceplate openings cut to each board's ports, and a print list of every part. A printed stand-in tested the whole stack without a real Pi and found two problems.",
+  "datePublished": "2026-12-17",
+  "url": "https://michaelrooney.dev/work/leftfootlabs/journal/12-17-2026.html",
+  "author": { "@type": "Person", "name": "Michael Rooney", "url": "https://michaelrooney.dev" }
+}
+</script>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header>
+  <nav class="nav" role="navigation" aria-label="Primary">
+    <a href="../../../index.html" class="logo" aria-label="Home">MR</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+      <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+    </button>
+    <ul id="primary-nav">
+      <li><a href="../../../portfolio-showcase.html" data-section="work">Work</a></li>
+      <li><a href="../../../index.html#about">About</a></li>
+      <li><a href="../../../journal.html" class="active">Journal</a></li>
+      <li><a href="../../../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+      <a href="../leftfootlabs-index.html" class="back-link reveal">← Back to leftfootLabs</a>
+  <article>
+    <header class="entry-header reveal">
+      <div class="entry-meta">
+        <time datetime="12-17-2026">December 17, 2026</time>
+        <span class="tag tag-projects">Projects</span>
+        <span class="tag tag-learning">Learning</span>
+      </div>
+      <h1>Thirteen Boards and a Proud Insert</h1>
+    </header>
+    <div class="prose">
+      <p>
+        Single-board computers can now be placed in the
+        <a href="https://planner.leftfootlabs.com" class="prose-link" target="_blank" rel="noopener noreferrer">Rack Planner</a>.
+        Thirteen boards share the Raspberry Pi's carrier plate, each one
+        measured from its maker's own 3D model. A board carries room for its
+        cables, gets an opening in the faceplate cut to its ports, and comes
+        with a print list of every part and screw it needs. Before any of
+        that goes live, a printed fit test checked the whole stack without a
+        real Pi, and it found two problems no single part would have shown.
+      </p>
+
+      <h2>Thirteen boards on one plate</h2>
+      <p>
+        Many boards copy the Raspberry Pi's hole pattern, so the
+        <a href="12-16-2026.html" class="prose-link">Pi's carrier plate</a>
+        can hold them, but only if their holes sit the same distance from
+        the edge their ports face. That had to be checked for each board,
+        from each maker's own files. Libre Computer's models arrived with
+        names like AML-S905X-CC, which turned out to be Libre's own board
+        codes: that one is the
+        <a href="https://libre.computer/products/aml-s905x-cc/" class="prose-link" target="_blank" rel="noopener noreferrer">Le Potato</a>.
+        Its board is 1mm shorter than a Pi's at the port end, but its holes
+        and connectors sit exactly where every other board's do, so its
+        ports still meet the faceplate. Libre's La Frite looks similar and
+        isn't: its holes are 3.2mm from the edges instead of 3.5, so it will
+        get a plate of its own.
+      </p>
+      <p>
+        From the same models came two numbers the planner needs for every
+        board: how far its parts reach above and below it, and where its
+        connectors are along the front edge. Every board's ports form a
+        cluster about 52mm wide, and none stands taller than about 17mm, well
+        under the 29mm a 1U tray leaves above a board. In the catalog, boards
+        sort the way people read them: Raspberry Pi 3B+, 4, 5, then Zero,
+        with numbers compared as numbers rather than as text.
+      </p>
+
+      <h2>Room for the cables</h2>
+      <p>
+        A Pi's power and HDMI plugs come out of its side, and the cables need
+        room to bend. So a board's footprint on the tray is the board plus
+        25mm on its cable side, drawn hatched in the planner, and nothing else
+        can sit in that space, another board's cable room included. A board
+        also mounts only on a leftfootLabs tray, since its plate bolts to the
+        <a href="12-15-2026.html" class="prose-link">grid of footholds</a>
+        only those trays have. The planner refuses the drop anywhere else,
+        and the server checks the same rule.
+      </p>
+      <p>
+        Boards are in the catalog but hidden on the live site for now. A
+        setting that only a local copy turns on shows them, so the work can
+        be tried end to end before anyone can generate a faceplate from it.
+      </p>
+
+      <h2>An opening for the ports, and a list for everything else</h2>
+      <p>
+        Each board's opening is its port cluster plus 0.5mm all round, the
+        same play a device gets. The models also answered a question that
+        mattered: the connectors overhang the board's edge by up to 4mm, right
+        into the faceplate, so a connector shell hanging below the board's top
+        would hit the plate under the opening. None does; every connector's
+        front stops within 0.15mm of the board's top.
+      </p>
+      <p>
+        A board needs more than its faceplate: the tray, a carrier plate,
+        M3 heat-set inserts and screws to hold the plate down, and M2.5
+        inserts and screws to hold the board. Those extra downloads had
+        been easy to miss in the paragraph under the download button. A
+        generated faceplate now comes with a print list above its preview,
+        one line per part with its count.
+      </p>
+
+      <h2>Testing a Pi without a Pi</h2>
+      <p>
+        I don't own a Pi, so the
+        <a href="12-16-2026.html" class="prose-link">printed stand-in board</a>
+        grew a block shaped like a Pi 5's ports, sized from Raspberry Pi's
+        own model. On its plate in a tray, that block should pass through a
+        generated faceplate's opening with 0.5mm of play on every side. If
+        it does, the whole height stack is right: the bosses, the plate, the
+        standoffs and the board.
+      </p>
+      <p>
+        The sides and bottom were right. The top had no play at all. The test
+        also showed something about assembly: a board's ports reach into the
+        faceplate, so the faceplate can't be dropped in over a mounted board.
+        The faceplate goes in first, and the board tilts in ports-first, then
+        gets nudged until its holes line up with the plate's inserts. With
+        the ports pressed against the top of the opening the whole time, that
+        nudging is exactly what a real board's connectors shouldn't take.
+        Board openings now get 2mm above the ports; the sides and bottom keep
+        0.5mm.
+      </p>
+
+      <h2>The insert that sat proud</h2>
+      <p>
+        Looking at the stack from the side showed part of the cause. The
+        heat-set inserts in the tray's footholds weren't all flush; some stood
+        slightly above their bosses, by different amounts, and the plate was
+        resting on them. Levelled by eye, the block slid in without tilting.
+        But pressing inserts perfectly flush by hand isn't something anyone
+        using these trays can be relied on to do, so the design should
+        tolerate it instead.
+      </p>
+      <p>
+        The plate now has a shallow channel in its underside along each slot,
+        6mm wide and 0.8mm deep. That's wider than the 5mm insert but narrower
+        than the 9mm boss it sits in, so the plate rests on the ring of plastic
+        around each insert rather than on the insert. The screw clamps the
+        plate straight down onto that ring. The width matters: a channel wider
+        than the boss would leave nothing under the plate where the screw
+        pulls, and tightening would bend it. Devices that sit directly on the
+        bosses don't need this: a Lenovo M920q on uneven inserts used only part
+        of the 0.5mm it already had.
+      </p>
+
+      <p class="callout">
+        Next: the reprinted plate tested against the same faceplate, so the
+        plate is the only thing that changed; caliper measurements of each
+        part to find any remaining offset; and an M2.5 insert test for the
+        plate's standoffs. Then the boards go live, and work starts on the
+        boards that need plates of their own.
+      </p>
+
+      <h2>How it was checked</h2>
+      <p>
+        Backend tests went to 113 and frontend to 191. They check that every
+        board names a plate the generator knows; its parts clear the next tray
+        up and the standoffs below; its cable room keeps neighbours out on
+        either side; it can't be placed on a shelf without the grid; its
+        opening lands past its cable room at the right height; the generated
+        faceplate really has the opening cut through it; the print list counts
+        plates, inserts and screws correctly; and the plate's channels clear an
+        insert while still resting on its boss. In a browser, a Pi 5 and a
+        Le Potato were placed on a 125mm tray and their faceplate generated
+        with both openings. On the bench, the printed stack showed the
+        problems above, and the fixes came from what it showed.
+      </p>
+    </div>
+    <nav class="entry-nav" aria-label="Entry navigation">
+      <span></span>
+      <a href="12-16-2026.html">← Previous: Mounting a Pi I Don't Own</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+
+<footer role="contentinfo">
+  <span>© 2026 Michael Rooney</span>
+  <span>
+    <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+      <img src="../../../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+    </a>
+  </span>
+  <span>Front-End Developer</span>
+</footer>
+
+<script src="../../../js/main.js" defer></script>
+</body>
+</html>
