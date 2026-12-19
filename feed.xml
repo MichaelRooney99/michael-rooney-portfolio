@@ -5,8 +5,15 @@
     <link>https://michaelrooney.dev/journal.html</link>
     <description>Homelabbing, certifications, front-end development, and the process of transitioning into tech — documented as it happens.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 18 Dec 2026 03:40:47 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 04:59:55 GMT</lastBuildDate>
     <atom:link href="https://michaelrooney.dev/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>The Faceplate Was Upside Down</title>
+      <link>https://michaelrooney.dev/work/leftfootlabs/journal/12-18-2026.html</link>
+      <guid isPermaLink="true">https://michaelrooney.dev/work/leftfootlabs/journal/12-18-2026.html</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[An upside-down faceplate, two failed channel prints, and the first board that isn't shaped like a Pi.]]></description>
+    </item>
     <item>
       <title>Thirteen Boards and a Proud Insert</title>
       <link>https://michaelrooney.dev/work/leftfootlabs/journal/12-17-2026.html</link>

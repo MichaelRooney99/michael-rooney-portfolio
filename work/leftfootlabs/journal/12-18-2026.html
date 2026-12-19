@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Faceplate Was Upside Down — Michael Rooney</title>
+<meta name="description" content="A missing half-millimetre in the leftfootLabs board fit test turned out to be a faceplate inserted upside down, which led to a keyed faceplate instead of a printed label. The carrier plate's insert channels failed in print twice before a version with no flat roofs printed cleanly, and the ODROID-M1S became the first board that isn't shaped like a Raspberry Pi." />
+<meta name="robots" content="index, follow" />
+<meta name="author" content="Michael Rooney" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="The Faceplate Was Upside Down — Michael Rooney" />
+<meta property="og:description" content="An upside-down faceplate, two failed channel prints, and the first board that isn't shaped like a Pi." />
+<meta property="og:url" content="https://michaelrooney.dev/work/leftfootlabs/journal/12-18-2026.html" />
+<meta property="og:site_name" content="Michael Rooney" />
+<meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+<meta property="og:image:alt" content="Michael Rooney — IT Systems and Network Infrastructure, dark portfolio card" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="The Faceplate Was Upside Down — Michael Rooney" />
+<meta name="twitter:description" content="Why a key beats a label, why flat roofs fail in print, and what a board that isn't Pi-shaped needs from its plate." />
+<meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+<meta name="twitter:image:alt" content="Michael Rooney — IT Systems and Network Infrastructure, dark portfolio card" />
+<link rel="canonical" href="https://michaelrooney.dev/work/leftfootlabs/journal/12-18-2026.html" />
+<link rel="icon" type="image/svg+xml" href="../../../img/favicon/favicon.svg" />
+<link rel="stylesheet" href="../../../css/styles.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "The Faceplate Was Upside Down",
+  "description": "A missing half-millimetre in the leftfootLabs board fit test turned out to be a faceplate inserted upside down, which led to a keyed faceplate instead of a printed label. The carrier plate's insert channels failed in print twice before a version with no flat roofs printed cleanly, and the ODROID-M1S became the first board that isn't shaped like a Raspberry Pi.",
+  "datePublished": "2026-12-18",
+  "url": "https://michaelrooney.dev/work/leftfootlabs/journal/12-18-2026.html",
+  "author": { "@type": "Person", "name": "Michael Rooney", "url": "https://michaelrooney.dev" }
+}
+</script>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header>
+  <nav class="nav" role="navigation" aria-label="Primary">
+    <a href="../../../index.html" class="logo" aria-label="Home">MR</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+      <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+    </button>
+    <ul id="primary-nav">
+      <li><a href="../../../portfolio-showcase.html" data-section="work">Work</a></li>
+      <li><a href="../../../index.html#about">About</a></li>
+      <li><a href="../../../journal.html" class="active">Journal</a></li>
+      <li><a href="../../../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+      <a href="../leftfootlabs-index.html" class="back-link reveal">← Back to leftfootLabs</a>
+  <article>
+    <header class="entry-header reveal">
+      <div class="entry-meta">
+        <time datetime="12-18-2026">December 18, 2026</time>
+        <span class="tag tag-projects">Projects</span>
+        <span class="tag tag-learning">Learning</span>
+      </div>
+      <h1>The Faceplate Was Upside Down</h1>
+    </header>
+    <div class="prose">
+      <p>
+        The half-millimetre I had been chasing in the board fit test wasn't a
+        printer problem. The faceplate was in upside down. Turned the right
+        way, the stand-in board's ports passed through their opening with
+        exactly the play the design gives them. That one mistake shaped the
+        rest of the day: a faceplate that can only go in one way, a carrier
+        plate redesigned twice around how it prints, and the first board in
+        the <a href="https://planner.leftfootlabs.com" class="prose-link" target="_blank" rel="noopener noreferrer">Rack Planner</a>
+        that isn't shaped like a Raspberry Pi.
+      </p>
+
+      <h2>Why a half-millimetre went missing</h2>
+      <p>
+        <a href="12-17-2026.html" class="prose-link">Yesterday's fit test</a>
+        showed the stand-in's port block with no room above it and more gap
+        below than planned, so the board seemed to sit about 0.5mm high. I
+        was ready to measure every part with calipers to find which one had
+        printed tall. The answer was simpler. A board's opening isn't centred
+        on the faceplate, so a faceplate turned end over end puts the opening
+        about 0.6mm lower and moves it to the other side. Every photo I had
+        taken was of that flipped faceplate.
+      </p>
+      <p>
+        The useful part of the mistake is that anyone can make it. A
+        faceplate looks the same either way up until something is pushed
+        through it. I tried marking the top instead: an arrow, and the word
+        TOP, cut into the tabs at each end. The arrow printed but could be
+        read as "push this way", and the letters, 3.4mm tall, printed as a
+        blur. The better answer is a key: a small notch at the top of each of
+        the tray's faceplate slots and a matching block on each tab, so an
+        upside-down faceplate simply won't seat. That changes the tray, so it
+        waits for the next tray revision, together with a shallow indent
+        round each foothold so heat-set inserts can sit just below the
+        surface.
+      </p>
+
+      <h2>Designing for the way it prints</h2>
+      <p>
+        The carrier plate prints upside down, with its channels against the
+        bed. Those channels keep the plate off any heat-set insert that sits
+        slightly proud of its foothold. Anything in that channel's roof that
+        is flat gets printed in mid-air, with nothing beneath it. It failed
+        twice before that sank in. First, a flat roof frayed along both sides
+        of the slot. Then a 45° roof worked where the slot was, but past the
+        slot's ends, and along a row that had no slot at all, the slopes had
+        nothing to meet, the roof went flat again, and it printed as
+        spaghetti.
+      </p>
+      <p>
+        The version that printed cleanly has a slot in every row of footholds
+        the plate covers, each running to 3mm from the plate's sides, and a
+        channel that follows each slot and closes round its ends at 45°, so
+        no part of it is flat. To make room for the slot in the middle row,
+        the footprint shape cut through the plate came out; the tray already
+        carries it. The rule I took from it: check every surface against the
+        direction it will print in, not only against the drawing.
+      </p>
+
+      <h2>The first board that isn't a Pi</h2>
+      <p>
+        The <a href="https://hardkernel.com/blog-2/odroid-m1s" class="prose-link" target="_blank" rel="noopener noreferrer">ODROID-M1S</a>
+        is 90 × 65mm, with its ports along a long edge and four mounting holes
+        that don't make a rectangle. Hardkernel publishes its drawing and 3D
+        model, so its layout comes from the maker's own files, like every
+        board before it. It raised three questions the Pi never did.
+      </p>
+      <p>
+        Two of its holes land right beside the first row of footholds, where
+        the plate needs its slot. The slot now takes the longest stretch
+        between the standoffs, keeping 2.5mm of plate round each one, as long
+        as it stays long enough to always reach a foothold. On the M1S that
+        is a 40.9mm slot. A row with no stretch that long would get no slot,
+        and the plate would screw down at the rows that have one.
+      </p>
+      <p>
+        Its M.2 socket hangs 5.5mm under the board, past the 5mm standoffs
+        before any drive is even fitted. Rather than a height for every
+        board, there are now two: 5mm and 10mm. A board that needs more than
+        5mm gets 10, so every stack is one of two sizes. The M1S's second row
+        of slots also runs right under where an NVMe drive sits, so the plate
+        screws are now M3 button heads on every plate, and the print list
+        says so.
+      </p>
+      <p>
+        I got two things wrong along the way, and both were caught by
+        looking again. I cut the Ethernet jack's notch out of the plate as
+        well as the board, but the jack drops only 1.7mm below the board and
+        the plate is 10mm down, so the plate doesn't need it. I also
+        estimated the drive's clearance as if it hung below the bottom of its
+        socket. It sits between the socket's contacts, about 4mm under the
+        board, which leaves about 2.3mm over a screw head rather than 1.35mm.
+      </p>
+
+      <p class="callout">
+        Next: an M2.5 insert test for the plates' standoffs. If it passes, the
+        boards go live. Then the rest of the boards that need plates of their
+        own, and a tray revision with the faceplate key and the foothold
+        indents.
+      </p>
+
+      <h2>How it was checked</h2>
+      <p>
+        Frontend tests went to 200 and backend to 114. They check that every
+        slot is cut where it should be and nowhere else, that each channel
+        only ever narrows going up (nothing printed over air), that the M1S's
+        front slot keeps its distance from both standoffs and is still long
+        enough to reach a foothold, that both plate heights carry through to
+        the faceplate opening and the server's height check, and that the
+        print list counts each layout's own holes. The Pi's plate came out
+        byte-for-byte identical after the M1S changes. On the bench, the new
+        Pi plate printed cleanly, and the stand-in passed through the
+        right-way-up faceplate with the play it was designed for.
+      </p>
+    </div>
+    <nav class="entry-nav" aria-label="Entry navigation">
+      <span></span>
+      <a href="12-17-2026.html">← Previous: Thirteen Boards and a Proud Insert</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+
+<footer role="contentinfo">
+  <span>© 2026 Michael Rooney</span>
+  <span>
+    <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+      <img src="../../../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+    </a>
+  </span>
+  <span>Front-End Developer</span>
+</footer>
+
+<script src="../../../js/main.js" defer></script>
+</body>
+</html>
