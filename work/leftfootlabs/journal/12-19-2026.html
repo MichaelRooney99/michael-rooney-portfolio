@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Eight Boards, Seven Plates — Michael Rooney</title>
+<meta name="description" content="Eight single-board computers joined the leftfootLabs Rack Planner in one day, on seven carrier plates. One board stands on its own heatsink, one has no room for heat-set inserts, two share a plate, and two numbers from earlier research turned out to be wrong once the manufacturers' own models were opened." />
+<meta name="robots" content="index, follow" />
+<meta name="author" content="Michael Rooney" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Eight Boards, Seven Plates — Michael Rooney" />
+<meta property="og:description" content="A board on its own heatsink, a board with no room for inserts, two boards on one plate, and two numbers the manufacturers' models corrected." />
+<meta property="og:url" content="https://michaelrooney.dev/work/leftfootlabs/journal/12-19-2026.html" />
+<meta property="og:site_name" content="Michael Rooney" />
+<meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+<meta property="og:image:alt" content="Michael Rooney — IT Systems and Network Infrastructure, dark portfolio card" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Eight Boards, Seven Plates — Michael Rooney" />
+<meta name="twitter:description" content="What changes when a board stands on its heatsink, when inserts don't fit, and when the manufacturer's model disagrees with the research." />
+<meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+<meta name="twitter:image:alt" content="Michael Rooney — IT Systems and Network Infrastructure, dark portfolio card" />
+<link rel="canonical" href="https://michaelrooney.dev/work/leftfootlabs/journal/12-19-2026.html" />
+<link rel="icon" type="image/svg+xml" href="../../../img/favicon/favicon.svg" />
+<link rel="stylesheet" href="../../../css/styles.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Eight Boards, Seven Plates",
+  "description": "Eight single-board computers joined the leftfootLabs Rack Planner in one day, on seven carrier plates. One board stands on its own heatsink, one has no room for heat-set inserts, two share a plate, and two numbers from earlier research turned out to be wrong once the manufacturers' own models were opened.",
+  "datePublished": "2026-12-19",
+  "url": "https://michaelrooney.dev/work/leftfootlabs/journal/12-19-2026.html",
+  "author": { "@type": "Person", "name": "Michael Rooney", "url": "https://michaelrooney.dev" }
+}
+</script>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header>
+  <nav class="nav" role="navigation" aria-label="Primary">
+    <a href="../../../index.html" class="logo" aria-label="Home">MR</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+      <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+    </button>
+    <ul id="primary-nav">
+      <li><a href="../../../portfolio-showcase.html" data-section="work">Work</a></li>
+      <li><a href="../../../index.html#about">About</a></li>
+      <li><a href="../../../journal.html" class="active">Journal</a></li>
+      <li><a href="../../../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+      <a href="../leftfootlabs-index.html" class="back-link reveal">← Back to leftfootLabs</a>
+  <article>
+    <header class="entry-header reveal">
+      <div class="entry-meta">
+        <time datetime="12-19-2026">December 19, 2026</time>
+        <span class="tag tag-projects">Projects</span>
+        <span class="tag tag-learning">Learning</span>
+      </div>
+      <h1>Eight Boards, Seven Plates</h1>
+    </header>
+    <div class="prose">
+      <p>
+        Eight single-board computers went into the
+        <a href="https://planner.leftfootlabs.com" class="prose-link" target="_blank" rel="noopener noreferrer">Rack Planner</a>
+        today, on seven new carrier plates: the Libre Computer La Frite, the
+        ODROID-N2+, the LattePanda 3 Delta, the Orange Pi Zero 3, 5 and 5 Plus,
+        and the Radxa ROCK 5B and 5B+. Most of them only needed their numbers
+        measured. Two needed the plate itself to work differently, two share
+        one plate, and two numbers from earlier research were wrong once the
+        manufacturers' own 3D models were opened.
+      </p>
+
+      <h2>A board that stands on its own heatsink</h2>
+      <p>
+        The ODROID-N2+ carries its processor and memory on the underside, so
+        it ships bolted to a large heatsink that is also its base. Standoffs
+        don't make sense there: the heatsink already stands on its own two
+        rails. Hardkernel's drawing showed the other problem. The heatsink's
+        mounting holes are tapped M3, so a heat-set insert in the plate below
+        could never line up with a thread that already exists. The plate gets
+        plain posts under the board's holes instead, and M3 × 12mm screws
+        replace the board's own. They go through the board and the heatsink's
+        thread and cut their own thread in the post.
+      </p>
+      <p>
+        One more measurement mattered. The heatsink's fins end only 1mm above
+        the feet of its rails, and the plate's own screws have 1.65mm button
+        heads sitting in slots underneath. So the rails stand on two raised
+        1.5mm strips along the plate's sides. The fins clear every screw head
+        by 0.85mm, and the strips hold the heatsink along its whole length
+        instead of at four points.
+      </p>
+
+      <h2>When there's no room for an insert</h2>
+      <p>
+        Every plate so far holds its board with M2.5 heat-set inserts in the
+        standoffs. The LattePanda 3 Delta has M3-sized holes, but its M.2
+        sockets sit right beside three of them: 2.85mm and 3.3mm from a
+        hole's centre, and an M.2 card in the B-key slot comes within 2.76mm.
+        An M3 insert needs a standoff around 7mm across, which would run into
+        them. The answer was the same idea as the N2+'s posts: 5mm standoffs
+        with a plain pilot hole, and M3 × 8mm screws that cut their own thread.
+        A community-made housing for the board does the same thing, which
+        was a good sign. The planner can now describe this on any standoff
+        plate, and the print list says it plainly: self-tapping, no inserts.
+      </p>
+      <p>
+        That print list changed too. A faceplate holding an N2+ next to a
+        Le Potato used to show one pile of hardware, with nothing saying which
+        screws went with which board. Now every carrier plate is its own line,
+        with its own inserts and screws listed beneath it, so each board's
+        mounting can be settled on its own.
+      </p>
+
+      <h2>Two boards, one plate</h2>
+      <p>
+        A carrier plate is made for a hole pattern and its distance from the
+        port edge, not for a board. The ROCK 5B and 5B+ are different boards,
+        but Radxa's models for both (two production versions of the 5B and one
+        of the 5B+) put four holes in exactly the same place. So they share a
+        plate, and each keeps its own catalog entry with its own port heights:
+        the 5B+'s Ethernet jack drops 2.11mm below the board where it hangs
+        over the edge, and the 5B's doesn't, so their faceplate openings
+        differ even though the plate doesn't.
+      </p>
+      <p>
+        Orange Pi's own PCB drawings showed the same thing on a larger scale.
+        The 5 Pro, 5 Max, 5 Ultra, 4A and 3B V2.1 all put a Raspberry Pi's
+        hole pattern exactly where a Pi has it, measured from the port end,
+        on a board 4mm longer. Different chips, the same physical layout.
+        They're waiting for 3D models with heights before they go in, but
+        when they do, they'll most likely share one plate.
+      </p>
+
+      <h2>When the manufacturer's model disagrees with the research</h2>
+      <p>
+        The rule for boards I don't own is manufacturer files first, then
+        several community designs that agree, never a single source. Today
+        that rule caught two numbers from the
+        <a href="12-17-2026.html" class="prose-link">first round of board research</a>.
+        The Orange Pi Zero 3 is 55 × 50.2mm, not 56.1 × 51.2: the bigger
+        number was the bounding box of a part in the model that included small
+        tabs outside the board's outline. The ROCK 5B's holes sit 21.67mm
+        behind its port edge, not the 19.4mm a community rack mount implied.
+        The rule also confirmed what it should: the Orange Pi 5's holes, which
+        three community designs had agreed on, came out within 0.15mm in
+        Orange Pi's own model.
+      </p>
+      <p>
+        Where a manufacturer's model was missing something, the gap got filled
+        from somewhere that could be checked against it. LattePanda's model of
+        the 3 Delta has no shells for its HDMI or USB-C ports, only their
+        solder pads. Their edges came from the openings of a community case,
+        which line up with LattePanda's pads to within 0.7mm and with its
+        Ethernet and audio jacks to within 0.2mm.
+      </p>
+
+      <p class="callout">
+        Next: Monday's M2.5 insert test, now with a 5.6mm standoff on it,
+        since most of these plates use that size. If it passes, all of these
+        boards go live in the Catalog. Until then, a few more boards that came
+        up along the way, starting with
+        <a href="https://github.com/LattePandaTeam/LattePanda-3D-Models" class="prose-link" target="_blank" rel="noopener noreferrer">LattePanda's published models</a>.
+      </p>
+
+      <h2>How it was checked</h2>
+      <p>
+        Every board was delivered on its own and checked against a fresh copy
+        of the repository before it was committed: the type check, the
+        production build, and the full test suites, which ended the day at 239
+        frontend and 121 backend tests. The tests pin each board's outline and
+        hole spacing to the manufacturer's numbers, check that every standoff
+        has the right pilot (an insert's depth, or the whole standoff for a
+        self-tapping screw), that each plate's honeycomb stays clear of its
+        standoffs and slots, and that each faceplate opening lands over its
+        own board's ports. Each time, every plate that already existed came
+        out byte-for-byte identical. One deploy failed along the way: a type
+        package the build needed had only ever been in the lockfile, never
+        declared, and a cleanup had removed it. Declaring it fixed the deploy.
+      </p>
+    </div>
+    <nav class="entry-nav" aria-label="Entry navigation">
+      <span></span>
+      <a href="12-18-2026.html">← Previous: The Faceplate Was Upside Down</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+
+<footer role="contentinfo">
+  <span>© 2026 Michael Rooney</span>
+  <span>
+    <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+      <img src="../../../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+    </a>
+  </span>
+  <span>Front-End Developer</span>
+</footer>
+
+<script src="../../../js/main.js" defer></script>
+</body>
+</html>
