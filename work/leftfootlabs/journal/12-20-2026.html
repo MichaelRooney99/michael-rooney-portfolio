@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Six Boards, Three Plates — Michael Rooney</title>
+<meta name="description" content="Six LattePanda single-board computers joined the leftfootLabs Rack Planner on three shared carrier plates. The real work was reading the manufacturer's 3D models: connectors built as bare surfaces, a model that mirrored when laid flat, cables still plugged in, and a cooler wider than its board." />
+<meta name="robots" content="index, follow" />
+<meta name="author" content="Michael Rooney" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Six Boards, Three Plates — Michael Rooney" />
+<meta property="og:description" content="Six LattePanda boards on three plates, and what it took to read the manufacturer's own 3D models correctly." />
+<meta property="og:url" content="https://michaelrooney.dev/work/leftfootlabs/journal/12-20-2026.html" />
+<meta property="og:site_name" content="Michael Rooney" />
+<meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+<meta property="og:image:alt" content="Michael Rooney — IT Systems and Network Infrastructure, dark portfolio card" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Six Boards, Three Plates — Michael Rooney" />
+<meta name="twitter:description" content="Hidden connectors, a mirrored model, plugged-in cables and a cooler wider than its board." />
+<meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+<meta name="twitter:image:alt" content="Michael Rooney — IT Systems and Network Infrastructure, dark portfolio card" />
+<link rel="canonical" href="https://michaelrooney.dev/work/leftfootlabs/journal/12-20-2026.html" />
+<link rel="icon" type="image/svg+xml" href="../../../img/favicon/favicon.svg" />
+<link rel="stylesheet" href="../../../css/styles.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Six Boards, Three Plates",
+  "description": "Six LattePanda single-board computers joined the leftfootLabs Rack Planner on three shared carrier plates. The real work was reading the manufacturer's 3D models: connectors built as bare surfaces, a model that mirrored when laid flat, cables still plugged in, and a cooler wider than its board.",
+  "datePublished": "2026-12-20",
+  "url": "https://michaelrooney.dev/work/leftfootlabs/journal/12-20-2026.html",
+  "author": { "@type": "Person", "name": "Michael Rooney", "url": "https://michaelrooney.dev" }
+}
+</script>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header>
+  <nav class="nav" role="navigation" aria-label="Primary">
+    <a href="../../../index.html" class="logo" aria-label="Home">MR</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+      <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+    </button>
+    <ul id="primary-nav">
+      <li><a href="../../../portfolio-showcase.html" data-section="work">Work</a></li>
+      <li><a href="../../../index.html#about">About</a></li>
+      <li><a href="../../../journal.html" class="active">Journal</a></li>
+      <li><a href="../../../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+      <a href="../leftfootlabs-index.html" class="back-link reveal">← Back to leftfootLabs</a>
+  <article>
+    <header class="entry-header reveal">
+      <div class="entry-meta">
+        <time datetime="12-20-2026">December 20, 2026</time>
+        <span class="tag tag-projects">Projects</span>
+        <span class="tag tag-learning">Learning</span>
+      </div>
+      <h1>Six Boards, Three Plates</h1>
+    </header>
+    <div class="prose">
+      <p>
+        Six more single-board computers went into the
+        <a href="https://planner.leftfootlabs.com" class="prose-link" target="_blank" rel="noopener noreferrer">Rack Planner</a>
+        today, all from LattePanda and all on shared carrier plates: the IOTA
+        and the original LattePanda on one, the 2 Alpha and 2 Delta on a
+        second, and the Sigma and Sigma 2 on a third. Every number came from
+        <a href="https://github.com/LattePandaTeam/LattePanda-3D-Models" class="prose-link" target="_blank" rel="noopener noreferrer">LattePanda's own published 3D models</a>
+        and footprints. Reading those models turned out to be the real work.
+      </p>
+
+      <h2>Pairs that share a board</h2>
+      <p>
+        A plate fits a hole pattern, not a product, so the first question for
+        each board was which other board it matches. LattePanda answered most
+        of it. The IOTA was designed to keep the original board's connector
+        positions, and both models put the holes in the same place. The 2
+        Alpha and 2 Delta share one footprint in LattePanda's own PCB library.
+        The Sigma 2 keeps the Sigma's board outline. Three plates cover six
+        boards, and each board still keeps its own ports and heights, because
+        their faceplate openings differ even where the plate doesn't.
+      </p>
+      <p>
+        The Sigma's holes are a good example of why the numbers come from the
+        source. They aren't on a perfect rectangle: they sit between 3.19 and
+        3.37mm from the port edge and 3.34 or 3.85mm in from the side. Both
+        Sigma models agree, and so does the drawing of the metal base plate
+        LattePanda ships with the board. A plate drawn to a tidy rectangle
+        would have been out by half a millimetre at one corner.
+      </p>
+
+      <h2>When a model hides its connectors</h2>
+      <p>
+        The first pass at the IOTA found almost no ports on its front edge.
+        The model wasn't missing them. Some of LattePanda's models build
+        connectors as bare surfaces instead of closed solids, and the tool
+        reading them only kept solids, so the USB, HDMI and Ethernet shells
+        simply vanished. Reading the loose surfaces as well brought them back.
+        It's now a standing step: every new model gets read both ways.
+      </p>
+      <p>
+        Other models brought different problems. The 2 Delta's model stands on
+        its edge. Laying it flat by swapping two axes mirrored it, putting its
+        ports on the wrong sides. The fix was a real rotation, and then its
+        ports matched the 2 Alpha's as they should. The original LattePanda's
+        model and the Sigma 2's came with cables plugged in, and the Sigma's
+        came inside its full case. Plugs, the case, its base plate and its
+        screws all had to be picked out before measuring, or the faceplate
+        openings would have been cut for a cable instead of a connector.
+      </p>
+
+      <h2>A cooler wider than its board</h2>
+      <p>
+        The Sigma's cooler reaches 3.5mm past its port edge, 1mm past one side
+        and 10mm past the back. In front, the faceplate opening has to make
+        room for it. At the side, it ran into one of the planner's own rules:
+        a board's opening can reach no more than 1mm past its own width, so
+        neighbouring openings always keep a wall of plastic between them. I
+        kept the rule and stopped the opening at that 1mm. It still clears the
+        cooler's corner by 0.42mm. At the back, the overhang uses the room
+        every board already gets behind it for cables.
+      </p>
+
+      <h2>Picking a power figure</h2>
+      <p>
+        The planner budgets each board at the most it can draw. For most
+        boards that's the maker's full-load figure. The Sigma 2 doesn't have
+        one, and published figures ranged from 38W to 79W. What decided
+        it was a detail from LattePanda's own documentation: the board's BIOS
+        sets its power limits from the supply it's running on, with a 95W
+        burst limit on the barrel jack and lower limits on USB-C. That's the
+        one number from the manufacturer, and it's a ceiling rather than an
+        average, so the Sigma 2 is budgeted at 95W.
+      </p>
+
+      <h2>How it was checked</h2>
+      <p>
+        The three plates were checked against a fresh copy of the repository
+        before they were committed: the type check, the production build, and
+        the full test suites, at 252 frontend and 123 backend tests. The tests
+        pin each plate's outline and holes to LattePanda's numbers, check each
+        standoff's pilot and size against the parts beneath the board, and
+        check that each faceplate opening lands over its own board's ports.
+        Every plate that already existed came out byte-for-byte identical.
+      </p>
+
+      <p class="callout">
+        Next: the M2.5 insert test, then a tray revision that makes
+        <a href="12-18-2026.html" class="prose-link">an upside-down faceplate</a>
+        impossible. That one is written up in the
+        <a href="12-20-2026b.html" class="prose-link">next entry</a>.
+      </p>
+    </div>
+    <nav class="entry-nav" aria-label="Entry navigation">
+      <span></span>
+      <a href="12-19-2026.html">← Previous: Eight Boards, Seven Plates</a>
+      <a href="12-20-2026b.html">Next: Making the Mistake Impossible →</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+
+<footer role="contentinfo">
+  <span>© 2026 Michael Rooney</span>
+  <span>
+    <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+      <img src="../../../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+    </a>
+  </span>
+  <span>Front-End Developer</span>
+</footer>
+
+<script src="../../../js/main.js" defer></script>
+</body>
+</html>
