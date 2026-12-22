@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Six Posts and a Pilot Hole — Michael Rooney</title>
+<meta name="description" content="A small printed test coupon settled the last open question before single-board computers went live in the leftfootLabs Rack Planner: which pilot hole an M2.5 heat-set insert needs, how thin a standoff can be, and when a screw is too long for a thin board. All 28 boards are now in the Catalog." />
+<meta name="robots" content="index, follow" />
+<meta name="author" content="Michael Rooney" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Six Posts and a Pilot Hole — Michael Rooney" />
+<meta property="og:description" content="A seven-gram test coupon picked the pilot hole, found the thinnest safe standoff, and put 28 boards live." />
+<meta property="og:url" content="https://michaelrooney.dev/work/leftfootlabs/journal/12-21-2026.html" />
+<meta property="og:site_name" content="Michael Rooney" />
+<meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+<meta property="og:image:alt" content="Michael Rooney — IT Systems and Network Infrastructure, dark portfolio card" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Six Posts and a Pilot Hole — Michael Rooney" />
+<meta name="twitter:description" content="Four pilot sizes, two standoff sizes, one screw that was too long, and 28 boards in the Catalog." />
+<meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+<meta name="twitter:image:alt" content="Michael Rooney — IT Systems and Network Infrastructure, dark portfolio card" />
+<link rel="canonical" href="https://michaelrooney.dev/work/leftfootlabs/journal/12-21-2026.html" />
+<link rel="icon" type="image/svg+xml" href="../../../img/favicon/favicon.svg" />
+<link rel="stylesheet" href="../../../css/styles.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Six Posts and a Pilot Hole",
+  "description": "A small printed test coupon settled the last open question before single-board computers went live in the leftfootLabs Rack Planner: which pilot hole an M2.5 heat-set insert needs, how thin a standoff can be, and when a screw is too long for a thin board. All 28 boards are now in the Catalog.",
+  "datePublished": "2026-12-21",
+  "url": "https://michaelrooney.dev/work/leftfootlabs/journal/12-21-2026.html",
+  "author": { "@type": "Person", "name": "Michael Rooney", "url": "https://michaelrooney.dev" }
+}
+</script>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header>
+  <nav class="nav" role="navigation" aria-label="Primary">
+    <a href="../../../index.html" class="logo" aria-label="Home">MR</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+      <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+    </button>
+    <ul id="primary-nav">
+      <li><a href="../../../portfolio-showcase.html" data-section="work">Work</a></li>
+      <li><a href="../../../index.html#about">About</a></li>
+      <li><a href="../../../journal.html" class="active">Journal</a></li>
+      <li><a href="../../../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+      <a href="../leftfootlabs-index.html" class="back-link reveal">← Back to leftfootLabs</a>
+  <article>
+    <header class="entry-header reveal">
+      <div class="entry-meta">
+        <time datetime="12-21-2026">December 21, 2026</time>
+        <span class="tag tag-projects">Projects</span>
+        <span class="tag tag-learning">Learning</span>
+      </div>
+      <h1>Six Posts and a Pilot Hole</h1>
+    </header>
+    <div class="prose">
+      <p>
+        Every board in the
+        <a href="https://planner.leftfootlabs.com" class="prose-link" target="_blank" rel="noopener noreferrer">Rack Planner</a>
+        screws to its carrier plate through M2.5 heat-set inserts, and until
+        today that pilot hole was a number nobody had pressed an insert
+        into. The boards had stayed hidden from the Catalog waiting on one
+        test. Tonight a seven-gram coupon ran it, and all 28 boards went live.
+      </p>
+
+      <h2>Testing the number before trusting it</h2>
+      <p>
+        The coupon is a small plate with six standoffs, each 10mm tall with a
+        4.8mm-deep pilot hole, the same as on the real plates. The front row
+        holds the standoff size most boards use, 5.6mm across, with pilot
+        holes of 3.0, 3.1, 3.2 and 3.3mm. The back row holds a 3.2mm pilot in
+        the thinnest and thickest standoffs worth asking about, 5.0 and 6.4mm.
+        There's no text on it, because small lettering printed as a blur on
+        an earlier part. A chamfered corner marks where to start counting.
+      </p>
+      <p>
+        The inserts measured 3.5mm across and 4mm long with the new calipers,
+        so a 3.2mm hole is 0.15mm smaller all round: enough for the knurls to
+        bite, which is the whole point of a heat-set insert.
+      </p>
+
+      <h2>What each hole did</h2>
+      <p>
+        The results lined up in order. At 3.0mm, the insert pushed so much
+        plastic that the top of the standoff distorted. At 3.1, the standoff
+        visibly drew in around the insert. At 3.2, it drew in by only about
+        0.1mm. At 3.3, the insert slipped in too easily and sank below the
+        top. 3.2 was the number already in the design, and now it's a tested
+        one.
+      </p>
+      <p>
+        The 5.0mm standoff was the useful failure. With a 3.5mm insert, it
+        has 0.75mm of wall left, and its whole top crumpled as the insert went
+        in. No standoff that takes an insert is that thin, but nothing stopped
+        a future board from getting one. Now a test does: any standoff that
+        takes an insert has to be at least 5.6mm across.
+      </p>
+
+      <h2>A screw too long by 0.2mm</h2>
+      <p>
+        The test also checked the screws. An M2.5 × 6mm screw through a board
+        1.2 to 1.6mm thick puts 4.4 to 4.8mm of thread into a 4.8mm hole,
+        and a 1.3mm board confirmed it doesn't bottom out. But the
+        <a href="12-20-2026.html" class="prose-link">LattePanda IOTA and V1</a>
+        are 1.0mm thick, which leaves 5mm of screw in a 4.8mm hole. It would
+        hit the bottom before it clamped the board. The print list now gives
+        boards thinner than 1.2mm M2.5 × 5mm screws instead, and says why on
+        the line itself, so nobody building from it wonders why one board's
+        screws are shorter.
+      </p>
+
+      <h2>Live</h2>
+      <p>
+        With the pilot settled, the boards were switched from pending to
+        approved. A week ago, the planner could only place things that sit on
+        a tray. Now it holds 28 single-board computers on twelve carrier
+        plates, each faceplate opening cut to its own board's ports, and a
+        print list that names every plate, insert and screw a layout needs.
+      </p>
+      <p>
+        Before the switch, the full test suites passed on a fresh copy of the
+        repository, at 267 frontend and 123 backend tests. Tests that had
+        quietly relied on the boards being hidden now leave them out by name.
+        No plate or tray file changed, so nothing already printed needs
+        printing again.
+      </p>
+
+      <p class="callout">
+        Next: a printed tray with the
+        <a href="12-20-2026b.html" class="prose-link">faceplate key and insert lead-ins</a>,
+        which is on the printer now.
+      </p>
+    </div>
+    <nav class="entry-nav" aria-label="Entry navigation">
+      <span></span>
+      <a href="12-20-2026b.html">← Previous: Making the Mistake Impossible</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+
+<footer role="contentinfo">
+  <span>© 2026 Michael Rooney</span>
+  <span>
+    <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+      <img src="../../../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+    </a>
+  </span>
+  <span>Front-End Developer</span>
+</footer>
+
+<script src="../../../js/main.js" defer></script>
+</body>
+</html>
