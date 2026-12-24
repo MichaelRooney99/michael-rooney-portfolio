@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>What the Catalog Leaves Out — Michael Rooney</title>
+<meta name="description" content="Fifty-three devices and seven single-board computers joined the leftfootLabs Rack Planner's catalog. The useful part was deciding what stayed out: gear too tall for a 1U tray, numbers no maker published, and why splitting one category meant rebuilding a database table." />
+<meta name="robots" content="index, follow" />
+<meta name="author" content="Michael Rooney" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="What the Catalog Leaves Out — Michael Rooney" />
+<meta property="og:description" content="Sixty additions to the Rack Planner's catalog, and the rules that kept other gear out." />
+<meta property="og:url" content="https://michaelrooney.dev/work/leftfootlabs/journal/12-23-2026.html" />
+<meta property="og:site_name" content="Michael Rooney" />
+<meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+<meta property="og:image:alt" content="Michael Rooney — IT Systems and Network Infrastructure, dark portfolio card" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="What the Catalog Leaves Out — Michael Rooney" />
+<meta name="twitter:description" content="Fifty-three devices, seven boards, one split category, and a list of what didn't make it." />
+<meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+<meta name="twitter:image:alt" content="Michael Rooney — IT Systems and Network Infrastructure, dark portfolio card" />
+<link rel="canonical" href="https://michaelrooney.dev/work/leftfootlabs/journal/12-23-2026.html" />
+<link rel="icon" type="image/svg+xml" href="../../../img/favicon/favicon.svg" />
+<link rel="stylesheet" href="../../../css/styles.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "What the Catalog Leaves Out",
+  "description": "Fifty-three devices and seven single-board computers joined the leftfootLabs Rack Planner's catalog. The useful part was deciding what stayed out: gear too tall for a 1U tray, numbers no maker published, and why splitting one category meant rebuilding a database table.",
+  "datePublished": "2026-12-23",
+  "url": "https://michaelrooney.dev/work/leftfootlabs/journal/12-23-2026.html",
+  "author": { "@type": "Person", "name": "Michael Rooney", "url": "https://michaelrooney.dev" }
+}
+</script>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header>
+  <nav class="nav" role="navigation" aria-label="Primary">
+    <a href="../../../index.html" class="logo" aria-label="Home">MR</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+      <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+    </button>
+    <ul id="primary-nav">
+      <li><a href="../../../portfolio-showcase.html" data-section="work">Work</a></li>
+      <li><a href="../../../index.html#about">About</a></li>
+      <li><a href="../../../journal.html" class="active">Journal</a></li>
+      <li><a href="../../../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+      <a href="../leftfootlabs-index.html" class="back-link reveal">← Back to leftfootLabs</a>
+  <article>
+    <header class="entry-header reveal">
+      <div class="entry-meta">
+        <time datetime="12-23-2026">December 23, 2026</time>
+        <span class="tag tag-projects">Projects</span>
+        <span class="tag tag-learning">Learning</span>
+      </div>
+      <h1>What the Catalog Leaves Out</h1>
+    </header>
+    <div class="prose">
+      <p>
+        The
+        <a href="https://planner.leftfootlabs.com" class="prose-link" target="_blank" rel="noopener noreferrer">Rack Planner's</a>
+        catalog now holds 98 devices and 35 single-board computers. Since
+        <a href="12-21-2026.html" class="prose-link">the boards went live</a>
+        two days ago, it has gained 53 devices and seven more boards. Adding
+        them was mostly careful copying. The decisions were in what to
+        leave out.
+      </p>
+
+      <h2>What counts as fitting</h2>
+      <p>
+        The candidates came from three lists of gear people commonly put in
+        10-inch racks. Being on a list isn't enough. A device has to fit a
+        1U tray, so nothing wider than 203mm, deeper than 192mm or taller
+        than 38.7mm gets in. The height limit did most of the work. It ruled
+        out some popular small firewalls and most NUC-style mini PCs, some
+        of them by only a millimeter or two.
+      </p>
+      <p>
+        It would be easy to list them anyway and let the planner flag the
+        problem later. But someone who picks a device from this catalog is
+        going to print a tray for it. The time to find out it doesn't fit is
+        before the filament is used.
+      </p>
+
+      <h2>When there isn't a number to trust</h2>
+      <p>
+        Every device links to the spec sheet its dimensions came from, and
+        some gear stayed out because that sheet doesn't exist or doesn't say
+        enough. A few budget 2.5-gigabit switch brands publish no spec sheet
+        at all. A few NETGEAR switches that power other devices only list the
+        draw with that included. For the ZimaBlade, the dimensions are
+        there, but not which face has the ports, and that decides where the
+        faceplate's opening goes.
+      </p>
+      <p>
+        That's the same rule as an
+        <a href="12-14-2026b.html" class="prose-link">earlier round of the catalog</a>:
+        a number nobody published isn't zero, and it isn't a guess either.
+        These devices are on a list to come back to, with the reason written
+        next to each one.
+      </p>
+
+      <h2>Spec sheets describe a PC standing up</h2>
+      <p>
+        One detail would have kept perfectly good PCs out of the catalog.
+        Lenovo gives the ThinkStation P340 Tiny as 37mm wide and 179mm
+        tall, because it's measured standing on its edge. On a tray it lies
+        flat, so it's 179mm wide and 37mm tall. Copied straight from the
+        sheet, it would have been rejected as far too tall. Each of these
+        gets turned as it's entered, with a comment recording the original
+        numbers, and a test checks that the turned ones came out flat.
+      </p>
+
+      <h2>One category had become two</h2>
+      <p>
+        Switches, routers and firewalls used to share one section, called
+        network devices. With 42 of them, someone looking for a firewall was
+        scrolling past switches to find it. Now there are 30 switches in one
+        section, and 12 routers and firewalls in another.
+      </p>
+      <p>
+        On the page, that's a small change. In the database, it wasn't. The
+        devices table had a rule listing the categories it would accept, and
+        SQLite has
+        <a href="https://www.sqlite.org/lang_altertable.html" class="prose-link" target="_blank" rel="noopener noreferrer">no direct command</a>
+        for editing a rule like that on an existing table. So the table gets
+        rebuilt once: a new one is created with the new rule, every row is
+        copied across with its category updated, and the new table takes the
+        old one's name. It happens in a single transaction, so it either
+        finishes or changes nothing.
+      </p>
+      <p>
+        Device ids stayed the same, which means layouts people already saved
+        still load. A test builds an old-style database, runs the upgrade,
+        and checks the result. Then it runs the upgrade again, to prove that a
+        second pass does nothing.
+      </p>
+
+      <h2>Seven boards, one new plate</h2>
+      <p>
+        The new boards are the Orange Pi 4 Pro, 5 Pro, 5 Max and 5 Ultra, and
+        the Raspberry Pi 1 Model B+, 2 Model B and 3 Model B. The older
+        Raspberry Pis use the carrier plate the newer ones already had.
+        The four Orange Pis share a single new plate, because Orange Pi's own
+        drawings put their mounting holes in the same place.
+      </p>
+      <p>
+        Only the 4 Pro had a model good enough to measure heights from. The
+        other three are listed without heights, and their faceplate openings
+        are cut large enough to cover the tallest ports in the family. If
+        better files turn up, those openings can get tighter.
+      </p>
+
+      <p class="callout">
+        Next: how well a printed faceplate fits its tray, which has turned
+        out to depend a lot on how flat the tray prints. A stiffer tray is
+        going on the printer tonight.
+      </p>
+    </div>
+    <nav class="entry-nav" aria-label="Entry navigation">
+      <span></span>
+      <a href="12-21-2026.html">← Previous: Six Posts and a Pilot Hole</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+
+<footer role="contentinfo">
+  <span>© 2026 Michael Rooney</span>
+  <span>
+    <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+      <img src="../../../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+    </a>
+  </span>
+  <span>Front-End Developer</span>
+</footer>
+
+<script src="../../../js/main.js" defer></script>
+</body>
+</html>
