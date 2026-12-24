@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Not the Maximum, Not the Average — Michael Rooney</title>
+<meta name="description" content="The leftfootLabs Rack Planner now estimates a rack's watts and what it adds to the electric bill. Checking that estimate against my own UPS showed how far a spec-sheet number can sit from real use, in both directions." />
+<meta name="robots" content="index, follow" />
+<meta name="author" content="Michael Rooney" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Not the Maximum, Not the Average — Michael Rooney" />
+<meta property="og:description" content="What a rack draws on paper, what mine draws in real life, and the slider that sits between them." />
+<meta property="og:url" content="https://michaelrooney.dev/work/leftfootlabs/journal/12-23-2026b.html" />
+<meta property="og:site_name" content="Michael Rooney" />
+<meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+<meta property="og:image:alt" content="Michael Rooney — IT Systems and Network Infrastructure, dark portfolio card" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Not the Maximum, Not the Average — Michael Rooney" />
+<meta name="twitter:description" content="What a rack draws on paper, what mine draws in real life, and the slider that sits between them." />
+<meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+<meta name="twitter:image:alt" content="Michael Rooney — IT Systems and Network Infrastructure, dark portfolio card" />
+<link rel="canonical" href="https://michaelrooney.dev/work/leftfootlabs/journal/12-23-2026b.html" />
+<link rel="icon" type="image/svg+xml" href="../../../img/favicon/favicon.svg" />
+<link rel="stylesheet" href="../../../css/styles.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Not the Maximum, Not the Average",
+  "description": "The leftfootLabs Rack Planner now estimates a rack's watts and what it adds to the electric bill. Checking that estimate against my own UPS showed how far a spec-sheet number can sit from real use, in both directions.",
+  "datePublished": "2026-12-23",
+  "url": "https://michaelrooney.dev/work/leftfootlabs/journal/12-23-2026b.html",
+  "author": { "@type": "Person", "name": "Michael Rooney", "url": "https://michaelrooney.dev" }
+}
+</script>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header>
+  <nav class="nav" role="navigation" aria-label="Primary">
+    <a href="../../../index.html" class="logo" aria-label="Home">MR</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+      <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+    </button>
+    <ul id="primary-nav">
+      <li><a href="../../../portfolio-showcase.html" data-section="work">Work</a></li>
+      <li><a href="../../../index.html#about">About</a></li>
+      <li><a href="../../../journal.html" class="active">Journal</a></li>
+      <li><a href="../../../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+      <a href="../leftfootlabs-index.html" class="back-link reveal">← Back to leftfootLabs</a>
+  <article>
+    <header class="entry-header reveal">
+      <div class="entry-meta">
+        <time datetime="12-23-2026">December 23, 2026</time>
+        <span class="tag tag-projects">Projects</span>
+        <span class="tag tag-learning">Learning</span>
+      </div>
+      <h1>Not the Maximum, Not the Average</h1>
+    </header>
+    <div class="prose">
+      <p>
+        The
+        <a href="https://planner.leftfootlabs.com" class="prose-link" target="_blank" rel="noopener noreferrer">Rack Planner</a>
+        can now tell you roughly how many watts your rack will draw and what
+        that adds to your electric bill. Adding up the watts was simple. The
+        useful part was finding out what that total really means, and for
+        that I had my own rack to check it against.
+      </p>
+
+      <h2>What the planner adds up</h2>
+      <p>
+        An "Estimated watts" card now sits at the top of the Build page and
+        changes as devices are placed. Clicking it opens a Power page with
+        the total, a breakdown for each device, and the electric bill.
+      </p>
+      <p>
+        Every device in the catalog has a wattage, but they don't all measure
+        the same thing. Most mini PCs are listed by their processor's rating,
+        usually 35 watts. Network gear is listed at the maker's maximum. Add
+        those together and you get something closer to a busy moment than a
+        normal day, so the page says that right under the number.
+      </p>
+
+      <h2>One bar instead of a pie</h2>
+      <p>
+        I wanted a chart that catches the eye, and a pie was the obvious
+        choice. But slices get hard to compare once there are more than five
+        or six, and a full rack can easily have more. The page uses one long
+        bar split by device instead, where the lengths are easy to compare.
+      </p>
+      <p>
+        The table under the bar has every number in it, so nothing depends on
+        telling colors apart. The colors were still checked for color-blind
+        readers. There are eight of them, and past eight kinds of device the
+        smallest ones share a gray segment.
+      </p>
+
+      <h2>What my own rack really draws</h2>
+      <p>
+        My rack has six Lenovo M920q mini PCs. The planner puts them at 210
+        watts. When I took these readings, they were the only things on the
+        battery side of my UPS. The UPS reports its load, so I could compare
+        the two.
+      </p>
+      <ul>
+        <li>
+          On normal days they drew about 77 to 87 watts, which is 36% to 41%
+          of the estimate.
+        </li>
+        <li>
+          With a stress test running on all six, they drew about 240 watts,
+          or 114% of it.
+        </li>
+      </ul>
+      <p>
+        So the estimate is wrong in both directions, depending on what you use
+        it for. It's far too high for an electric bill, and a little too low
+        to be the most a rack could ever draw. The UPS only reports whole
+        percents, so these are close readings, not exact ones.
+      </p>
+
+      <h2>A slider, not a guess</h2>
+      <p>
+        That's why the bill has a "typical load" slider. It starts at 40%,
+        close to what mine measured, and the page says where that number came
+        from. One rack isn't every rack. Someone with a UPS or a plug-in meter
+        can read their own watts and set the slider to match.
+      </p>
+      <p>
+        The price per kilowatt-hour starts at 18 cents, about the
+        <a href="https://www.eia.gov/TOTALENERGY/data/monthly/pdf/sec9_11.pdf" class="prose-link" target="_blank" rel="noopener noreferrer">2026 average for US homes</a>,
+        and can be changed to whatever is on your bill. For my rack, switches
+        included, it comes to about $12 a month. Priced as if everything ran
+        flat out all day, it would have said $29.
+      </p>
+
+      <h2>Outlets run out before watts do</h2>
+      <p>
+        Checking my UPS also showed me something I hadn't planned for. It's
+        rated for 510 watts, and even the stress test used less than half of
+        that. On paper, I have plenty of room. But it has six battery outlets,
+        and six PCs filled every one of them.
+      </p>
+      <p>
+        A tool that only compared watts would have told me I was fine. So when
+        the planner starts suggesting a UPS size, it needs to count the things
+        that have to be plugged in, as well as what they draw.
+      </p>
+
+      <p class="callout">
+        Next on the Power page: how long a UPS would keep the rack running,
+        and what size to look for. And there's a stiffer tray on the printer
+        tonight, so tomorrow starts with a fit check.
+      </p>
+    </div>
+    <nav class="entry-nav" aria-label="Entry navigation">
+      <span></span>
+      <a href="12-23-2026.html">← Previous: What the Catalog Leaves Out</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+
+<footer role="contentinfo">
+  <span>© 2026 Michael Rooney</span>
+  <span>
+    <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+      <img src="../../../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+    </a>
+  </span>
+  <span>Front-End Developer</span>
+</footer>
+
+<script src="../../../js/main.js" defer></script>
+</body>
+</html>

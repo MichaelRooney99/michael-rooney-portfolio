@@ -5,8 +5,22 @@
     <link>https://michaelrooney.dev/journal.html</link>
     <description>Homelabbing, certifications, front-end development, and the process of transitioning into tech — documented as it happens.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 23 Dec 2026 23:44:14 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 05:04:34 GMT</lastBuildDate>
     <atom:link href="https://michaelrooney.dev/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Not the Maximum, Not the Average</title>
+      <link>https://michaelrooney.dev/work/leftfootlabs/journal/12-23-2026b.html</link>
+      <guid isPermaLink="true">https://michaelrooney.dev/work/leftfootlabs/journal/12-23-2026b.html</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[What a rack draws on paper, what mine draws in real life, and the slider that sits between them.]]></description>
+    </item>
+    <item>
+      <title>Two Things My Notes Said Were Fine</title>
+      <link>https://michaelrooney.dev/journal/12-23-2026.html</link>
+      <guid isPermaLink="true">https://michaelrooney.dev/journal/12-23-2026.html</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[Servers that would ignore a low battery, and a secrets file that wasn't encrypted. Every playbook had passed.]]></description>
+    </item>
     <item>
       <title>What the Catalog Leaves Out</title>
       <link>https://michaelrooney.dev/work/leftfootlabs/journal/12-23-2026.html</link>
@@ -71,18 +85,18 @@
       <description><![CDATA[A carrier plate that fits anywhere on the tray, a printed stand-in Pi, and boards measured from their makers' CAD files.]]></description>
     </item>
     <item>
-      <title>My Backup Access Failed the Test I Wrote for It in April</title>
-      <link>https://michaelrooney.dev/journal/12-15-2026.html</link>
-      <guid isPermaLink="true">https://michaelrooney.dev/journal/12-15-2026.html</guid>
-      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
-      <description><![CDATA[A firewall outage proved my out-of-band access depended on the firewall. Two more facts in my notes turned out false the same day.]]></description>
-    </item>
-    <item>
       <title>Out-of-Band Access That Doesn't Need My Firewall</title>
       <link>https://michaelrooney.dev/journal/12-15-2026b.html</link>
       <guid isPermaLink="true">https://michaelrooney.dev/journal/12-15-2026b.html</guid>
       <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
       <description><![CDATA[A jump box outside the firewall, a guard on the host, and a real test: firewall off, recovered from my phone over 5G.]]></description>
+    </item>
+    <item>
+      <title>My Backup Access Failed the Test I Wrote for It in April</title>
+      <link>https://michaelrooney.dev/journal/12-15-2026.html</link>
+      <guid isPermaLink="true">https://michaelrooney.dev/journal/12-15-2026.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[A firewall outage proved my out-of-band access depended on the firewall. Two more facts in my notes turned out false the same day.]]></description>
     </item>
     <item>
       <title>A Grid Under Every Tray</title>

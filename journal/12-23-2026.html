@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Two Things My Notes Said Were Fine — Michael Rooney</title>
+  <meta name="description" content="A question about my UPS turned up five servers that would have ignored a low-battery warning, and a secrets file that wasn't encrypted. My notes said both were fine, and every playbook had passed. What I fixed, and what still needs a test." />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Michael Rooney" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Two Things My Notes Said Were Fine — Michael Rooney" />
+  <meta property="og:description" content="Servers that would ignore a low battery, and a secrets file that wasn't encrypted. Every playbook had passed." />
+  <meta property="og:url" content="https://michaelrooney.dev/journal/12-23-2026.html" />
+  <meta property="og:site_name" content="Michael Rooney" />
+  <meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta property="og:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Two Things My Notes Said Were Fine — Michael Rooney" />
+  <meta name="twitter:description" content="Servers that would ignore a low battery, and a secrets file that wasn't encrypted. Every playbook had passed." />
+  <meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+  <meta name="twitter:image:alt" content="Michael Rooney — Operational Engineer and Front-End Developer, dark portfolio card" />
+  <link rel="canonical" href="https://michaelrooney.dev/journal/12-23-2026.html" />
+  <link rel="icon" type="image/svg+xml" href="../img/favicon/favicon.svg" />
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Two Things My Notes Said Were Fine",
+    "description": "A question about my UPS turned up five servers that would have ignored a low-battery warning, and a secrets file that wasn't encrypted. My notes said both were fine, and every playbook had passed. What I fixed, and what still needs a test.",
+    "datePublished": "2026-12-23",
+    "url": "https://michaelrooney.dev/journal/12-23-2026.html",
+    "author": {
+      "@type": "Person",
+      "name": "Michael Rooney",
+      "url": "https://michaelrooney.dev"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header>
+    <nav class="nav" role="navigation" aria-label="Primary">
+      <a href="../index.html" class="logo" aria-label="Home">MR</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+      </button>
+      <ul id="primary-nav">
+        <li><a href="../portfolio-showcase.html" data-section="work">Work</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../journal.html" class="active">Journal</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <a href="../journal.html" class="back-link reveal">← Back to Journal</a>
+
+    <article>
+      <header class="entry-header reveal">
+        <div class="entry-meta">
+          <time datetime="12-23-2026">December 23, 2026</time>
+          <span class="tag tag-homelab">Homelab</span>
+          <span class="tag tag-learning">Learning</span>
+        </div>
+        <h1>Two Things My Notes Said Were Fine</h1>
+      </header>
+
+      <div class="prose">
+        <p>
+          Tonight I found two things in my homelab that my notes said were
+          fine and weren't. Five of my six servers would have ignored a
+          low-battery warning from the UPS. And a file of secrets I believed
+          was encrypted was sitting in a private repository as plain text.
+          Neither one had ever caused an error.
+        </p>
+
+        <h2>It started with a wattage estimate</h2>
+
+        <p>
+          I was
+          <a href="../work/leftfootlabs/journal/12-23-2026b.html" class="prose-link">comparing Rack Planner's power estimate</a>
+          with what my UPS reports, and that meant working out what was
+          plugged in where. All six servers were on battery outlets. The
+          network switches weren't. They were on the surge-only side, which
+          loses power the moment the wall does.
+        </p>
+
+        <p>
+          That matters because only one server is connected to the UPS. It
+          tells the other five about an outage over the network. With the
+          switches off, that message had no way to reach them.
+        </p>
+
+        <h2>The setting that stopped a crash and a shutdown</h2>
+
+        <p>
+          Then I checked what those five would do if the message did get
+          through. Nothing, it turned out.
+        </p>
+
+        <p>
+          Network UPS Tools, the software that handles this, uses two numbers
+          on each machine. One says how many of the machine's power supplies
+          this UPS feeds. The other, <code>MINSUPPLIES</code>, says how many it
+          needs to keep running. In July those were 0 and 1 on my servers. A
+          machine that needs one supply and has none makes no sense, so the
+          service crashed, and
+          <a href="07-09-2026.html" class="prose-link">I fixed it by making both 0</a>.
+        </p>
+
+        <p>
+          The crash stopped, and I wrote that up as the lesson. But 0 and 0
+          means "this UPS doesn't power me, and I don't need it to." A machine
+          set that way logs the warnings and never shuts itself down. The
+          number that was wrong was the other one. For a server that's plugged
+          into the battery, the answer is 1 and 1.
+        </p>
+
+        <p class="callout">
+          The error message named two numbers that disagreed. I changed the
+          one that made the error go away, not the one that was wrong.
+        </p>
+
+        <h2>A test I read the wrong way</h2>
+
+        <p>
+          In September, a battery test ran longer than I meant it to and
+          <a href="../work/leftfootlabs/journal/09-08-2026b.html" class="prose-link">all six servers went down</a>.
+          I took that as proof the shutdown chain worked. Looking back with
+          these settings in mind, five of them probably just lost power when
+          the battery gave out. From across the room, a clean shutdown and a
+          power cut look the same. The difference is in the logs, and I
+          didn't check them.
+        </p>
+
+        <h2>The file that wasn't encrypted</h2>
+
+        <p>
+          Fixing that meant opening the repository that holds my Ansible
+          playbooks. My notes say its secrets file is encrypted with Ansible
+          Vault. It wasn't, and going back through the history, it never had
+          been.
+        </p>
+
+        <p>
+          Nothing ever complained, because nothing needed to. Ansible reads an
+          encrypted variables file and a plain one the same way. Every playbook
+          ran and every automated check passed. The repository is private,
+          which kept this from being a much worse night, but private isn't the
+          same as encrypted.
+        </p>
+
+        <p>
+          Encrypting the file took one command. That only protects it from now
+          on, because the old versions are still in the repository's history.
+          So I treated everything that had been in it as exposed and replaced
+          it all. Then I searched my public repositories, history included, for
+          the old values. None of them were there.
+        </p>
+
+        <h2>Green doesn't mean applied</h2>
+
+        <p>
+          Replacing the values had a trap of its own. One of my playbooks skips
+          its install step if the service is already there. Run it again with a
+          new secret and it reports success, while the service carries on with
+          the old one. It had to be uninstalled first, and the old connections
+          cut off afterward, before the change was real.
+        </p>
+
+        <h2>Where it stands</h2>
+
+        <ul>
+          <li>
+            The switch that carries the warning is on a battery outlet now. It
+            took the spot of my lab server, which can afford to lose power
+            suddenly.
+          </li>
+          <li>
+            The servers still on battery are set to 1 and 1, and the lab server
+            to 0 and 0, because for that one it's now true. The playbook also
+            checks that the service is still running after it applies the
+            change.
+          </li>
+          <li>
+            The secrets file is encrypted, and everything that was in it has
+            been replaced.
+          </li>
+        </ul>
+
+        <p>
+          The UPS half isn't proven yet. The settings are right on every
+          machine, but I haven't pulled the plug to watch the warning arrive.
+          One server is also on a different switch that's still on the surge
+          side, so it probably won't hear it until I have a UPS with more
+          battery outlets. After September, I'm not calling this one done until
+          I've read the logs.
+        </p>
+
+        <h2>Further reading</h2>
+
+        <ul>
+          <li><a href="09-09-2026.html" class="prose-link">The Playbook That Passed by Failing First</a>: the last time these UPS notes and the real settings disagreed.</li>
+          <li><a href="12-15-2026.html" class="prose-link">My Backup Access Failed the Test I Wrote for It in April</a>: another thing that worked until I tested it.</li>
+          <li><a href="https://networkupstools.org/docs/man/upsmon.conf.html" target="_blank" rel="noopener noreferrer" class="prose-link">upsmon.conf</a>: what the power value and <code>MINSUPPLIES</code> really mean.</li>
+          <li><a href="https://docs.ansible.com/ansible/latest/vault_guide/index.html" target="_blank" rel="noopener noreferrer" class="prose-link">Ansible Vault</a>: encrypting variable files, and editing them without leaving a plain copy behind.</li>
+        </ul>
+      </div>
+
+      <nav class="entry-nav" aria-label="Entry navigation">
+        <span></span>
+        <a href="12-16-2026.html" class="prose-link">← Previous: 12-16-2026 Entry</a>
+        <span></span>
+      </nav>
+    </article>
+  </main>
+
+  <footer role="contentinfo">
+    <span>© 2026 Michael Rooney</span>
+    <span>
+      <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+        <img src="../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+      </a>
+    </span>
+    <span>Front-End Developer</span>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+</body>
+</html>
