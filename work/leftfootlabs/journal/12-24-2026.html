@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>One and a Half Layers — Michael Rooney</title>
+<meta name="description" content="The leftfootLabs faceplate kept fitting snug on one side and loose on the other. The tray looked guilty, but the cause was a 0.3mm design that a printer working in 0.2mm layers can't build. What the calipers showed, and the fix." />
+<meta name="robots" content="index, follow" />
+<meta name="author" content="Michael Rooney" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="One and a Half Layers — Michael Rooney" />
+<meta property="og:description" content="A faceplate that fit snug on one side and loose on the other, and the 0.3mm my printer couldn't print." />
+<meta property="og:url" content="https://michaelrooney.dev/work/leftfootlabs/journal/12-24-2026.html" />
+<meta property="og:site_name" content="Michael Rooney" />
+<meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+<meta property="og:image:alt" content="Michael Rooney — IT Systems and Network Infrastructure, dark portfolio card" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="One and a Half Layers — Michael Rooney" />
+<meta name="twitter:description" content="A faceplate that fit snug on one side and loose on the other, and the 0.3mm my printer couldn't print." />
+<meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+<meta name="twitter:image:alt" content="Michael Rooney — IT Systems and Network Infrastructure, dark portfolio card" />
+<link rel="canonical" href="https://michaelrooney.dev/work/leftfootlabs/journal/12-24-2026.html" />
+<link rel="icon" type="image/svg+xml" href="../../../img/favicon/favicon.svg" />
+<link rel="stylesheet" href="../../../css/styles.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "One and a Half Layers",
+  "description": "The leftfootLabs faceplate kept fitting snug on one side and loose on the other. The tray looked guilty, but the cause was a 0.3mm design that a printer working in 0.2mm layers can't build. What the calipers showed, and the fix.",
+  "datePublished": "2026-12-24",
+  "url": "https://michaelrooney.dev/work/leftfootlabs/journal/12-24-2026.html",
+  "author": { "@type": "Person", "name": "Michael Rooney", "url": "https://michaelrooney.dev" }
+}
+</script>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header>
+  <nav class="nav" role="navigation" aria-label="Primary">
+    <a href="../../../index.html" class="logo" aria-label="Home">MR</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+      <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+    </button>
+    <ul id="primary-nav">
+      <li><a href="../../../portfolio-showcase.html" data-section="work">Work</a></li>
+      <li><a href="../../../index.html#about">About</a></li>
+      <li><a href="../../../journal.html" class="active">Journal</a></li>
+      <li><a href="../../../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+      <a href="../leftfootlabs-index.html" class="back-link reveal">← Back to leftfootLabs</a>
+  <article>
+    <header class="entry-header reveal">
+      <div class="entry-meta">
+        <time datetime="12-24-2026">December 24, 2026</time>
+        <span class="tag tag-projects">Projects</span>
+        <span class="tag tag-learning">Learning</span>
+      </div>
+      <h1>One and a Half Layers</h1>
+    </header>
+    <div class="prose">
+      <p>
+        The faceplates my <a href="https://planner.leftfootlabs.com"
+        class="prose-link" target="_blank" rel="noopener noreferrer">Rack
+        Planner</a> generates drop into slots at the front of a printed tray.
+        For two days they were too loose, then too tight, then somehow both at
+        once: snug on the right, loose on the left. The answer was a number
+        I'd drawn that my printer has no way to print.
+      </p>
+
+      <h2>Two days of tenths</h2>
+      <p>
+        Each end of the plate has a 2mm tab that slides into a 2.5mm slot. A
+        bare tab rattles, so I added a little thickness to its back. I tried
+        0.2mm, then 0.4, then settled on 0.3 because 0.4 felt a touch tight.
+      </p>
+      <p>
+        To see how much room was left, I slid strips of paper behind the tabs
+        until no more would fit. Ten strips measured 0.9mm, so each one is
+        about a tenth of a millimeter. It's a good way to measure a gap that
+        calipers can't reach.
+      </p>
+
+      <h2>Blaming the tray</h2>
+      <p>
+        The tray looked like the problem, and it did have one. Its front edge
+        arched as it cooled, by about 0.9mm on the worst print, which tipped
+        the side walls and the slots in them. I added a low beam across the
+        front and printed it again overnight.
+      </p>
+      <p>
+        The new tray was flatter, about 0.6mm at the center, though it was
+        also a different roll of filament, so I can't say how much of that was
+        the beam. And the plate was still snug on the right, with four strips
+        of play on the left.
+      </p>
+
+      <h2>Then I measured the plate</h2>
+      <p>
+        Both tabs were drawn exactly the same. The calipers disagreed. Over
+        the left tab, the plate was 5.1mm thick from top to bottom. Over the
+        right, it went from 5.1mm at the bottom to 5.3 at the top. The older
+        plate with 0.4mm on its tabs measured 5.2mm everywhere.
+      </p>
+      <p>
+        The plate prints face down, so the back of the tab is built last, one
+        flat layer at a time. My layers are 0.2mm. That makes 0.4mm two
+        layers, and 0.3mm one and a half. A printer can't lay down half a
+        layer, so the slicer has to round, and 0.3 sits right on the line
+        between one layer and two. The likely answer is that the second layer
+        only printed in places.
+      </p>
+      <p class="callout">
+        I had been tuning in tenths of a millimeter on a surface that only
+        moves in fifths.
+      </p>
+
+      <h2>One more idea, and a snap</h2>
+      <p>
+        Knowing that, I tried being clever with whole layers. The bottom of
+        the slot is the tight end, so I wanted the tab thinner there and
+        thicker near the top. I printed three short end pieces instead of
+        three full plates:
+      </p>
+      <ul>
+        <li>
+          One layer all the way down, with a second on the top 5mm.
+        </li>
+        <li>
+          One layer all the way down, with a second on the top 12mm.
+        </li>
+        <li>
+          Two layers all the way down.
+        </li>
+      </ul>
+      <p>
+        The first two went in with a snap. The step where the second layer
+        started was
+        catching the top of the tray's lip, and both edges were getting
+        chewed up. The third slid in easily and sat snug. With an even back,
+        there's nothing to catch.
+      </p>
+
+      <h2>What shipped</h2>
+      <p>
+        The tab's backing is now two whole layers, 0.4mm, the same from top to
+        bottom. The planner tells people to print in 0.2mm layers, because the
+        fit depends on it, and a test fails if anyone draws that part in
+        anything but whole layers again.
+      </p>
+      <p>
+        Then I did what anyone else would do: downloaded a faceplate from the
+        live site and printed it. It slides in snug, comes out without force,
+        and doesn't slip out on its own.
+      </p>
+      <p>
+        I spent two days adjusting the number I could type and fitting it
+        against the tray. Measuring the part that came off the printer took a
+        minute, and it should have come first.
+      </p>
+    </div>
+
+    <nav class="entry-nav" aria-label="Entry navigation">
+      <span></span>
+      <a href="12-23-2026b.html">← Previous: Not the Maximum, Not the Average</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+
+<footer role="contentinfo">
+  <span>© 2026 Michael Rooney</span>
+  <span>
+    <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+      <img src="../../../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+    </a>
+  </span>
+  <span>Front-End Developer</span>
+</footer>
+
+<script src="../../../js/main.js" defer></script>
+</body>
+</html>

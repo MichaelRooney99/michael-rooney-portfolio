@@ -5,8 +5,15 @@
     <link>https://michaelrooney.dev/journal.html</link>
     <description>Homelabbing, certifications, front-end development, and the process of transitioning into tech — documented as it happens.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 24 Dec 2026 05:04:34 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 23:37:13 GMT</lastBuildDate>
     <atom:link href="https://michaelrooney.dev/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>One and a Half Layers</title>
+      <link>https://michaelrooney.dev/work/leftfootlabs/journal/12-24-2026.html</link>
+      <guid isPermaLink="true">https://michaelrooney.dev/work/leftfootlabs/journal/12-24-2026.html</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <description><![CDATA[A faceplate that fit snug on one side and loose on the other, and the 0.3mm my printer couldn't print.]]></description>
+    </item>
     <item>
       <title>Not the Maximum, Not the Average</title>
       <link>https://michaelrooney.dev/work/leftfootlabs/journal/12-23-2026b.html</link>
@@ -15,11 +22,11 @@
       <description><![CDATA[What a rack draws on paper, what mine draws in real life, and the slider that sits between them.]]></description>
     </item>
     <item>
-      <title>Two Things My Notes Said Were Fine</title>
-      <link>https://michaelrooney.dev/journal/12-23-2026.html</link>
-      <guid isPermaLink="true">https://michaelrooney.dev/journal/12-23-2026.html</guid>
+      <title>Not the Maximum, Not the Average</title>
+      <link>https://michaelrooney.dev/work/leftfootlabs/journal/12-23-2026b.html</link>
+      <guid isPermaLink="true">https://michaelrooney.dev/work/leftfootlabs/journal/12-23-2026b.html</guid>
       <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
-      <description><![CDATA[Servers that would ignore a low battery, and a secrets file that wasn't encrypted. Every playbook had passed.]]></description>
+      <description><![CDATA[What a rack draws on paper, what mine draws in real life, and the slider that sits between them.]]></description>
     </item>
     <item>
       <title>What the Catalog Leaves Out</title>
