@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Every Test Agreed With the Mistake — Michael Rooney</title>
+<meta name="description" content="Every keystone opening the Rack Planner made was upside down, and every automated test passed. The tests used the same wrong assumption as the code. An HDMI jack and a new 3D preview are what gave it away." />
+<meta name="robots" content="index, follow" />
+<meta name="author" content="Michael Rooney" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Every Test Agreed With the Mistake — Michael Rooney" />
+<meta property="og:description" content="Every keystone opening was upside down, and every automated test passed. An HDMI jack is what caught it." />
+<meta property="og:url" content="https://michaelrooney.dev/work/leftfootlabs/journal/12-25-2026c.html" />
+<meta property="og:site_name" content="Michael Rooney" />
+<meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
+<meta property="og:image:alt" content="Michael Rooney — IT Systems and Network Infrastructure, dark portfolio card" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Every Test Agreed With the Mistake — Michael Rooney" />
+<meta name="twitter:description" content="Every keystone opening was upside down, and every automated test passed. An HDMI jack is what caught it." />
+<meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
+<meta name="twitter:image:alt" content="Michael Rooney — IT Systems and Network Infrastructure, dark portfolio card" />
+<link rel="canonical" href="https://michaelrooney.dev/work/leftfootlabs/journal/12-25-2026c.html" />
+<link rel="icon" type="image/svg+xml" href="../../../img/favicon/favicon.svg" />
+<link rel="stylesheet" href="../../../css/styles.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Every Test Agreed With the Mistake",
+  "description": "Every keystone opening the Rack Planner made was upside down, and every automated test passed. The tests used the same wrong assumption as the code. An HDMI jack and a new 3D preview are what gave it away.",
+  "datePublished": "2026-12-25",
+  "url": "https://michaelrooney.dev/work/leftfootlabs/journal/12-25-2026c.html",
+  "author": { "@type": "Person", "name": "Michael Rooney", "url": "https://michaelrooney.dev" }
+}
+</script>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header>
+  <nav class="nav" role="navigation" aria-label="Primary">
+    <a href="../../../index.html" class="logo" aria-label="Home">MR</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+      <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+    </button>
+    <ul id="primary-nav">
+      <li><a href="../../../portfolio-showcase.html" data-section="work">Work</a></li>
+      <li><a href="../../../index.html#about">About</a></li>
+      <li><a href="../../../journal.html" class="active">Journal</a></li>
+      <li><a href="../../../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+      <a href="../leftfootlabs-index.html" class="back-link reveal">← Back to leftfootLabs</a>
+  <article>
+    <header class="entry-header reveal">
+      <div class="entry-meta">
+        <time datetime="12-25-2026">December 25, 2026</time>
+        <span class="tag tag-projects">Projects</span>
+        <span class="tag tag-learning">Learning</span>
+      </div>
+      <h1>Every Test Agreed With the Mistake</h1>
+    </header>
+    <div class="prose">
+      <p>
+        Late on Christmas night I found out that every keystone opening
+        my <a href="https://planner.leftfootlabs.com" class="prose-link"
+        target="_blank" rel="noopener noreferrer">Rack Planner</a> makes
+        was upside down. It had been that way since the first one, and
+        all 369 frontend tests were passing.
+      </p>
+
+      <h2>What gave it away</h2>
+      <p>
+        That evening the planner's preview had <a
+        href="12-25-2026b.html" class="prose-link">started showing cable
+        clips</a> in place. The clip has a small footprint on its face,
+        and in the preview the toes pointed up. In my hand, I'd been
+        putting them in with the toes down.
+      </p>
+      <p>
+        So I printed the end of a faceplate and tried an HDMI jack in it
+        both ways. With the latch at the bottom, it sat right, with the
+        whole port showing. With the latch at the top, it sat too low,
+        and the plate covered part of the port.
+      </p>
+
+      <h2>Two ends that look alike</h2>
+      <p>
+        The opening isn't the same at both ends. One is square. The
+        other slopes, which gives the jack room to swing in. A jack's
+        latch belongs in the sloped end.
+      </p>
+      <p>
+        The code had a name for each end, and the names were backwards.
+        It called the square one the "latch end" and put it on top,
+        where you'd expect a latch to go. So every plate came out
+        needing the jack upside down.
+      </p>
+
+      <h2>Why ten test prints didn't catch it</h2>
+      <p>
+        The opening took <a href="12-14-2026.html"
+        class="prose-link">ten test prints</a> to get right, with real
+        jacks. I'd pick up a coupon, turn the jack to the way that
+        worked, and write down that it worked. It did. I just never
+        wrote down which way up it was.
+      </p>
+
+      <h2>Why the tests didn't catch it either</h2>
+      <p>
+        One test checked that the "latch end" was on top. It was.
+        Another put the clip's latch in the "latch end" and checked that
+        nothing collided. Nothing did, because the two ends are close
+        enough in shape that the clip fits both ways.
+      </p>
+      <p>
+        Those tests did their job. They compared the code to what I
+        believed, and the code matched.
+      </p>
+      <p class="callout">
+        A test can tell you the code does what you meant. It can't tell
+        you that you meant the wrong thing.
+      </p>
+
+      <h2>The fix</h2>
+      <p>
+        The shape was never wrong, so it didn't change. Each opening is
+        turned 180 degrees, and I compared the old ones with the new
+        ones to make sure that's all that happened. Single jacks now go
+        in latch up. In a stacked pair, where they lie sideways, the
+        latches point toward the middle of the plate. The tests that had
+        the same mistake were corrected along with it.
+      </p>
+      <p>
+        The clip didn't change at all. Every print of it had been tested
+        the way that worked, whatever the drawing said.
+      </p>
+      <p>
+        The ends are now called "sloped" and "square" in the code. Those
+        are things you can check by looking at the part. "Latch end" was
+        a claim about how it gets used, and nobody had checked it.
+      </p>
+      <p>
+        Plates that are already printed still work with the latch at the
+        bottom. The planner now says which way a jack goes in, right
+        under the print list.
+      </p>
+
+      <h2>Still to do</h2>
+      <p>
+        As I write this, the turned opening has only been checked on a
+        screen. After tonight, I know what that's worth. There's a small
+        end piece ready to print, and it gets the HDMI jack first.
+      </p>
+      <p>
+        It's also not the first time I've had to fix <a
+        href="12-18-2026.html" class="prose-link">a faceplate that was
+        upside down</a>. This time, it was the drawing.
+      </p>
+    </div>
+
+    <nav class="entry-nav" aria-label="Entry navigation">
+      <span></span>
+      <a href="12-25-2026b.html">← Previous: Showing the Parts Behind the Plate</a>
+      <span></span>
+    </nav>
+  </article>
+</main>
+
+<footer role="contentinfo">
+  <span>© 2026 Michael Rooney</span>
+  <span>
+    <a href="https://michaelrooney.dev" aria-label="Michael Rooney's Portfolio">
+      <img src="../../../img/leftFootPrint.svg" alt="Michael Rooney's Logo of a left foot print" class="leftfootmark" />
+    </a>
+  </span>
+  <span>Front-End Developer</span>
+</footer>
+
+<script src="../../../js/main.js" defer></script>
+</body>
+</html>
