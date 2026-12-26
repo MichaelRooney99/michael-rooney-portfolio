@@ -6,20 +6,20 @@
     <title>leftfootLabs — Michael Rooney</title>
     <meta
       name="description"
-      content="Build notes for leftfootLabs — small 3D-printed 5U 10-inch homelab rack kits, deployed at leftfootlabs.com. A side project and testbed for the Rack Planner."
+      content="leftfootLabs is a homelab resource built around free tools. Plan a 10-inch rack in the Rack Planner, see that everything fits, and download the printable parts. Build notes, test prints and mistakes included."
     />
     <meta name="robots" content="index, follow" />
     <meta name="author" content="Michael Rooney" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="leftfootLabs — Michael Rooney" />
-    <meta property="og:description" content="Small 3D-printed 5U 10-inch homelab rack kits, deployed at leftfootlabs.com." />
+    <meta property="og:description" content="Free tools and printable parts for 10-inch homelab racks, starting with the Rack Planner." />
     <meta property="og:url" content="https://michaelrooney.dev/work/leftfootlabs/leftfootlabs-index.html" />
     <meta property="og:image" content="https://michaelrooney.dev/img/og-image.png" />
     <meta property="og:image:alt" content="Michael Rooney — IT Systems and Network Infrastructure, dark portfolio card" />
     <meta property="og:site_name" content="Michael Rooney" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="leftfootLabs — Michael Rooney" />
-    <meta name="twitter:description" content="Small 3D-printed 5U 10-inch homelab rack kits, deployed at leftfootlabs.com." />
+    <meta name="twitter:description" content="Free tools and printable parts for 10-inch homelab racks, starting with the Rack Planner." />
     <meta name="twitter:image" content="https://michaelrooney.dev/img/og-image.png" />
     <meta name="twitter:image:alt" content="Michael Rooney — IT Systems and Network Infrastructure, dark portfolio card" />
 
@@ -56,24 +56,24 @@
         <h1 id="leftfootlabs-heading">leftfootLabs</h1>
         
         <p>
-          Small, 3D-printed 5U 10-inch homelab rack kits for homelabbers
-          without access to a printer of their own — a parametric
-          Blender design turned into something other people in the
-          homelab community can actually use, deployed at leftfootlabs.com.
+          A resource for people building a homelab, starting with free
+          tools. The first one is the Rack Planner: lay out a 10-inch
+          rack, see that everything fits, and download the parts to
+          print.
         </p>
         <div class="hero-buttons">
           <a
-            href="https://leftfootlabs.com"
+            href="https://planner.leftfootlabs.com"
             class="project-link magnetic"
             target="_blank"
             rel="noopener noreferrer"
-          >View Live Site ↗</a>
+          >Open the Rack Planner ↗</a>
           <a
-            href="https://github.com/MichaelRooney99/leftfootlabs"
+            href="https://github.com/MichaelRooney99/leftfootlabs-rackplanner"
             class="project-link magnetic"
             target="_blank"
             rel="noopener noreferrer"
-          >View Repo ↗</a>
+          >View Planner Repo ↗</a>
         </div>
       </section>
       
@@ -85,46 +85,70 @@
         <h2 id="overview-heading" class="reveal">What this is</h2>
 
         <p>
-          leftfootLabs makes small 3D-printed rack kits for people
-          running a homelab who don't own a printer of their own — a
-          5U, 10-inch open-frame rack, sized for the kind of gear most
-          homelabbers actually have on hand: mini PCs, small switches,
-          patch panels, a compact UPS. The markup is modest by design.
-          This isn't meant to be a business so much as a way to hand
-          off something that already works.
+          leftfootLabs started as a rack kit: a small 3D-printed frame,
+          sold to people who don't own a printer. The kit is still part
+          of the plan, but it isn't the center of it anymore. While I
+          was building a tool to go with it, the tool turned out to be
+          the more useful thing to give people.
         </p>
 
         <p>
-          The design itself has been through real iteration, most of it
-          driven by actual test prints rather than getting everything
-          right on a screen first. Early passes used a cage-nut rail
-          system, borrowed from commercial racks, before switching to
-          fixed M6 heat-set inserts — simpler, fewer loose parts, and a
-          better fit for a kit meant to be assembled by hand. The frame
-          is modular: posts stack in segments to grow from 5U to 8U or
-          10U without a redesign, and corners are split from beams so
-          each piece stays small enough to print reliably and swap out
-          on its own. The base panel carries the actual leftfootLabs
-          mark, rendered as a honeycomb vent — solid everywhere else,
-          open cells cut into the shape of the logo itself.
+          So leftfootLabs is a resource first and a store second. What
+          you need to know to run a homelab is scattered across forum
+          threads and videos, and it's hard to find one place that
+          answers both "where do I start?" and "where do I go next?" I'd
+          like this to become that place. It isn't yet. What exists
+          today is the first tool.
+        </p>
+
+        <h2 class="reveal">What you can use today</h2>
+
+        <p>
+          The <a href="https://planner.leftfootlabs.com" class="prose-link" target="_blank" rel="noopener noreferrer">Rack Planner</a>
+          is free and doesn't need an account. Pick your hardware from a
+          catalog of more than 130 devices, place it in the rack, and it
+          checks that everything fits. Then it makes the parts:
+        </p>
+
+        <ul>
+          <li>A faceplate cut for your exact layout, or a flat panel for a patch panel or blank cover.</li>
+          <li>Trays in four depths, which the faceplates slide into.</li>
+          <li>Carrier plates that hold bare boards, like a Raspberry Pi.</li>
+          <li>Cable clips that snap in where a keystone jack would go.</li>
+        </ul>
+
+        <p>
+          It also estimates how much power the rack will draw, what that
+          adds to an electric bill, and what size UPS to look for. You
+          print the parts yourself, or have someone print them for you.
+        </p>
+
+        <h2 class="reveal">How it gets made</h2>
+
+        <p>
+          Test prints decide things here, not drawings. The opening that
+          holds a keystone jack took ten of them. A faceplate that
+          looked right on screen fit tight on one side and loose on the
+          other until I measured what the printer had really made. I
+          don't own most of the boards the planner supports, so those
+          plates are drawn from the makers' own measurements, and the
+          ones I've tested were tested with printed stand-ins.
         </p>
 
         <p>
-          None of that came from getting the CAD right on the first try.
-          A handful of early prints came back with real problems — a
-          joint that printed as two separate pieces instead of one,
-          support material trapped somewhere unreachable, a fix that
-          solved one problem and quietly broke another. Working through
-          those is most of what the <a href="#updates-heading"  class="entry-excerpt">updates</a>
-          below actually document.
+          The <a href="#updates-heading" class="prose-link">updates</a>
+          below cover that work as it happened, including the parts I
+          got wrong.
         </p>
 
+        <h2 class="reveal">What comes later</h2>
+
         <p>
-          leftfootLabs is also the first real testbed for the Rack
-          Planner, a separate tool — live at planner.leftfootlabs.com —
-          for laying out a homelab build, checking that it actually
-          fits a 10-inch rack, and exporting a printable faceplate for
-          the result.
+          Next would be guides: where to begin with hardware you already
+          have, and what to try after that. The rack kit and a small
+          store would follow, for people who'd rather buy printed parts
+          than print them. None of that is built yet, and there's no
+          date on it.
         </p>
       </section>
 
@@ -134,31 +158,34 @@
         <div class="capstone-meta-grid">
 
           <div class="capstone-meta-block">
-            <span class="section-label">Product</span>
+            <span class="section-label">Parts</span>
             <ul class="capstone-stack-list">
-              <li>5U, 10-inch homelab rack kits</li>
-              <li>PETG filament</li>
-              <li>Fully parametric Blender design</li>
-              <li>Bolted flanges, slide-in groove side panels</li>
+              <li>Faceplates and flat panels, made per layout</li>
+              <li>Trays in four depths, 125 to 200mm</li>
+              <li>Carrier plates for 13 board layouts</li>
+              <li>Keystone cable clips</li>
+              <li>5U rack frame — designed, not for sale yet</li>
             </ul>
           </div>
 
           <div class="capstone-meta-block">
             <span class="section-label">Stack</span>
             <ul class="capstone-stack-list">
-              <li>Static HTML / CSS / vanilla JS</li>
-              <li>Cloudflare Workers (static assets)</li>
-              <li>GitHub-integrated deploy on push to main</li>
-              <li>Cloudflare Registrar + DNS</li>
+              <li>React, TypeScript, Vite</li>
+              <li>Express and SQLite</li>
+              <li>JSCAD, Manifold and three.js for the 3D parts</li>
+              <li>Blender for the rack frame</li>
+              <li>Self-hosted in my homelab, deployed with Ansible behind a Cloudflare tunnel</li>
             </ul>
           </div>
 
           <div class="capstone-meta-block">
             <span class="section-label">Status</span>
             <ul class="capstone-stack-list">
-              <li>Domain live at leftfootlabs.com</li>
-              <li>Storefront — not yet built</li>
-              <li>Rack Planner — live at planner.leftfootlabs.com; placement, fit validation, faceplate and patch panel STL export, keystone cable clips, a cited device catalog, and a tray mounting grid with carrier plates built; single-board computers in testing</li>
+              <li>Rack Planner — live at planner.leftfootlabs.com</li>
+              <li>Single-board computer mounts — available, still being tested</li>
+              <li>leftfootlabs.com — a placeholder page for now</li>
+              <li>Guides and store — not built yet</li>
               <li>No hours tracked — not an internship deliverable</li>
             </ul>
           </div>

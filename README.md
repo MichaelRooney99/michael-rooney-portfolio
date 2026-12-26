@@ -13,7 +13,7 @@ A portfolio site with a public build journal attached to it. It's aimed at hirin
 
 - **Capstone** (`work/capstone/`) — the Madison College internship capstone, `status.michaelrooney.dev`. Has its own hours log against a 216-hour minimum, plus a standalone case study page summarizing the project for readers who won't go through 49 sessions.
 - **Homelab** (`work/homelab/`) — a single case study page (no sub-journal) summarizing the six-machine homelab. Its "moments" link out to entries in the general `journal/`.
-- **leftfootLabs** (`work/leftfootlabs/`) — a side venture selling 3D-printed homelab rack kits. No hours tracked; not an internship deliverable.
+- **leftfootLabs** (`work/leftfootlabs/`) — a homelab resource built around free tools, starting with the Rack Planner. No hours tracked; not an internship deliverable.
 
 No React, no bundler, no npm install. Every page is a hand-written `.html` file sharing one stylesheet and one script file.
 
